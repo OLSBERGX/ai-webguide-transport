@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Tomkjøring – forside</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.8}
+button{font-family:inherit;cursor:pointer}
+textarea,select,input{font-family:inherit}
+</style>
+</helmet>
+<div style="background: {{t.bg}}; color: {{t.ink}}; font-family: Inter, system-ui, sans-serif; min-height: 100vh; transition: background .3s">
+
+<header style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+  <a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+    <span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 10px; background: {{t.accent}}; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.onAccent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+    </span>
+    <span style="font-family: 'Instrument Serif', serif; font-size: 28px; letter-spacing: -0.01em">Tomkjøring</span>
+  </a>
+  <nav style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 15px">
+    <a href="#kart" style="padding: 10px 14px; text-decoration: none; color: {{t.muted}}">Linjekartet</a>
+    <a href="#kalkulator" style="padding: 10px 14px; text-decoration: none; color: {{t.muted}}">Hvor mye tid kaster du?</a>
+    <a href="#onske" style="padding: 10px 14px; text-decoration: none; color: {{t.muted}}">Ønsk deg en guide</a>
+    <button onClick="{{toggleTheme}}" aria-label="Bytt mellom lyst og mørkt tema" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid {{t.line}}; background: {{t.surface}}; color: {{t.ink}}; display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a href="https://www.linkedin.com/" style="padding: 11px 18px; border-radius: 999px; background: {{t.ink}}; color: {{t.bg}}; text-decoration: none; font-weight: 500">Følg på LinkedIn</a>
+  </nav>
+</header>
+
+<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 40px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px">
+  <span style="font-size: 14px; padding: 8px 14px; border-radius: 999px; background: {{t.accentSoft}}; color: {{t.accentInk}}; font-weight: 500">Gratis. Ingen e-post. Ingen innlogging.</span>
+  <h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(48px, 7vw, 92px); line-height: 1; letter-spacing: -0.02em; max-width: 960px">Slutt med tomkjøring <em style="color: {{t.accent}}">på kontoret.</em></h1>
+  <p style="margin: 0; font-size: 20px; line-height: 1.55; color: {{t.muted}}; max-width: 640px">Praktiske AI-guider for speditører og transportledere. Skrevet av en disponent som selv lar AI lage bookinger, jage POD-er og fylle ut lastelister hver dag.</p>
+</section>
+
+<section style="max-width: 1000px; margin: 0 auto; padding: 8px 32px 64px; display: flex; flex-direction: column; align-items: center; gap: 20px">
+  <h2 style="margin: 0; font-size: 18px; font-weight: 600">Hvilken jobb vil du bli kvitt?</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
+    <sc-for list="{{jobs}}" as="j" hint-placeholder-count="7">
+      <button onClick="{{j.pick}}" style="min-height: 48px; padding: 12px 20px; border-radius: 999px; font-size: 16px; border: 1px solid {{j.border}}; background: {{j.bg}}; color: {{j.color}}">{{j.label}}</button>
+    </sc-for>
+  </div>
+  <p style="margin: 0; font-size: 14px; color: {{t.muted}}">Velg én, så lyser riktig linje opp i kartet under.</p>
+</section>
+
+<section id="kart" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 96px">
+  <div style="background: {{t.surface}}; border: 1px solid {{t.line}}; border-radius: 28px; padding: 40px 40px 24px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 32px">
+      <div>
+        <p style="margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}}">Linjekartet</p>
+        <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 44px; line-height: 1.1">Hver linje er en arbeidsflyt. Hver stasjon er en guide.</h2>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: {{t.muted}}">Hopp på hvor du vil. Alle linjer starter på <strong style="color: {{t.ink}}">Start her</strong>.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{lines}}" as="l" hint-placeholder-count="6">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; padding: 14px 0; opacity: {{l.opacity}}; transition: opacity .25s">
+          <div style="flex: 0 0 190px; display: flex; align-items: center; gap: 10px; padding-top: 2px">
+            <span style="width: 34px; height: 34px; border-radius: 10px; background: {{l.color}}; color: #fff; font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center">{{l.code}}</span>
+            <span style="font-weight: 600; font-size: 16px">{{l.name}}</span>
+          </div>
+          <div style="flex: 1 1 560px; position: relative; min-width: 0">
+            <div aria-hidden="true" style="position: absolute; left: 9px; right: 9px; top: 14px; height: 8px; border-radius: 4px; background: {{l.color}}"></div>
+            <div style="position: relative; display: flex; justify-content: space-between; gap: 8px">
+              <sc-for list="{{l.stations}}" as="s" hint-placeholder-count="4">
+                <a href="Guide.dc.html" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; text-align: center">
+                  <span style="width: 20px; height: 20px; margin-top: 4px; border-radius: 50%; background: {{t.surface}}; border: 5px solid {{l.color}}; box-sizing: border-box"></span>
+                  <span style="font-size: 14px; line-height: 1.35; max-width: 150px">{{s.name}}</span>
+                  <span style="font-size: 12px; color: {{t.muted}}">{{s.meta}}</span>
+                </a>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="kalkulator" style="background: {{t.soft}}; padding: 96px 32px">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+    <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px">
+      <p style="margin: 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}}">Tomkjøringsmåleren</p>
+      <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 52px; line-height: 1.05">Hvor mange timer kjører du tomt hver uke?</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: {{t.muted}}">Kryss av for jobbene du gjør for hånd, og juster minuttene til dine egne tall. Tallene som står der nå er bare eksempler.</p>
+      <div style="margin-top: 16px; background: {{t.ink}}; color: {{t.bg}}; border-radius: 24px; padding: 32px">
+        <p style="margin: 0; font-size: 15px; opacity: .75">Du bruker omtrent</p>
+        <p style="margin: 4px 0; font-family: 'Instrument Serif', serif; font-size: 72px; line-height: 1">{{hoursWeek}} timer</p>
+        <p style="margin: 0; font-size: 15px; opacity: .75">i uka på jobber AI kan ta. Det er rundt <strong>{{daysYear}} arbeidsdager</strong> i året.</p>
+      </div>
+    </div>
+    <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{calc}}" as="c" hint-placeholder-count="6">
+        <div style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; background: {{t.surface}}; border: 1px solid {{t.line}}; opacity: {{c.opacity}}">
+          <button onClick="{{c.toggle}}" aria-label="Ta med eller fjern denne jobben" style="width: 44px; height: 44px; flex: 0 0 44px; border-radius: 12px; border: 2px solid {{c.boxBorder}}; background: {{c.boxBg}}; color: {{t.onAccent}}; font-size: 18px; display: flex; align-items: center; justify-content: center">{{c.check}}</button>
+          <span style="flex: 1 1 auto; font-size: 16px">{{c.label}}</span>
+          <button onClick="{{c.dec}}" aria-label="Færre minutter" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.ink}}; font-size: 20px">−</button>
+          <span style="width: 92px; text-align: center; font-size: 15px; font-variant-numeric: tabular-nums">{{c.min}} min/uke</span>
+          <button onClick="{{c.inc}}" aria-label="Flere minutter" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.ink}}; font-size: 20px">+</button>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+  <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 16px">
+    <p style="margin: 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: {{t.muted}}">Hvem står bak</p>
+    <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 44px; line-height: 1.1">Ikke en konsulent. En disponent som har gjort det selv.</h2>
+    <p style="margin: 0; font-size: 17px; line-height: 1.6; color: {{t.muted}}">Hei, jeg er Daniel. Jeg jobber i transport til daglig og bygger AI-agenter som tar de gjentatte oppgavene mine. Alt jeg lærer, deler jeg her. Gratis, og så grundig at du kan gjøre det samme i morgen.</p>
+  </div>
+  <div style="flex: 1 1 520px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+    <div style="background: {{t.surface}}; border: 1px solid {{t.line}}; border-radius: 20px; padding: 20px"><p style="margin: 0 0 6px; font-weight: 600">Bookinger</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: {{t.muted}}">Bil meldt inn, booking klar til sjåfør. Jeg ser over og trykker send.</p></div>
+    <div style="background: {{t.surface}}; border: 1px solid {{t.line}}; border-radius: 20px; padding: 20px"><p style="margin: 0 0 6px; font-weight: 600">POD til regnskap</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: {{t.muted}}">Signert fraktbrev etterspørres og sendes videre av seg selv.</p></div>
+    <div style="background: {{t.surface}}; border: 1px solid {{t.line}}; border-radius: 20px; padding: 20px"><p style="margin: 0 0 6px; font-weight: 600">Lasteliste</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: {{t.muted}}">Nye lass leses ut av e-post. Mangler noe, spør agenten selv.</p></div>
+    <div style="background: {{t.surface}}; border: 1px solid {{t.line}}; border-radius: 20px; padding: 20px"><p style="margin: 0 0 6px; font-weight: 600">Tollagenten</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: {{t.muted}}">Samler info fra kunde, sjåfør og tollagent i ett ferdig utkast.</p></div>
+  </div>
+</section>
+
+<section id="onske" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 96px">
+  <div style="background: {{t.accentSoft}}; border-radius: 28px; padding: 48px; display: flex; flex-wrap: wrap; gap: 40px">
+    <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 44px; line-height: 1.1">Hva gjør du for hånd som du skulle ønske gikk av seg selv?</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: {{t.muted}}">Fortell meg. De beste ønskene blir neste stasjon på kartet, og du får beskjed når guiden er ute. E-post er valgfritt.</p>
+      <a href="https://www.linkedin.com/" style="align-self: flex-start; margin-top: 8px; padding: 12px 20px; border-radius: 999px; border: 1px solid {{t.ink}}; text-decoration: none; font-weight: 500">Eller send meg en melding på LinkedIn</a>
+    </div>
+    <form style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px">
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Hva er rollen din?
+        <select style="height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid {{t.line}}; background: {{t.surface}}; color: {{t.ink}}; font-size: 16px"><option>Speditør / disponent</option><option>Daglig leder / eier</option><option>Noe annet</option></select>
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Jobben du vil bli kvitt
+        <textarea rows="4" placeholder="F.eks. jeg skriver inn de samme opplysningene i tre systemer hver gang et lass kommer inn…" style="padding: 14px; border-radius: 12px; border: 1px solid {{t.line}}; background: {{t.surface}}; color: {{t.ink}}; font-size: 16px; resize: vertical"></textarea>
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">E-post (valgfritt, bare hvis du vil ha beskjed)
+        <input type="email" style="height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid {{t.line}}; background: {{t.surface}}; color: {{t.ink}}; font-size: 16px">
+      </label>
+      <button type="button" style="height: 52px; border-radius: 999px; border: none; background: {{t.accent}}; color: {{t.onAccent}}; font-size: 16px; font-weight: 600">Send ønsket</button>
+    </form>
+  </div>
+</section>
+
+<footer style="border-top: 1px solid {{t.line}}; padding: 32px; text-align: center; font-size: 14px; color: {{t.muted}}">Tomkjøring · Alt er gratis, og det forblir gratis · Laget av Daniel</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":3500}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.state = { dark: null, job: null,
+      calc: [
+        { id:'book', label:'Lage bookinger til sjåfører', min:60, on:true },
+        { id:'pod', label:'Etterspørre signert fraktbrev / POD', min:45, on:true },
+        { id:'load', label:'Legge nye lass inn i lastelisten', min:60, on:true },
+        { id:'toll', label:'Samle info til tolldokumenter', min:40, on:true },
+        { id:'price', label:'Svare på prisforespørsler', min:60, on:true },
+        { id:'where', label:'Svare på «hvor er bilen?»', min:30, on:true }
+      ] };
+  }
+  renderVals(){
+    const dark = this.state.dark ?? this.props.dark ?? false;
+    const t = dark
+      ? { bg:'#141416', surface:'#1C1C1F', soft:'#18181B', ink:'#F4F4F5', muted:'#A1A1AA', line:'#2E2E33', accent:'#0284C7', accentSoft:'#2A1A14', accentInk:'#F0A585', onAccent:'#FFFFFF' }
+      : { bg:'#FFFFFF', surface:'#FFFFFF', soft:'#F7F5F2', ink:'#27272A', muted:'#5F5F66', line:'#E7E5E4', accent:'#0284C7', accentSoft:'#FBEDE6', accentInk:'#9A3F22', onAccent:'#FFFFFF' };
+    const jobList = [
+      ['book','Lage bookinger','L2'],['pod','Jage POD og fraktbrev','L3'],['load','Legge inn nye lass','L1'],
+      ['toll','Tolldokumenter','L4'],['price','Prisforespørsler','L5'],['where','«Hvor er bilen?»','L5'],['start','Jeg er helt ny på AI','L0']
+    ];
+    const sel = this.state.job;
+    const selLine = sel ? jobList.find(j => j[0] === sel)[2] : null;
+    const jobs = jobList.map(([id,label]) => {
+      const on = sel === id;
+      return { label, pick: () => this.setState({ job: on ? null : id }),
+        bg: on ? t.ink : t.surface, color: on ? t.bg : t.ink, border: on ? t.ink : t.line };
+    });
+    const raw = [
+      { code:'L0', name:'Start her', color:'#5B6470', stations:[['Hva AI faktisk kan i transport','Les · 6 min'],['Din første nyttige prompt','Prompt-mal'],['Fra chat til agent','Steg for steg'],['Hva du ikke bør automatisere','Les · 5 min']] },
+      { code:'L1', name:'Oppdrag inn', color:'#2F7F76', stations:[['Les lass ut av e-post','Prompt-mal'],['Fyll lastelisten automatisk','Video · mal'],['Agent som spør etter det som mangler','Steg for steg']] },
+      { code:'L2', name:'Booking', color:'#C2611F', stations:[['Bil meldt inn','Utgangspunkt'],['Booking til sjåfør som utkast','Video · mal'],['Se over og send','Sjekkliste'],['Statusoppdatering til kunde','Prompt-mal']] },
+      { code:'L3', name:'Dokumenter', color:'#3E64C4', stations:[['Etterspør signert POD','Steg for steg'],['Send til regnskap','Mal'],['Klar til fakturering','Sjekkliste']] },
+      { code:'L4', name:'Toll', color:'#8A55B0', stations:[['Info fra kunden','Prompt-mal'],['Info fra sjåføren','Mal'],['Komplett pakke til tollagent','Video']] },
+      { code:'L5', name:'Kundeservice', color:'#B23E62', stations:[['Prisforespørsel inn','Prompt-mal'],['Svarutkast med pris','Steg for steg'],['«Hvor er bilen?» på autopilot','Video']] }
+    ];
+    const lines = raw.map(l => ({ ...l, stations: l.stations.map(([name,meta]) => ({ name, meta })),
+      opacity: !selLine || selLine === l.code || l.code === 'L0' ? 1 : 0.25 }));
+    const calc = this.state.calc.map((c,i) => {
+      const upd = (patch) => { const next = this.state.calc.slice(); next[i] = { ...c, ...patch }; this.setState({ calc: next }); };
+      return { label:c.label, min:c.min, opacity: c.on ? 1 : 0.55,
+        check: c.on ? '✓' : '', boxBg: c.on ? t.accent : 'transparent', boxBorder: c.on ? t.accent : t.line,
+        toggle: () => upd({ on: !c.on }), inc: () => upd({ min: c.min + 5 }), dec: () => upd({ min: Math.max(0, c.min - 5) }) };
+    });
+    const total = this.state.calc.filter(c => c.on).reduce((s,c) => s + c.min, 0);
+    const hoursWeek = (total / 60).toLocaleString('nb-NO', { maximumFractionDigits: 1 });
+    const daysYear = Math.round(total / 60 * 46 / 7.5);
+    return { t, jobs, lines, calc, hoursWeek, daysYear, toggleTheme: () => this.setState({ dark: !dark }) };
+  }
+}
+</script>
+</body>
+</html>
