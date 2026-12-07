@@ -21,6 +21,20 @@ Myk og varm, lyst og mørkt tema. Aksent: sky-600 (#0284C7). Lyst tema: hvit bak
 - Design: `design/README.md` (les før du lager eller endrer design)
  
 ## Slik jobber vi
-- Jeg lærer React: forklar kort det som er nytt, og la meg skrive deler selv når jeg ber om det
-- Små steg, plan før kode
+Jeg lærer mens vi bygger, særlig React og Astro. Målet er at jeg forstår og kan vedlikeholde all koden selv.
+- Små steg. Plan før kode når oppgaven gjelder mer enn én fil.
+- Etter hver endring: forklar kort hva du gjorde og hvorfor, mest det som er nytt for meg. Maks 5 linjer.
+- Nytt begrep: én setning om hva det er, og lenke til offisiell dokumentasjon.
+- «Jeg prøver selv»: spør «Hvor mye hjelp, 1–7?» hvis jeg ikke har sagt det. Gi det nivået, ikke mer. «+1» = neste nivå. Se over koden min etterpå og forklar feilene.
+  1. Bare oppgaven og hva som er «ferdig»
+  2. + hvilke filer og begreper som er involvert
+  3. + ett hint om fremgangsmåten
+  4. + plan steg for steg i ord, ingen kode
+  5. + skjelett med tomme hull (`// TODO`) jeg fyller ut
+  6. + nesten ferdig kode, jeg skriver de viktigste linjene
+  7. Hele løsningen, forklart linje for linje
+- «Hvorfor?»: forklar valget og ett alternativ du valgte bort.
+- Ved bug: forklar årsaken før du retter den, og hvorfor rettelsen virker. Bruk en enkel analogi fra hverdagen som er lett å se for seg, gjerne fra transport når den passer naturlig.
+- Kommentarer: gi hver funksjon som er krevende å forstå en kort kommentar om hva den gjør og hvorfor. Den skal kunne skumles, men aldri bli så kort at den blir uklar.
+- Ingen nye biblioteker eller mønstre uten at du sier fra først.
  
