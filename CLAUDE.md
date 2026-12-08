@@ -35,6 +35,7 @@ Jeg lærer mens vi bygger, særlig React og Astro. Målet er at jeg forstår og 
   7. Hele løsningen, forklart linje for linje
 - «Hvorfor?»: forklar valget og ett alternativ du valgte bort.
 - Ved bug: forklar årsaken før du retter den, og hvorfor rettelsen virker. Bruk en enkel analogi fra hverdagen som er lett å se for seg, gjerne fra transport når den passer naturlig.
-- Kommentarer: gi hver funksjon som er krevende å forstå en kort kommentar om hva den gjør og hvorfor. Den skal kunne skumles, men aldri bli så kort at den blir uklar.
+- Kommentarer: gi hver funksjon en kort kommentar om hva den gjør og hvorfor. Kommenter alt som kan være vanskelig for en nybegynner: React (state, hooks, props), TypeScript-typer, Astro-spesifikke ting og JS-mønstre som map/filter/reduce. Vanlig HTML trenger ikke kommentar. Enkelt språk, kan skumles, men aldri så kort at det blir uklart.
+- Commit: si fra når en liten endring virker og er klar til å committes, med forslag til commit-melding. Mange små commits, ikke én stor.
 - Ingen nye biblioteker eller mønstre uten at du sier fra først.
  
