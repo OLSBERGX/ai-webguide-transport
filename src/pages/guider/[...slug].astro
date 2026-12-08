@@ -98,8 +98,34 @@ const { Content: Innhold } = await render(guide);
     <article class="max-w-les" data-guide-id={guide.id} data-tittel={guide.data.tittel}>
       <a href="/#linjekartet" class="text-sm text-tekst-dempet hover:text-tekst">← Linjekartet</a>
 
-      <p class="mt-8 text-sm text-tekst-dempet">
+      <!--
+        «Du er her»-merket: en pille i linjens farge, så leseren ser hvilken linje og stasjon det er.
+        bg-(--linjefarge)/10 = linjefargen med 10 % styrke, altså en svak tone som bakgrunn.
+        Teksten er i vanlig tekstfarge, så den er lett å lese i både lyst og mørkt tema.
+      -->
+      <p
+        class="mt-8 inline-flex flex-wrap items-center gap-3 rounded-full border-2 border-(--linjefarge) bg-(--linjefarge)/10 py-1.5 pr-4 pl-1.5 text-sm font-semibold"
+      >
+        <span class="rounded-full bg-(--linjefarge) px-2.5 py-0.5 text-xs text-white">{linje.kode}</span>
         Stasjon {stasjonNr} av {stasjoner.length} · {linje.navn}
+        <!--
+          Små prikker, én per stasjon. Prikkene til og med denne stasjonen er fylt inn,
+          resten er tomme, så du ser hvor langt du er kommet på linjen.
+          aria-hidden = skjermlesere hopper over prikkene, fordi teksten foran sier det samme.
+        -->
+        <span class="flex gap-1" aria-hidden="true">
+          {
+            stasjoner.map((_, i) => (
+              <span
+                class:list={[
+                  'size-2 rounded-full border-2 border-(--linjefarge)',
+                  // class:list legger bare til klassen når betingelsen er sann
+                  { 'bg-(--linjefarge)': i < stasjonNr },
+                ]}
+              />
+            ))
+          }
+        </span>
       </p>
       <h1 class="mt-2 font-overskrift text-5xl leading-tight">{guide.data.tittel}</h1>
       <p class="mt-4 text-lg text-tekst-dempet">{guide.data.ingress}</p>
