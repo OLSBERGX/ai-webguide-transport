@@ -41,7 +41,9 @@ const guider = await getCollection('guider', ({ data }) => !data.utkast);
 
             {/* «betingelse ? A : B» = hvis ingen guider, vis «Kommer snart», ellers vis linjen. */}
             {stasjoner.length === 0 ? (
-              <p class="text-sm text-tekst-dempet">Kommer snart</p>
+              // Pulserer i aksentfargen. motion-safe: = bare for dem som ikke har skrudd av
+              // animasjoner i systemet sitt (noen blir uvel av bevegelse på skjermen).
+              <p class="text-sm font-medium text-aksent motion-safe:animate-pulse">Kommer snart</p>
             ) : (
               <div class="relative">
                 {/* Selve linjen: en tykk strek som ligger bak stasjonene (absolute) */}
