@@ -16,6 +16,7 @@ import ForEtter from '../../components/guide/ForEtter.astro';
 import Steg from '../../components/guide/Steg.astro';
 import VanligeFeil from '../../components/guide/VanligeFeil.astro';
 import Ord from '../../components/guide/Ord.astro';
+import FikkDuDetTil from '../../components/guide/FikkDuDetTil.astro';
 
 // getStaticPaths er en spesiell funksjon Astro kaller når siden bygges.
 // Den skal svare på: «Hvilke adresser finnes, og hva skal hver side få med seg?»
@@ -93,7 +94,8 @@ const { Content: Innhold } = await render(guide);
       </div>
     </aside>
 
-    <article class="max-w-les">
+    <!-- data-guide-id og data-tittel leses av skriptet nederst, som husker «sist besøkt» -->
+    <article class="max-w-les" data-guide-id={guide.id} data-tittel={guide.data.tittel}>
       <a href="/#linjekartet" class="text-sm text-tekst-dempet hover:text-tekst">← Linjekartet</a>
 
       <p class="mt-8 text-sm text-tekst-dempet">
@@ -131,6 +133,9 @@ const { Content: Innhold } = await render(guide);
         <Innhold components={{ Prompt, ForEtter, Steg, VanligeFeil, Ord }} />
       </div>
 
+      <!-- !nesteStopp = «det finnes ingen neste stopp», altså er dette endestasjonen -->
+      <FikkDuDetTil guideId={guide.id} erEndestasjon={!nesteStopp} linjeNavn={linje.navn} />
+
       {
         // nesteStopp && (…) = «vis dette bare hvis nesteStopp finnes».
         nesteStopp && (
@@ -149,3 +154,18 @@ const { Content: Innhold } = await render(guide);
     </article>
   </div>
 </Base>
+
+<script>
+  // Kjører i nettleseren når guiden åpnes:
+  // 1) husk at leseren var her (til «Fortsett der du slapp» på forsiden)
+  // 2) fyll inn prikkene i margen for stasjoner som allerede er fullført
+  import { settSistBesokt, visFullforte } from '../../scripts/fremdrift';
+
+  // «article[…]», fordi «Fikk du det til?»-boksen også har data-guide-id.
+  const artikkel = document.querySelector<HTMLElement>('article[data-guide-id]');
+  // dataset.guideId leser data-guide-id. Bindestrek i HTML blir camelCase i JavaScript.
+  if (artikkel?.dataset.guideId && artikkel.dataset.tittel) {
+    settSistBesokt(artikkel.dataset.guideId, artikkel.dataset.tittel);
+  }
+  visFullforte();
+</script>

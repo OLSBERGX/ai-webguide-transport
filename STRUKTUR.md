@@ -16,6 +16,7 @@ tomkjoring/
 │   ├── data/               ← faste lister i TypeScript (linjer, jobber, ordliste)
 │   ├── components/         ← gjenbrukbare deler (Astro, React bare når interaktivt)
 │   │   └── guide/          ← byggeklosser til guidene (Steg, ForEtter, VanligeFeil, Ord …), sendes inn til MDX uten import
+│   ├── scripts/            ← TypeScript som kjører i nettleseren og deles av flere komponenter (fremdrift.ts)
 │   ├── layouts/            ← sidemaler (Base, Guide)
 │   ├── pages/              ← ruter: index.astro, guider/[...slug].astro
 │   └── styles/             ← global CSS

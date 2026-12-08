@@ -26,16 +26,16 @@ const guider = await getCollection('guider', ({ data }) => !data.utkast);
 
         // data-linje-rad lar jobbvelgeren finne raden. Når raden får data-dempet,
         // blir den nesten gjennomsiktig (data-dempet:opacity-25), og overgangen glir mykt.
+        // --linjefarge: linjens farge som CSS-variabel. Alt i raden bruker den via bg-(--linjefarge) osv.
+        // (Tailwind finner ikke klasser som lages i koden, som `bg-${id}`, derfor variabel.)
         return (
           <li
             data-linje-rad={linje.id}
+            style={`--linjefarge:${linje.farge}`}
             class="grid gap-4 transition-opacity duration-300 data-dempet:opacity-25 sm:grid-cols-[160px_1fr] sm:items-start"
           >
             <div class="flex items-center gap-2 font-medium">
-              {/* Fargen settes med style, fordi den kommer fra data. Tailwind finner ikke klasser som lages i koden. */}
-              <span class="rounded-md px-1.5 py-0.5 text-xs text-white" style={`background:${linje.farge}`}>
-                {linje.kode}
-              </span>
+              <span class="rounded-md bg-(--linjefarge) px-1.5 py-0.5 text-xs text-white">{linje.kode}</span>
               {linje.navn}
             </div>
 
@@ -45,14 +45,15 @@ const guider = await getCollection('guider', ({ data }) => !data.utkast);
             ) : (
               <div class="relative">
                 {/* Selve linjen: en tykk strek som ligger bak stasjonene (absolute) */}
-                <div class="absolute top-[7px] right-0 left-0 h-1 rounded-full" style={`background:${linje.farge}`} />
+                <div class="absolute top-[7px] right-0 left-0 h-1 rounded-full bg-(--linjefarge)" />
                 <ul class="relative flex justify-around gap-4">
                   {/* Én stasjon per guide. guide.id blir adressen, f.eks. l2-booking/booking-til-sjafor */}
                   {stasjoner.map((guide) => (
                     <li class="flex max-w-40 flex-col items-center text-center">
+                      {/* data-guide: fremdriftsskriptet fyller inn prikken (data-fullfort) når guiden er fullført */}
                       <span
-                        class="size-[18px] rounded-full border-4 bg-flate"
-                        style={`border-color:${linje.farge}`}
+                        data-guide={guide.id}
+                        class="size-[18px] rounded-full border-4 border-(--linjefarge) bg-flate data-fullfort:bg-(--linjefarge)"
                       />
                       <a href={`/guider/${guide.id}`} class="mt-2 text-sm hover:text-aksent">
                         {guide.data.tittel}
@@ -69,3 +70,9 @@ const guider = await getCollection('guider', ({ data }) => !data.utkast);
     }
   </ol>
 </section>
+
+<script>
+  // Fyll inn stasjonene leseren har fullført (lagret i nettleseren).
+  import { visFullforte } from '../scripts/fremdrift';
+  visFullforte();
+</script>
