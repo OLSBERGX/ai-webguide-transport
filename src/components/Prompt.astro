@@ -1,0 +1,41 @@
+---
+// Boks med en prompt og en «Kopier»-knapp. Brukes inne i MDX-guidene slik:
+//   <Prompt tittel="…">{`prompten her`}</Prompt>
+interface Props {
+  tittel: string;
+}
+const { tittel } = Astro.props;
+---
+
+<!-- Klassen «prompt» brukes ikke til styling, men som merkelapp skriptet under leter etter. -->
+<div class="prompt my-8 overflow-hidden rounded-kort border border-kant">
+  <div class="flex items-center justify-between bg-flate-dempet px-5 py-3">
+    <span class="text-sm font-semibold">{tittel}</span>
+    <button
+      type="button"
+      class="kopier-knapp min-h-11 rounded-full bg-aksent px-4 text-sm font-medium text-pa-aksent"
+    >
+      Kopier
+    </button>
+  </div>
+  <!-- <slot /> = selve prompt-teksten fra MDX-filen havner her -->
+  <pre class="overflow-x-auto bg-flate p-5 font-mono text-sm leading-relaxed whitespace-pre-wrap"><slot /></pre>
+</div>
+
+<script>
+  // Det kan være flere prompt-bokser på én side, så vi finner ALLE knappene.
+  // <HTMLButtonElement> forteller TypeScript at det er knapper vi finner.
+  document.querySelectorAll<HTMLButtonElement>('.kopier-knapp').forEach((knapp) => {
+    // async = funksjonen inneholder noe vi må vente på (await).
+    knapp.addEventListener('click', async () => {
+      // Gå OPP til nærmeste .prompt-boks, så NED til <pre> i den, og ta teksten.
+      // ?? '' = bruk tom tekst hvis noe mangler.
+      const tekst = knapp.closest('.prompt')?.querySelector('pre')?.innerText ?? '';
+      // Legg teksten i utklippstavlen. await = vent til det er gjort.
+      await navigator.clipboard.writeText(tekst);
+      // Gi beskjed, og bytt tilbake etter 2 sekunder (2000 millisekunder).
+      knapp.textContent = 'Kopiert!';
+      setTimeout(() => (knapp.textContent = 'Kopier'), 2000);
+    });
+  });
+</script>

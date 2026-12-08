@@ -1,17 +1,39 @@
 ---
-const test = "Hello there world, how are you doing today?"
+// Forsiden. Filen ligger i src/pages/ og heter index, så den blir adressen «/».
+// Her setter vi bare sammen byggeklosser. Logikken ligger i komponentene.
+import Base from '../layouts/Base.astro';
+import Linjekart from '../components/Linjekart.astro';
+// .tsx trenger ikke stå med i importen. Astro finner filen.
+import Tidskalkulator from '../components/Tidskalkulator';
 ---
 
-<html lang="nb">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Tomkjøring – AI-guider for transportbransjen</title>
-	</head>
-	<body>
-		<h1>{test}</h1>
-	</body>
-</html>
+<!-- Alt inni <Base> havner der <slot /> står i Base.astro -->
+<Base tittel="Tomkjøring – AI-guider for transportbransjen">
+  <!-- Hero -->
+  <section class="py-20 text-center">
+    <span class="rounded-full bg-varm-flate px-3 py-1 text-sm text-varm-tekst">
+      Gratis. Ingen e-post. Ingen innlogging.
+    </span>
+    <h1 class="mt-6 font-overskrift text-5xl leading-none sm:text-7xl">
+      Slutt med tomkjøring <em class="text-aksent">på kontoret.</em>
+    </h1>
+    <p class="mx-auto mt-6 max-w-xl text-lg text-tekst-dempet">
+      Praktiske AI-guider for speditører og transportledere. Skrevet av en disponent som selv lar AI
+      lage bookinger, jage POD-er og fylle ut lastelister hver dag.
+    </p>
+  </section>
+
+  <Linjekart />
+
+  <section id="tidskalkulator" class="mt-24">
+    <p class="text-xs tracking-widest text-tekst-dempet uppercase">Tomkjøringsmåleren</p>
+    <h2 class="mt-2 mb-8 font-overskrift text-4xl">Hvor mange timer kjører du tomt hver uke?</h2>
+    <!--
+      Uten client:* sender Astro bare ferdig HTML, uten JavaScript, og knappene ville ikke virket.
+      client:visible = last React-koden først når kalkulatoren rulles inn på skjermen.
+      Det kalles en «øy»: en liten interaktiv bit i en ellers statisk side.
+      https://docs.astro.build/en/concepts/islands/
+    -->
+    <Tidskalkulator client:visible />
+  </section>
+</Base>

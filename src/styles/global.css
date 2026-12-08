@@ -1,1 +1,85 @@
 @import "tailwindcss";
+
+/*
+  Mørkt tema styres av klassen .dark på <html> (settes av ThemeToggle).
+  Uten denne linjen ville Tailwinds dark: bare fulgt innstillingen i operativsystemet.
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  1) Fargene fra design/designverdier.md som vanlige CSS-variabler.
+     Lyst tema i :root, mørkt tema overstyrer de samme navnene i .dark.
+     «på-aksent» heter «pa-aksent» her, fordi vi holder æ/ø/å utenfor kode.
+*/
+:root {
+  --bakgrunn: #ffffff;
+  --flate: #ffffff;
+  --flate-dempet: #f7f5f2;
+  --tekst: #27272a;
+  --tekst-dempet: #5f5f66;
+  --kant: #e7e5e4;
+  --aksent: #0284c7;
+  --pa-aksent: #ffffff;
+  --varm-flate: #fbede6;
+  --varm-tekst: #9a3f22;
+}
+
+.dark {
+  --bakgrunn: #141416;
+  --flate: #1c1c1f;
+  --flate-dempet: #18181b;
+  --tekst: #f4f4f5;
+  --tekst-dempet: #a1a1aa;
+  --kant: #2e2e33;
+  --varm-flate: #2a1a14;
+  --varm-tekst: #f0a585;
+}
+
+/*
+  2) Kobler variablene til Tailwind, så vi kan skrive bg-flate, text-tekst-dempet, rounded-kort osv.
+     «inline» betyr at Tailwind bruker var(--flate) direkte, så klassen bytter farge når temaet bytter.
+*/
+@theme inline {
+  --color-bakgrunn: var(--bakgrunn);
+  --color-flate: var(--flate);
+  --color-flate-dempet: var(--flate-dempet);
+  --color-tekst: var(--tekst);
+  --color-tekst-dempet: var(--tekst-dempet);
+  --color-kant: var(--kant);
+  --color-aksent: var(--aksent);
+  --color-pa-aksent: var(--pa-aksent);
+  --color-varm-flate: var(--varm-flate);
+  --color-varm-tekst: var(--varm-tekst);
+
+  /* Skrifter: --font-sans er Tailwinds standard, så Inter blir brødtekst over alt. */
+  --font-sans: var(--font-inter);
+  --font-overskrift: var(--font-instrument-serif);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+/* 3) Faste verdier som ikke endres med tema. */
+@theme {
+  /* Linjefarger: gir klasser som bg-l2 og border-l2 */
+  --color-l0: #5b6470;
+  --color-l1: #2f7f76;
+  --color-l2: #c2611f;
+  --color-l3: #3e64c4;
+  --color-l4: #8a55b0;
+  --color-l5: #b23e62;
+
+  /* Hjørner: rounded-liten / rounded-kort / rounded-stor (pille = rounded-full) */
+  --radius-liten: 12px;
+  --radius-kort: 20px;
+  --radius-stor: 28px;
+
+  /* Bredder: max-w-side / max-w-les */
+  --container-side: 1200px;
+  --container-les: 760px;
+}
+
+/* 4) Grunnoppsett for hele siden */
+@layer base {
+  body {
+    @apply bg-bakgrunn text-tekst antialiased;
+  }
+}

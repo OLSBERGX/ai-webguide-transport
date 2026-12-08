@@ -1,0 +1,63 @@
+---
+// Sidemalen alle sider bruker: <html>, <head>, skrifter, CSS og header.
+// En side bruker den slik: <Base tittel="…">innhold</Base>
+// https://docs.astro.build/en/basics/layouts/
+
+// Font er Astros egen komponent som legger inn skriftene vi satte opp i astro.config.mjs.
+import { Font } from 'astro:assets';
+import Header from '../components/Header.astro';
+// CSS som importeres her, gjelder hele siden.
+import '../styles/global.css';
+
+// Props = data som sendes INN til komponenten, som attributter i HTML.
+// interface beskriver hvilke props som er lov. «?» betyr valgfri.
+interface Props {
+  tittel: string;
+  beskrivelse?: string;
+}
+
+// Hent ut props. Mangler beskrivelse, brukes standardteksten etter «=».
+const {
+  tittel,
+  beskrivelse = 'Gratis, praktiske AI-guider for speditører og transportledere.',
+} = Astro.props;
+---
+
+<html lang="nb">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={beskrivelse} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{tittel}</title>
+
+    <!-- Laster skriftene. preload = hent dem tidlig, fordi de brukes med en gang øverst på siden. -->
+    <Font cssVariable="--font-instrument-serif" preload />
+    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-jetbrains-mono" />
+
+    <!--
+      Setter riktig tema FØR siden tegnes, så den ikke blinker hvit i mørkt tema.
+      is:inline = Astro lar skriptet stå akkurat som det er og kjører det med en gang.
+      Vanlige <script> pakker Astro og kjører litt senere, og da ville vi sett blinket.
+    -->
+    <script is:inline>
+      // localStorage = liten lagringsplass i nettleseren som husker valget mellom besøk.
+      const lagret = localStorage.getItem('tema');
+      // Har brukeren valgt mørkt tema i Mac/Windows/telefonen?
+      const systemMorkt = matchMedia('(prefers-color-scheme: dark)').matches;
+      // Mørkt hvis brukeren har valgt det selv, eller ikke har valgt og systemet er mørkt.
+      if (lagret === 'mork' || (!lagret && systemMorkt)) {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
+  </head>
+  <body class="min-h-screen">
+    <Header />
+    <main class="mx-auto max-w-side px-6 pb-24">
+      <!-- slot = hullet der innholdet til siden som bruker malen, havner -->
+      <slot />
+    </main>
+  </body>
+</html>

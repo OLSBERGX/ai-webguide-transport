@@ -12,6 +12,8 @@ tomkjoring/
 │   └── inspirasjon/        ← bilder + notater.md (hva jeg liker)
 ├── src/
 │   ├── content/guider/     ← én MDX-fil per guide, i mappe per linje (l0-start-her/, l2-booking/ …)
+│   ├── content.config.ts   ← schema (Zod) for guidene
+│   ├── data/               ← faste lister i TypeScript (linjer.ts: de seks linjene)
 │   ├── components/         ← gjenbrukbare deler (Astro, React bare når interaktivt)
 │   ├── layouts/            ← sidemaler (Base, Guide)
 │   ├── pages/              ← ruter: index.astro, guider/[...slug].astro

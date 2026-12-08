@@ -1,0 +1,88 @@
+---
+// Én fil som lager ALLE guidesidene.
+// [...slug] i filnavnet er en plassholder i adressen. «...» betyr at den kan inneholde «/»:
+//   /guider/l2-booking/booking-til-sjafor  →  slug = "l2-booking/booking-til-sjafor"
+// https://docs.astro.build/en/guides/routing/#dynamic-routes
+
+// getCollection henter guidene, og render gjør MDX om til noe vi kan vise.
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { finnLinje } from '../../data/linjer';
+
+// getStaticPaths er en spesiell funksjon Astro kaller når siden bygges.
+// Den skal svare på: «Hvilke adresser finnes, og hva skal hver side få med seg?»
+// Siden er statisk, så Astro må vite ALLE adresser på forhånd.
+export async function getStaticPaths() {
+  // Hent alle guider, men hopp over dem med utkast: true.
+  // ({ data }) => … pakker ut «data» fra hver guide. Det er frontmatter-feltene.
+  const guider = await getCollection('guider', ({ data }) => !data.utkast);
+
+  // Lag én side per guide.
+  return guider.map((guide) => {
+    // Finn neste stasjon: samme linje, høyere nummer, sortert stigende, og ta den første ([0]).
+    // Finnes det ingen, blir nesteStopp «undefined», og da vises ikke boksen.
+    const nesteStopp = guider
+      .filter((g) => g.data.linje === guide.data.linje && g.data.rekkefolge > guide.data.rekkefolge)
+      .sort((a, b) => a.data.rekkefolge - b.data.rekkefolge)[0];
+
+    // params = hva som står i adressen. props = data siden får med seg.
+    return { params: { slug: guide.id }, props: { guide, nesteStopp } };
+  });
+}
+
+// Her henter siden ut det getStaticPaths ga den.
+const { guide, nesteStopp } = Astro.props;
+
+// Linjens navn og farge, f.eks. «Booking» og oransje.
+const linje = finnLinje(guide.data.linje);
+
+// render() gjør MDX-teksten om til en komponent. «Content: Innhold» gir den et norsk navn.
+const { Content: Innhold } = await render(guide);
+---
+
+<Base tittel={`${guide.data.tittel} – Tomkjøring`} beskrivelse={guide.data.ingress}>
+  <article class="mx-auto max-w-les py-12">
+    <a href="/#linjekartet" class="text-sm text-tekst-dempet hover:text-tekst">← Linjekartet</a>
+
+    <!-- style med {…}: fargen kommer fra data, så den kan ikke være en Tailwind-klasse -->
+    <p class="mt-8 text-sm text-tekst-dempet">
+      Stasjon {guide.data.rekkefolge} ·
+      <span style={`color:${linje.farge}`}>{linje.navn}</span>
+    </p>
+    <h1 class="mt-2 font-overskrift text-5xl leading-tight">{guide.data.tittel}</h1>
+    <p class="mt-4 text-lg text-tekst-dempet">{guide.data.ingress}</p>
+
+    <div class="mt-4 flex gap-2 text-sm">
+      <span class="rounded-full border border-kant px-3 py-1">Nivå: {guide.data.niva}</span>
+      <span class="rounded-full border border-kant px-3 py-1">{guide.data.type}</span>
+    </div>
+
+    <!--
+      Innholdet fra MDX-filen vises her.
+      [&_h2]:… er Tailwind for «styl alle h2 INNE i denne boksen». Vi kan ikke sette
+      klasser direkte på h2-ene, fordi de lages fra Markdown (## Overskrift).
+    -->
+    <div
+      class="mt-10 space-y-4 [&_h2]:mt-10 [&_h2]:font-overskrift [&_h2]:text-3xl [&_ol]:list-decimal [&_ol]:space-y-3 [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6"
+    >
+      <Innhold />
+    </div>
+
+    {
+      // nesteStopp && (…) = «vis dette bare hvis nesteStopp finnes».
+      // Er nesteStopp undefined, stopper JavaScript før &&, og ingenting vises.
+      nesteStopp && (
+        <a
+          href={`/guider/${nesteStopp.id}`}
+          class="mt-12 flex items-center justify-between rounded-stor bg-tekst p-6 text-bakgrunn"
+        >
+          <span>
+            <span class="block text-sm opacity-70">Neste stopp</span>
+            <span class="font-overskrift text-3xl">{nesteStopp.data.tittel}</span>
+          </span>
+          <span class="text-2xl">→</span>
+        </a>
+      )
+    }
+  </article>
+</Base>

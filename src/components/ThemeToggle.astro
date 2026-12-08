@@ -1,0 +1,28 @@
+<button
+  id="tema-knapp"
+  type="button"
+  aria-label="Bytt mellom lyst og mørkt tema"
+  class="grid size-11 place-items-center rounded-full border border-kant bg-flate hover:bg-flate-dempet"
+>
+  <!-- dark:hidden = skjul i mørkt tema. Månen vises i lyst, solen i mørkt. -->
+  <span class="dark:hidden">☾</span>
+  <span class="hidden dark:inline">☀</span>
+</button>
+
+<script>
+  // Et vanlig <script> i en .astro-fil kjører i nettleseren, ikke når siden bygges.
+  // Vi trenger ikke React for én knapp: vi bytter bare klassen .dark og husker valget.
+
+  // Finn knappen ut fra id-en.
+  const knapp = document.getElementById('tema-knapp');
+
+  // «?.» betyr: gjør dette bare hvis knappen ble funnet (ellers ville koden krasjet).
+  // addEventListener('click', …) = kjør funksjonen hver gang knappen trykkes.
+  knapp?.addEventListener('click', () => {
+    // toggle legger til .dark hvis den mangler, og fjerner den hvis den finnes.
+    // Den svarer true hvis .dark er på etterpå.
+    const erMorkt = document.documentElement.classList.toggle('dark');
+    // Husk valget til neste besøk (Base.astro leser det).
+    localStorage.setItem('tema', erMorkt ? 'mork' : 'lys');
+  });
+</script>

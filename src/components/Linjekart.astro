@@ -1,0 +1,66 @@
+---
+// Linjekartet: én rad per linje, én stasjon (lenke) per guide.
+// Komponenten henter guidene selv, så forsiden trenger bare å skrive <Linjekart />.
+import { getCollection } from 'astro:content';
+import { linjer } from '../data/linjer';
+
+// await = «vent til guidene er hentet før du går videre».
+// Filteret hopper over guider med utkast: true.
+const guider = await getCollection('guider', ({ data }) => !data.utkast);
+---
+
+<section id="linjekartet" class="rounded-stor border border-kant bg-flate p-6 sm:p-10">
+  <p class="text-xs tracking-widest text-tekst-dempet uppercase">Linjekartet</p>
+  <h2 class="mt-2 mb-10 font-overskrift text-4xl">Hver linje er en arbeidsflyt. Hver stasjon er en guide.</h2>
+
+  <ol class="space-y-10">
+    {
+      // Gå gjennom de seks linjene og lag én rad for hver.
+      // Inne i {…} skriver vi JavaScript, og det vi returnerer blir HTML.
+      linjer.map((linje) => {
+        // Guidene på denne linjen, sortert etter stasjonsnummer.
+        // sort((a, b) => a - b) = minst først.
+        const stasjoner = guider
+          .filter((guide) => guide.data.linje === linje.id)
+          .sort((a, b) => a.data.rekkefolge - b.data.rekkefolge);
+
+        return (
+          <li class="grid gap-4 sm:grid-cols-[160px_1fr] sm:items-start">
+            <div class="flex items-center gap-2 font-medium">
+              {/* Fargen settes med style, fordi den kommer fra data. Tailwind finner ikke klasser som lages i koden. */}
+              <span class="rounded-md px-1.5 py-0.5 text-xs text-white" style={`background:${linje.farge}`}>
+                {linje.kode}
+              </span>
+              {linje.navn}
+            </div>
+
+            {/* «betingelse ? A : B» = hvis ingen guider, vis «Kommer snart», ellers vis linjen. */}
+            {stasjoner.length === 0 ? (
+              <p class="text-sm text-tekst-dempet">Kommer snart</p>
+            ) : (
+              <div class="relative">
+                {/* Selve linjen: en tykk strek som ligger bak stasjonene (absolute) */}
+                <div class="absolute top-[7px] right-0 left-0 h-1 rounded-full" style={`background:${linje.farge}`} />
+                <ul class="relative flex justify-around gap-4">
+                  {/* Én stasjon per guide. guide.id blir adressen, f.eks. l2-booking/booking-til-sjafor */}
+                  {stasjoner.map((guide) => (
+                    <li class="flex max-w-40 flex-col items-center text-center">
+                      <span
+                        class="size-[18px] rounded-full border-4 bg-flate"
+                        style={`border-color:${linje.farge}`}
+                      />
+                      <a href={`/guider/${guide.id}`} class="mt-2 text-sm hover:text-aksent">
+                        {guide.data.tittel}
+                      </a>
+                      <span class="mt-1 text-xs text-tekst-dempet">{guide.data.type}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</section>
