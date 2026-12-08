@@ -1,0 +1,34 @@
+---
+// Siden /ordliste: alle fagordene fra src/data/ordliste.ts, sortert alfabetisk.
+// Samme kilde som forklaringsboblene i guidene, så teksten står bare ett sted.
+import Base from '../layouts/Base.astro';
+import { ordliste } from '../data/ordliste';
+
+// Object.entries gjør oppslagsverket om til en liste med par: [nøkkel, { ord, forklaring }].
+// sort + localeCompare('nb') sorterer etter norsk alfabet, så Æ, Ø og Å havner sist.
+const ord = Object.entries(ordliste).sort(([, a], [, b]) => a.ord.localeCompare(b.ord, 'nb'));
+---
+
+<Base tittel="Ordliste – Tomkjøring" beskrivelse="Fagordene i guidene, forklart på vanlig norsk.">
+  <div class="mx-auto max-w-les py-12">
+    <p class="text-xs tracking-widest text-tekst-dempet uppercase">Ordliste</p>
+    <h1 class="mt-2 font-overskrift text-5xl">Ord du kan møte på veien</h1>
+    <p class="mt-4 text-lg text-tekst-dempet">
+      Ingen dumme spørsmål her. Står det et ord i en guide du ikke kjenner, finner du det forklart på vanlig norsk.
+    </p>
+
+    <!-- dl = «definisjonsliste»: HTML laget nettopp for ord (dt) og forklaringer (dd) -->
+    <dl class="mt-10 divide-y divide-kant border-y border-kant">
+      {
+        // [nokkel, { ord: tekst, forklaring }] pakker ut hvert par. id={nokkel} gir hvert ord
+        // en egen adresse, f.eks. /ordliste#prompt, så vi kan lenke rett til det.
+        ord.map(([nokkel, { ord: tekst, forklaring }]) => (
+          <div id={nokkel} class="scroll-mt-8 py-6">
+            <dt class="text-lg font-semibold">{tekst}</dt>
+            <dd class="mt-1 text-tekst-dempet">{forklaring}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</Base>
