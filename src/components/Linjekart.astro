@@ -24,8 +24,13 @@ const guider = await getCollection('guider', ({ data }) => !data.utkast);
           .filter((guide) => guide.data.linje === linje.id)
           .sort((a, b) => a.data.rekkefolge - b.data.rekkefolge);
 
+        // data-linje-rad lar jobbvelgeren finne raden. Når raden får data-dempet,
+        // blir den nesten gjennomsiktig (data-dempet:opacity-25), og overgangen glir mykt.
         return (
-          <li class="grid gap-4 sm:grid-cols-[160px_1fr] sm:items-start">
+          <li
+            data-linje-rad={linje.id}
+            class="grid gap-4 transition-opacity duration-300 data-dempet:opacity-25 sm:grid-cols-[160px_1fr] sm:items-start"
+          >
             <div class="flex items-center gap-2 font-medium">
               {/* Fargen settes med style, fordi den kommer fra data. Tailwind finner ikke klasser som lages i koden. */}
               <span class="rounded-md px-1.5 py-0.5 text-xs text-white" style={`background:${linje.farge}`}>

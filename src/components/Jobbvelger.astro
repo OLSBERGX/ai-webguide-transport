@@ -1,0 +1,62 @@
+---
+// «Hvilken jobb vil du bli kvitt?» Klikk på en jobb, så lyser riktig linje opp i linjekartet.
+import { jobber } from '../data/jobber';
+---
+
+<div class="text-center">
+  <p class="font-medium">Hvilken jobb vil du bli kvitt?</p>
+
+  <div class="mx-auto mt-4 flex max-w-3xl flex-wrap justify-center gap-2">
+    {
+      jobber.map((jobb) => (
+        // data-linje = egen merkelapp vi finner igjen i skriptet under (knapp.dataset.linje).
+        // aria-pressed = forteller skjermlesere at knappen er av/på. Tailwinds aria-pressed:
+        // styler knappen når den er «på».
+        <button
+          type="button"
+          data-linje={jobb.linje}
+          aria-pressed="false"
+          class="jobb-knapp min-h-11 rounded-full border border-kant bg-flate px-4 text-sm transition-colors hover:border-tekst-dempet focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aksent aria-pressed:border-aksent aria-pressed:bg-aksent aria-pressed:text-pa-aksent"
+        >
+          {jobb.tekst}
+        </button>
+      ))
+    }
+  </div>
+
+  <p class="mt-3 text-sm text-tekst-dempet">Velg én, så lyser riktig linje opp i kartet under.</p>
+</div>
+
+<script>
+  // Alle jobbknappene, og alle radene i linjekartet (de har data-linje-rad, se Linjekart.astro).
+  const knapper = document.querySelectorAll<HTMLButtonElement>('.jobb-knapp');
+  const rader = document.querySelectorAll<HTMLElement>('[data-linje-rad]');
+
+  // Demper alle linjer unntatt den valgte. Med null blir alle linjene vanlige igjen.
+  // toggleAttribute(navn, true/false) legger til eller fjerner attributtet data-dempet.
+  // Selve dempingen skjer i CSS (data-dempet:opacity-25 i Linjekart.astro).
+  function visLinje(linje: string | null) {
+    rader.forEach((rad) => {
+      const skalDempes = linje !== null && rad.dataset.linjeRad !== linje;
+      rad.toggleAttribute('data-dempet', skalDempes);
+    });
+  }
+
+  knapper.forEach((knapp) => {
+    knapp.addEventListener('click', () => {
+      // Var denne knappen allerede valgt? Da skal et nytt klikk nullstille.
+      const varValgt = knapp.getAttribute('aria-pressed') === 'true';
+
+      // Slå av alle knappene først, så bare én kan være valgt om gangen.
+      knapper.forEach((k) => k.setAttribute('aria-pressed', 'false'));
+
+      if (varValgt) {
+        visLinje(null);
+      } else {
+        knapp.setAttribute('aria-pressed', 'true');
+        // dataset.linje leser data-linje="…" fra knappen. «?? null» = bruk null hvis den mangler.
+        visLinje(knapp.dataset.linje ?? null);
+      }
+    });
+  });
+</script>
