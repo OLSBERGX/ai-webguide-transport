@@ -51,6 +51,14 @@ export function merkFullfort(id: string) {
   }
 }
 
+// Angrer: fjerner krysset for en guide.
+// filter() lager en ny liste med alle id-ene UNNTATT denne.
+export function fjernFullfort(id: string) {
+  const fremdrift = hentFremdrift();
+  fremdrift.fullfort = fremdrift.fullfort.filter((f) => f !== id);
+  lagre(fremdrift);
+}
+
 // Husker hvilken guide leseren sist åpnet, så forsiden kan si «Fortsett der du slapp».
 export function settSistBesokt(id: string, tittel: string) {
   const fremdrift = hentFremdrift();
@@ -58,16 +66,22 @@ export function settSistBesokt(id: string, tittel: string) {
   lagre(fremdrift);
 }
 
-// Fyller inn prikkene for fullførte stasjoner, både i linjekartet og i guidens marg.
-// Finner alle elementer med data-guide="…" og gir dem data-fullfort. Fargen fikses i CSS.
+// Oppdaterer prikkene for stasjonene, både i linjekartet og i guidens marg.
+// Fullført → prikken får data-fullfort (fylles inn i CSS). Ikke fullført → attributtene fjernes,
+// så prikken blir tom igjen hvis leseren har angret.
 export function visFullforte() {
   const { fullfort } = hentFremdrift();
   document.querySelectorAll<HTMLElement>('[data-guide]').forEach((prikk) => {
-    if (fullfort.includes(prikk.dataset.guide ?? '')) {
-      prikk.setAttribute('data-fullfort', '');
+    const erFerdig = fullfort.includes(prikk.dataset.guide ?? '');
+    // toggleAttribute(navn, true/false): legger til eller fjerner attributtet.
+    prikk.toggleAttribute('data-fullfort', erFerdig);
+    if (erFerdig) {
       // For skjermlesere: prikken leses opp som «Fullført».
       prikk.setAttribute('role', 'img');
       prikk.setAttribute('aria-label', 'Fullført');
+    } else {
+      prikk.removeAttribute('role');
+      prikk.removeAttribute('aria-label');
     }
   });
 }

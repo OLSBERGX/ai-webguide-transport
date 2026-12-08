@@ -45,6 +45,14 @@ const { guideId, erEndestasjon, linjeNavn } = Astro.props;
       Den er fylt inn i linjekartet ditt.
       {erEndestasjon ? ' Velg en ny linje når du er klar.' : ' Ta neste stopp når du er klar.'}
     </p>
+    <!-- Angre: for deg som trykket «Ja» ved et uhell. Fjerner krysset og viser spørsmålet igjen. -->
+    <button
+      type="button"
+      data-angre
+      class="mt-4 min-h-11 rounded-full border border-kant bg-flate px-4 text-sm text-tekst-dempet hover:text-tekst focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aksent"
+    >
+      ↺ Angre, jeg er ikke ferdig likevel
+    </button>
   </div>
 
   <div data-hjelp hidden role="status" class="mt-4 text-tekst-dempet">
@@ -54,7 +62,7 @@ const { guideId, erEndestasjon, linjeNavn } = Astro.props;
 </section>
 
 <script>
-  import { erFullfort, merkFullfort, visFullforte } from '../../scripts/fremdrift';
+  import { erFullfort, merkFullfort, fjernFullfort, visFullforte } from '../../scripts/fremdrift';
 
   // Finn boksen og delene i den. «!» = vi lover TypeScript at de finnes (de står i HTML-en over).
   const boks = document.querySelector<HTMLElement>('[data-fikk-du]');
@@ -80,6 +88,16 @@ const { guideId, erEndestasjon, linjeNavn } = Astro.props;
       visRos(); // vis ros
       visFullforte(); // fyll inn prikken i margen
       ros.focus(); // flytt fokus, så tastaturbrukere ikke blir stående på en skjult knapp
+    });
+
+    // Angre: fjern krysset, tøm prikken, og vis spørsmålet igjen.
+    boks.querySelector('[data-angre]')?.addEventListener('click', () => {
+      fjernFullfort(guideId);
+      visFullforte();
+      ros.hidden = true;
+      sporsmal.hidden = false;
+      // Fokus til «Ja»-knappen, så tastaturbrukere havner et naturlig sted.
+      boks.querySelector<HTMLButtonElement>('[data-ja]')?.focus();
     });
 
     boks.querySelector('[data-nei]')?.addEventListener('click', () => {
