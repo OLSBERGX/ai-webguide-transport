@@ -1,20 +1,37 @@
 ---
 tittel: Booking til sjåfør som utkast
 ingress: Slik lar jeg en AI-agent skrive bookingen til sjåføren i det øyeblikket bilen er meldt inn, med lastested, leveringssted, tider og referanser hentet fra lastelisten.
+utfall: En ferdig skrevet booking ligger klar i innboksen hver gang en bil meldes inn. Du ser over og trykker send.
 linje: l2
 rekkefolge: 1
 type: Video · mal
 niva: middels
+reisetid: 15
+verktoy: [ChatGPT eller Claude, Lasteliste i Excel]
 ---
 
-import Prompt from '../../../components/Prompt.astro';
+<ForEtter
+  for="Åpne lastelisten. Finn lasset. Kopier adresser, tider og referanser. Lim inn i e-post. Dobbeltsjekk. Send. Gjenta for neste bil."
+  etter="Bilen meldes inn. Utkastet ligger klart i innboksen. Du ser over og trykker send."
+/>
 
 ## Steg for steg
 
-1. **Bestem hvor bilen «meldes inn».** En e-post, en rad i et regneark eller en melding. Agenten trenger ett fast sted å se etter.
-2. **Gi agenten tilgang til lastelisten.** Jo ryddigere listen er, jo bedre blir bookingen.
-3. **Lim inn prompten under og tilpass den.**
-4. **La den lagre som utkast, aldri sende selv.**
+<Steg nr={1} tittel="Bestem hvor bilen «meldes inn»">
+  Det kan være en e-post fra sjåføren, en rad i et regneark eller en melding. Agenten trenger ett fast sted å se etter.
+</Steg>
+
+<Steg nr={2} tittel="Gi agenten tilgang til lastelisten">
+  Her henter den adresser, tider og referanser. Jo ryddigere <Ord ord="lasteliste">lastelisten</Ord> er, jo bedre blir bookingen.
+</Steg>
+
+<Steg nr={3} tittel="Lim inn prompten under og tilpass den">
+  Bytt ut feltene med det dere faktisk bruker. Viktigst: <Ord ord="prompt">prompten</Ord> skal be agenten markere det som mangler i stedet for å gjette.
+</Steg>
+
+<Steg nr={4} tittel="La den lagre som utkast, aldri sende selv">
+  Du ser over og trykker send. Et <Ord ord="utkast" /> betyr at du har kontrollen mens jobben gjøres for deg.
+</Steg>
 
 <Prompt tittel="Prompt: booking til sjåfør">
 {`Du er disponent i et norsk transportfirma.
@@ -26,3 +43,11 @@ referansenummer, antall paller og vekt, og kontaktperson.
 Mangler noe, skriv [MANGLER: felt] i stedet for å gjette.
 Send aldri. Lagre som utkast.`}
 </Prompt>
+
+<VanligeFeil>
+  **Agenten finner ikke lasset.** Sjekk at referansen i innmeldingen skrives likt som i lastelisten, for eksempel med eller uten mellomrom.
+
+  **Bookingen blir for lang.** Legg til «Maks 8 linjer» nederst i prompten.
+
+  **Den gjetter på tider.** Gjenta i prompten: «Skriv [MANGLER: felt] i stedet for å gjette.»
+</VanligeFeil>

@@ -1,0 +1,23 @@
+---
+// Ett steg i «Steg for steg»: nummer i en rund prikk, tittel, og forklaring under.
+// Bruk i MDX:
+//   <Steg nr={1} tittel="Bestem hvor bilen meldes inn">Forklaring her.</Steg>
+// nr={1} med krøllparentes = et tall. nr="1" ville vært tekst.
+interface Props {
+  nr: number;
+  tittel: string;
+}
+const { nr, tittel } = Astro.props;
+---
+
+<div class="my-6 flex gap-4">
+  <!-- shrink-0 = prikken skal aldri klemmes mindre når teksten er lang -->
+  <span class="grid size-9 shrink-0 place-items-center rounded-full bg-tekst text-sm font-semibold text-bakgrunn">
+    {nr}
+  </span>
+  <div>
+    <p class="text-lg font-semibold">{tittel}</p>
+    <!-- slot = forklaringen som står mellom <Steg> og </Steg> i MDX-filen -->
+    <div class="mt-1 text-tekst-dempet"><slot /></div>
+  </div>
+</div>

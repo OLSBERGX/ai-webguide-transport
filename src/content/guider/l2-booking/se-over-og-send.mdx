@@ -1,14 +1,25 @@
 ---
 tittel: Se over og send
 ingress: En kort sjekkliste før du trykker send på et utkast agenten har laget.
+utfall: Du vet nøyaktig hva du skal sjekke, så du kan sende trygt på under ett minutt.
 linje: l2
 rekkefolge: 2
 type: Sjekkliste
+reisetid: 5
 ---
+
+<ForEtter
+  for="Du leser hele utkastet ord for ord, usikker på hva du egentlig ser etter."
+  etter="Fire raske sjekker. Stemmer de, trykker du send."
+/>
 
 ## Sjekk dette før du sender
 
-- [ ] Riktig sjåfør og bil
-- [ ] Lastested og leveringssted stemmer med ordren
-- [ ] Ingen `[MANGLER: …]` igjen i teksten
-- [ ] Referansenummer er med
+<Steg nr={1} tittel="Riktig sjåfør og bil">Navn og registreringsnummer stemmer med innmeldingen.</Steg>
+<Steg nr={2} tittel="Riktige adresser">Lastested og leveringssted stemmer med ordren.</Steg>
+<Steg nr={3} tittel="Ingen hull">Det står ingen `[MANGLER: …]` igjen i teksten.</Steg>
+<Steg nr={4} tittel="Referansen er med">Uten den blir det trøbbel på lager og i faktureringen.</Steg>
+
+<VanligeFeil>
+  **Det står [MANGLER] i utkastet.** Det er bra! Agenten gjettet ikke. Fyll inn selv, eller rett opp lastelisten, så slipper du det neste gang.
+</VanligeFeil>

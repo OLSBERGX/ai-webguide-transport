@@ -1,0 +1,22 @@
+---
+// Sammenleggbar boks med vanlige feil. Bruker <details>, som nettleseren kan åpne og
+// lukke helt selv: null JavaScript. https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details
+// data-vanlige-feil lar «Fikk du det til?»-knappen finne og åpne boksen.
+---
+
+<details data-vanlige-feil class="group my-8 rounded-kort border border-kant bg-flate">
+  <!--
+    summary = det som alltid vises og kan klikkes.
+    list-none fjerner standardpilen. [&::-webkit-details-marker]:hidden gjør det samme i Safari.
+  -->
+  <summary
+    class="flex min-h-11 cursor-pointer list-none items-center justify-between p-5 font-semibold [&::-webkit-details-marker]:hidden"
+  >
+    Sitter du fast? Vanlige feil og hvordan du fikser dem
+    <!-- group-open: = styl pilen når <details> (gruppen) er åpen. Pilen snus. -->
+    <span class="transition-transform group-open:rotate-180">⌄</span>
+  </summary>
+  <div class="space-y-3 px-5 pb-5 text-tekst-dempet">
+    <slot />
+  </div>
+</details>

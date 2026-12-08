@@ -1,0 +1,49 @@
+---
+// Et fagord med stiplet strek under. Klikk på det, så får du en liten forklaring.
+// Bruk i MDX:  <Ord ord="prompt" />  eller  <Ord ord="prompt">prompten</Ord>
+// Forklaringen hentes fra src/data/ordliste.ts, så den står bare ett sted.
+//
+// Boblen bruker «popover», som er innebygd i nettleseren: den åpnes, lukkes med Esc
+// eller klikk utenfor, helt uten JavaScript. https://developer.mozilla.org/en-US/docs/Web/API/Popover_API
+import { ordliste } from '../../data/ordliste';
+
+interface Props {
+  ord: string;
+}
+const { ord } = Astro.props;
+
+// Slå opp ordet. Finnes det ikke, stopper bygget med en feilmelding som sier hva som er galt.
+const oppslag = ordliste[ord];
+if (!oppslag) {
+  throw new Error(`Ordet «${ord}» finnes ikke i src/data/ordliste.ts`);
+}
+
+// Hver boble trenger en unik id, så knappen vet hvilken boble den skal åpne.
+// Math.random() gir et tilfeldig tall, som vi gjør om til korte bokstaver: f.eks. "k3x9a".
+const id = `ord-${ord}-${Math.random().toString(36).slice(2, 7)}`;
+
+// Har MDX-filen skrevet egen tekst mellom <Ord> og </Ord>? Ellers vises ordet fra ordlisten.
+const harEgenTekst = Astro.slots.has('default');
+---
+
+<!-- popovertarget = «denne knappen åpner og lukker elementet med denne id-en» -->
+<button
+  type="button"
+  popovertarget={id}
+  class="cursor-help underline decoration-aksent decoration-dotted decoration-2 underline-offset-4"
+>
+  {harEgenTekst ? <slot /> : oppslag.ord}
+</button>
+
+<!--
+  span i stedet for div, fordi ordet ofte står midt i et avsnitt (<p>), og div er ikke lov der.
+  m-auto midtstiller boblen. backdrop: = det halvgjennomsiktige laget bak boblen.
+-->
+<span
+  popover
+  id={id}
+  class="m-auto max-w-sm rounded-kort border border-kant bg-flate p-6 text-tekst shadow-xl backdrop:bg-black/20"
+>
+  <span class="block font-semibold">{oppslag.ord}</span>
+  <span class="mt-2 block text-tekst-dempet">{oppslag.forklaring}</span>
+</span>

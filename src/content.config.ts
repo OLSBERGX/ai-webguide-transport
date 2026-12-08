@@ -16,6 +16,9 @@ const guider = defineCollection({
   schema: z.object({
     tittel: z.string(), // må være tekst
     ingress: z.string(),
+    utfall: z.string(), // «Dette får du til»: én setning om resultatet leseren sitter igjen med
+    reisetid: z.number().int().positive(), // omtrent hvor mange minutter guiden tar
+    verktoy: z.array(z.string()).default([]), // liste med tekst, f.eks. ['ChatGPT', 'Excel']. Mangler den: tom liste
     linje: z.enum(['l0', 'l1', 'l2', 'l3', 'l4', 'l5']), // må være én av disse
     rekkefolge: z.number().int().positive(), // stasjonsnummer på linjen: 1, 2, 3 …
     type: z.string(), // vises under stasjonen, f.eks. «Prompt-mal» eller «Les · 6 min»

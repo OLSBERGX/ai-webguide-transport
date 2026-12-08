@@ -13,8 +13,9 @@ tomkjoring/
 ├── src/
 │   ├── content/guider/     ← én MDX-fil per guide, i mappe per linje (l0-start-her/, l2-booking/ …)
 │   ├── content.config.ts   ← schema (Zod) for guidene
-│   ├── data/               ← faste lister i TypeScript (linjer.ts: de seks linjene)
+│   ├── data/               ← faste lister i TypeScript (linjer, jobber, ordliste)
 │   ├── components/         ← gjenbrukbare deler (Astro, React bare når interaktivt)
+│   │   └── guide/          ← byggeklosser til guidene (Steg, ForEtter, VanligeFeil, Ord …), sendes inn til MDX uten import
 │   ├── layouts/            ← sidemaler (Base, Guide)
 │   ├── pages/              ← ruter: index.astro, guider/[...slug].astro
 │   └── styles/             ← global CSS
