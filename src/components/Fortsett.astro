@@ -1,0 +1,34 @@
+---
+// «Fortsett der du slapp» på forsiden. Skjult for nye besøkende.
+// Skriptet viser den bare hvis nettleseren husker en guide leseren har åpnet før.
+---
+
+<!-- hidden fra start. Lenken og tittelen fylles inn av skriptet. -->
+<a
+  data-fortsett
+  hidden
+  href="/"
+  class="mx-auto mt-8 flex max-w-md items-center justify-between gap-4 rounded-kort border border-kant bg-flate px-5 py-4 text-left transition-colors hover:border-aksent"
+>
+  <span>
+    <span class="block text-sm text-tekst-dempet">Fortsett der du slapp</span>
+    <span data-fortsett-tittel class="font-medium"></span>
+  </span>
+  <span class="text-xl text-aksent">→</span>
+</a>
+
+<script>
+  import { hentFremdrift } from '../scripts/fremdrift';
+
+  const lenke = document.querySelector<HTMLAnchorElement>('[data-fortsett]');
+  const tittel = document.querySelector<HTMLElement>('[data-fortsett-tittel]');
+  const { sistBesokt } = hentFremdrift();
+
+  // Bare hvis alt finnes: sett adresse og tittel, og vis boksen.
+  if (lenke && tittel && sistBesokt) {
+    lenke.href = `/guider/${sistBesokt.id}`;
+    // textContent (ikke innerHTML) = teksten settes inn som ren tekst, aldri som HTML. Tryggest.
+    tittel.textContent = sistBesokt.tittel;
+    lenke.hidden = false;
+  }
+</script>
