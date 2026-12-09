@@ -3,10 +3,10 @@
 // Bruk i MDX:
 //   <Steg nr={1} tittel="Bestem hvor bilen meldes inn">Forklaring her.</Steg>
 // nr={1} med krøllparentes = et tall. nr="1" ville vært tekst.
-interface Props {
+type Props = {
   nr: number;
   tittel: string;
-}
+};
 const { nr, tittel } = Astro.props;
 ---
 

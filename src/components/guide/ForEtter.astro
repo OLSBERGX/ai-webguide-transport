@@ -1,10 +1,10 @@
 ---
 // To kort ved siden av hverandre: hvordan jobben gjøres i dag, og hvordan den blir med AI.
 // Bruk i MDX: <ForEtter for="…" etter="…" />
-interface Props {
+type Props = {
   for: string;
   etter: string;
-}
+};
 // «for» er et reservert ord i JavaScript (brukes i for-løkker), så vi gir det et nytt navn: for → forTekst.
 const { for: forTekst, etter } = Astro.props;
 ---

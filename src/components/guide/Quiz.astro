@@ -6,9 +6,9 @@
 //     <Svar riktig forklaring="…">Skrive [MANGLER: felt]</Svar>
 //   </Quiz>
 // Det kan være flere quizer på samme side. Hver boks styrer bare sine egne svar.
-interface Props {
+type Props = {
   sporsmal: string;
-}
+};
 const { sporsmal } = Astro.props;
 ---
 

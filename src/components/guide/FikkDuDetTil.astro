@@ -2,11 +2,11 @@
 // «Fikk du det til?» nederst i hver guide.
 //   Ja  → stasjonen krysses av (lagres i nettleseren) og du får en liten ros.
 //   Nei → «Vanlige feil» åpnes, og du får en vennlig hjelpetekst.
-interface Props {
+type Props = {
   guideId: string;
   erEndestasjon: boolean; // true hvis dette er siste stasjon på linjen
   linjeNavn: string;
-}
+};
 const { guideId, erEndestasjon, linjeNavn } = Astro.props;
 ---
 
@@ -69,7 +69,7 @@ const { guideId, erEndestasjon, linjeNavn } = Astro.props;
   </div>
 
   <div data-hjelp hidden role="status" class="mt-4 text-tekst-dempet">
-    Helt vanlig, det går de fleste slik første gang. Se «Vanlige feil» over. Står du fortsatt fast, send meg en
+    Det er helt vanlig og du er ikke alene. Se «Vanlige feil» over. Står du fortsatt fast, send meg en
     melding på LinkedIn, så hjelper jeg deg.
   </div>
 </section>

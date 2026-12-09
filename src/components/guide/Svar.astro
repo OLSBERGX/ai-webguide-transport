@@ -3,10 +3,10 @@
 //   <Svar riktig forklaring="Hvorfor dette er riktig.">Svarteksten</Svar>
 //   <Svar forklaring="Hvorfor dette ikke er best.">Svarteksten</Svar>
 // «riktig» uten verdi i MDX betyr riktig={true}.
-interface Props {
+type Props = {
   riktig?: boolean;
   forklaring: string;
-}
+};
 const { riktig = false, forklaring } = Astro.props;
 ---
 

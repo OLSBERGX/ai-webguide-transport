@@ -1,9 +1,9 @@
 ---
 // Boks med en prompt og en «Kopier»-knapp. Brukes inne i MDX-guidene slik:
 //   <Prompt tittel="…">{`prompten her`}</Prompt>
-interface Props {
+type Props = {
   tittel: string;
-}
+};
 const { tittel } = Astro.props;
 ---
 

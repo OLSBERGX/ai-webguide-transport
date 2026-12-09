@@ -10,11 +10,11 @@ import Header from '../components/Header.astro';
 import '../styles/global.css';
 
 // Props = data som sendes INN til komponenten, som attributter i HTML.
-// interface beskriver hvilke props som er lov. «?» betyr valgfri.
-interface Props {
+// type beskriver hvilke props som er lov. «?» betyr valgfri.
+type Props = {
   tittel: string;
   beskrivelse?: string;
-}
+};
 
 // Hent ut props. Mangler beskrivelse, brukes standardteksten etter «=».
 const {

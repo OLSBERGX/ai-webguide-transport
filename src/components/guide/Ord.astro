@@ -7,9 +7,9 @@
 // eller klikk utenfor, helt uten JavaScript. https://developer.mozilla.org/en-US/docs/Web/API/Popover_API
 import { ordliste } from '../../data/ordliste';
 
-interface Props {
+type Props = {
   ord: string;
-}
+};
 const { ord } = Astro.props;
 
 // Slå opp ordet. Finnes det ikke, stopper bygget med en feilmelding som sier hva som er galt.

@@ -4,6 +4,7 @@ Gratis norsk nettside med AI-guider for transportbransjen. Målgruppe: speditør
  
 ## Stack
 - Astro + TypeScript, ESM (`type: module`, `import`, aldri `require`)
+- Bruk `type`, ikke `interface` (også for `Props`). Trengs `interface` en gang (f.eks. sammenslåing av deklarasjoner): forklar hvorfor og spør før du bruker det
 - Guider som MDX i content collections, schema med Zod
 - Tailwind. React bare for interaktive deler
 - Statisk side. Ønske-skjema: skjematjeneste først, senere Astro-endepunkt + Zod + Postgres
