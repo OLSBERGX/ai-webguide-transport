@@ -1,0 +1,42 @@
+---
+// Én versjon av en prompt som vokser gjennom guiden (versjon 1, 2, 3 …).
+// Øverst: vanlig promptboks med kopiknapp (gjenbruker Prompt.astro).
+// Under: «Nytt i denne versjonen», som forklarer hva som er lagt til og hvorfor.
+//
+// Bruk i MDX:
+//   <PromptVersjon versjon={2} tittel="Fast mal" prompt={`prompten her`}>
+//     - **Rolle:** hvorfor rollen hjelper
+//     - **Fast mal:** hvorfor malen hjelper
+//   </PromptVersjon>
+//
+// Prompten sendes som en prop (prompt={…}), og forklaringen står mellom taggene (slot).
+// Da har hver bit sin egen plass, og vi slipper navngitte slots.
+import Prompt from '../Prompt.astro';
+
+type Props = {
+  versjon: number;
+  tittel: string;
+  prompt: string;
+};
+const { versjon, tittel, prompt } = Astro.props;
+
+// Astro.slots.has('default') = «står det noe mellom taggene?»
+// Versjon 1 har ofte ingenting nytt å forklare, og da skal «Nytt»-boksen ikke vises.
+const harNytt = Astro.slots.has('default');
+---
+
+<div class="my-8">
+  <Prompt tittel={`Versjon ${versjon} · ${tittel}`} luft="my-0">{prompt}</Prompt>
+
+  {
+    harNytt && (
+      <div class="mt-3 rounded-kort bg-varm-flate p-5 sm:p-6">
+        <p class="text-sm font-semibold text-varm-tekst">Nytt i denne versjonen</p>
+        {/* [&_ul]:… styler punktlisten som kommer fra Markdown inne i slot-en */}
+        <div class="mt-2 [&_li]:mt-2 [&_ul]:list-disc [&_ul]:pl-5">
+          <slot />
+        </div>
+      </div>
+    )
+  }
+</div>

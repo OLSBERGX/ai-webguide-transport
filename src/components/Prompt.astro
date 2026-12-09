@@ -3,12 +3,18 @@
 //   <Prompt tittel="…">{`prompten her`}</Prompt>
 type Props = {
   tittel: string;
+  // Valgfri luft rundt boksen. Standard er my-8. PromptVersjon sender inn «my-0»,
+  // fordi den legger sin egen «Nytt»-boks tett under.
+  luft?: string;
 };
-const { tittel } = Astro.props;
+const { tittel, luft = 'my-8' } = Astro.props;
 ---
 
-<!-- Klassen «prompt» brukes ikke til styling, men som merkelapp skriptet under leter etter. -->
-<div class="prompt my-8 overflow-hidden rounded-kort border border-kant">
+<!--
+  Klassen «prompt» brukes ikke til styling, men som merkelapp skriptet under leter etter.
+  class:list slår sammen faste klasser og klassen i «luft» til én class-tekst.
+-->
+<div class:list={['prompt overflow-hidden rounded-kort border border-kant', luft]}>
   <div class="flex items-center justify-between bg-flate-dempet px-5 py-3">
     <span class="text-sm font-semibold">{tittel}</span>
     <button
