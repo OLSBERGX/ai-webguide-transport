@@ -45,14 +45,27 @@ const { guideId, erEndestasjon, linjeNavn } = Astro.props;
       Den er fylt inn i linjekartet ditt.
       {erEndestasjon ? ' Velg en ny linje når du er klar.' : ' Ta neste stopp når du er klar.'}
     </p>
-    <!-- Angre: for deg som trykket «Ja» ved et uhell. Fjerner krysset og viser spørsmålet igjen. -->
-    <button
-      type="button"
-      data-angre
-      class="mt-4 min-h-11 rounded-full border border-kant bg-flate px-4 text-sm text-tekst-dempet hover:text-tekst focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aksent"
-    >
-      ↺ Angre, jeg er ikke ferdig likevel
-    </button>
+    <!-- To valg ved siden av hverandre (flex-wrap = de legger seg under hverandre på smal skjerm) -->
+    <div class="mt-4 flex flex-wrap items-center gap-2">
+      <!--
+        Tilbake til linjekartet: en vanlig lenke. #linjekartet på slutten = hopp rett ned til
+        elementet med id="linjekartet" på forsiden. Der ser du prikken du nettopp fylte inn.
+      -->
+      <a
+        href="/#linjekartet"
+        class="inline-flex min-h-11 items-center rounded-full bg-aksent px-5 text-sm font-medium text-pa-aksent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aksent"
+      >
+        Tilbake til linjekartet →
+      </a>
+      <!-- Angre: for deg som trykket «Ja» ved et uhell. Fjerner krysset og viser spørsmålet igjen. -->
+      <button
+        type="button"
+        data-angre
+        class="min-h-11 rounded-full border border-kant bg-flate px-4 text-sm text-tekst-dempet hover:text-tekst focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aksent"
+      >
+        ↺ Angre, jeg er ikke ferdig
+      </button>
+    </div>
   </div>
 
   <div data-hjelp hidden role="status" class="mt-4 text-tekst-dempet">
