@@ -10,7 +10,8 @@ tomkjoring/
 │   ├── designverdier.md    ← farger, skrift, hjørner, avstander
 │   ├── skisse/             ← fasit: skjermbilder + skisse-HTML
 │   ├── komponenter/        ← nærbilder av én del om gangen
-│   └── inspirasjon/        ← bilder + notater.md (hva jeg liker)
+│   ├── inspirasjon/        ← bilder + notater.md (hva jeg liker)
+│   └── utkast/             ← guideutkast til gjennomlesing, før de flyttes inn i src/content/guider/
 ├── src/
 │   ├── content/guider/     ← én MDX-fil per guide, i mappe per linje (l0-start-her/, l2-booking/ …)
 │   ├── content.config.ts   ← schema (Zod) for guidene
