@@ -16,6 +16,10 @@ Gratis norsk nettside med AI-guider for transportbransjen. Målgruppe: speditør
 ## Design
 Myk og varm, lyst og mørkt tema. Aksent: sky-600 (#0284C7). Lyst tema: hvit bakgrunn, tekst #27272A. Tredje farge: myk oransje (#FBEDE6, tekst #9A3F22).
  
+## Start og slutt på en økt
+- Start: les `NESTE.md` for status, neste steg og løse tråder.
+- «Vi avslutter»: sjekk at alt er committet og pushet, og skriv om `NESTE.md` (kort, ikke logg).
+
 ## Filer å lese ved behov
 - Mappestruktur og navneregler: `STRUKTUR.md` (les før du lager nye filer eller mapper)
 - Design: `design/README.md` (les før du lager eller endrer design)

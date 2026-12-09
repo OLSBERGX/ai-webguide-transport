@@ -4,6 +4,7 @@
 tomkjoring/
 ├── CLAUDE.md               ← regler for alle agenter
 ├── STRUKTUR.md             ← denne filen
+├── NESTE.md                ← hvor vi slapp, neste steg, løse tråder (skrives om hver økt)
 ├── design/                 ← referanse, publiseres ikke
 │   ├── README.md           ← les først ved designarbeid
 │   ├── designverdier.md    ← farger, skrift, hjørner, avstander
