@@ -32,7 +32,7 @@ const guider = await getCollection('guider', ({ data }) => !data.utkast);
           <li
             data-linje-rad={linje.id}
             style={`--linjefarge:${linje.farge}`}
-            class="grid gap-4 transition-opacity duration-300 data-dempet:opacity-25 sm:grid-cols-[160px_1fr] sm:items-start"
+            class="grid gap-4 transition-opacity data-dempet:opacity-25 sm:grid-cols-[160px_1fr] sm:items-start"
           >
             <div class="flex items-center gap-2 font-medium">
               <span class="rounded-md bg-(--linjefarge) px-1.5 py-0.5 text-xs text-white">{linje.kode}</span>
