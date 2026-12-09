@@ -17,6 +17,8 @@ import Steg from '../../components/guide/Steg.astro';
 import VanligeFeil from '../../components/guide/VanligeFeil.astro';
 import Ord from '../../components/guide/Ord.astro';
 import FikkDuDetTil from '../../components/guide/FikkDuDetTil.astro';
+import Quiz from '../../components/guide/Quiz.astro';
+import Svar from '../../components/guide/Svar.astro';
 
 // getStaticPaths er en spesiell funksjon Astro kaller når siden bygges.
 // Den skal svare på: «Hvilke adresser finnes, og hva skal hver side få med seg?»
@@ -175,7 +177,7 @@ const { Content: Innhold } = await render(guide);
       <div
         class="mt-10 space-y-4 [&_h2]:mt-12 [&_h2]:font-overskrift [&_h2]:text-3xl [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6"
       >
-        <Innhold components={{ Prompt, ForEtter, Steg, VanligeFeil, Ord }} />
+        <Innhold components={{ Prompt, ForEtter, Steg, VanligeFeil, Ord, Quiz, Svar }} />
       </div>
 
       <!-- !nesteStopp = «det finnes ingen neste stopp», altså er dette endestasjonen -->

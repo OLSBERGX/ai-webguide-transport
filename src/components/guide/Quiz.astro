@@ -1,0 +1,102 @@
+---
+// Hurtigquiz: ett spørsmål, noen svar, og beskjed med en gang du klikker.
+// Bruk i MDX:
+//   <Quiz sporsmal="Hva bør AI-en gjøre når noe mangler?">
+//     <Svar forklaring="…">Gjette</Svar>
+//     <Svar riktig forklaring="…">Skrive [MANGLER: felt]</Svar>
+//   </Quiz>
+// Det kan være flere quizer på samme side. Hver boks styrer bare sine egne svar.
+interface Props {
+  sporsmal: string;
+}
+const { sporsmal } = Astro.props;
+---
+
+<div data-quiz class="my-10 rounded-stor border border-kant bg-flate-dempet p-6 sm:p-8">
+  <p class="text-xs tracking-widest text-tekst-dempet uppercase">Hurtigquiz</p>
+  <p class="mt-2 font-overskrift text-2xl leading-snug">{sporsmal}</p>
+
+  <!-- Svarene (<Svar>-ene fra MDX) havner her -->
+  <div class="mt-5 grid gap-3"><slot /></div>
+
+  <!--
+    Tilbakemeldingen. Skjult til leseren har svart.
+    role="status" = skjermlesere leser den opp. tabindex="-1" = skriptet kan flytte fokus hit.
+  -->
+  <div
+    data-tilbakemelding
+    hidden
+    role="status"
+    tabindex="-1"
+    class="mt-5 rounded-kort p-5 outline-none data-[resultat=feil]:bg-status-feil/10 data-[resultat=riktig]:bg-status-ferdig/10"
+  >
+    <p data-overskrift class="font-semibold"></p>
+    <p data-forklaring class="mt-1 text-tekst-dempet"></p>
+    <p data-riktig-forklaring class="mt-2 text-tekst-dempet"></p>
+    <button
+      type="button"
+      data-igjen
+      class="mt-4 min-h-11 rounded-full border border-kant bg-flate px-4 text-sm hover:border-tekst-dempet focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aksent"
+    >
+      ↺ Ta den på nytt
+    </button>
+  </div>
+</div>
+
+<script>
+  // Gå gjennom hver quiz på siden, så flere quizer ikke blander svarene sine.
+  document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
+    const svar = quiz.querySelectorAll<HTMLButtonElement>('[data-svar]');
+    const tilbake = quiz.querySelector<HTMLElement>('[data-tilbakemelding]')!;
+    const overskrift = quiz.querySelector<HTMLElement>('[data-overskrift]')!;
+    const forklaring = quiz.querySelector<HTMLElement>('[data-forklaring]')!;
+    const riktigForklaring = quiz.querySelector<HTMLElement>('[data-riktig-forklaring]')!;
+
+    // Markerer ett svar som riktig (✓) eller feil (✗). Fargen kommer fra data-resultat i CSS.
+    function marker(knapp: HTMLButtonElement, resultat: 'riktig' | 'feil') {
+      knapp.dataset.resultat = resultat;
+      knapp.querySelector('[data-ikon]')!.textContent = resultat === 'riktig' ? '✓' : '✗';
+    }
+
+    svar.forEach((valgt) => {
+      valgt.addEventListener('click', () => {
+        const erRiktig = valgt.hasAttribute('data-riktig');
+        const riktigSvar = quiz.querySelector<HTMLButtonElement>('[data-riktig]');
+
+        // Lås alle svarene, så man ikke kan klikke videre etter at man har svart.
+        // Svar som verken er valgt eller riktige, dempes, så blikket går til det som betyr noe.
+        svar.forEach((k) => {
+          k.disabled = true;
+          if (k !== valgt && k !== riktigSvar) k.toggleAttribute('data-dempet', true);
+        });
+
+        // Valgt svar blir grønt eller rødt. Var det feil, viser vi også hvilket som var riktig,
+        // akkurat som Duolingo: du lærer mest av å se fasiten med en gang.
+        marker(valgt, erRiktig ? 'riktig' : 'feil');
+        if (!erRiktig && riktigSvar) marker(riktigSvar, 'riktig');
+
+        // Fyll inn tilbakemeldingen. textContent = ren tekst, aldri HTML.
+        tilbake.dataset.resultat = erRiktig ? 'riktig' : 'feil';
+        overskrift.textContent = erRiktig ? 'Riktig! Godt sett.' : 'Ikke helt, men nå vet du hvorfor.';
+        forklaring.textContent = valgt.dataset.forklaring ?? '';
+        // Ved feil svar: forklar også hvorfor det riktige er riktig.
+        riktigForklaring.textContent =
+          !erRiktig && riktigSvar ? `Riktig svar: ${riktigSvar.dataset.forklaring ?? ''}` : '';
+        tilbake.hidden = false;
+        tilbake.focus(); // flytt fokus, så tastaturbrukere ikke står igjen på en låst knapp
+      });
+    });
+
+    // «Ta den på nytt»: nullstill alt til slik det var før man svarte.
+    quiz.querySelector('[data-igjen]')?.addEventListener('click', () => {
+      svar.forEach((k) => {
+        k.disabled = false;
+        delete k.dataset.resultat; // fjerner data-resultat
+        k.removeAttribute('data-dempet');
+        k.querySelector('[data-ikon]')!.textContent = '';
+      });
+      tilbake.hidden = true;
+      svar[0]?.focus();
+    });
+  });
+</script>

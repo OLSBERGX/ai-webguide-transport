@@ -21,7 +21,7 @@ Linjefarger (linjekartet, samme i begge tema):
 L0 #5B6470 · L1 #2F7F76 · L2 #C2611F · L3 #3E64C4 · L4 #8A55B0 · L5 #B23E62
 
 Statusfarger («du er her»-prikken i guiden, pulserer):
-status-underveis #F59E0B (gul) · status-ferdig #10B981 (grønn, endestasjon)
+status-underveis #F59E0B (gul) · status-ferdig #10B981 (grønn, endestasjon og riktig svar) · status-feil #E5484D (rød, feil svar i quiz)
 
 ## Skrift
 - overskrift: Instrument Serif, vekt 400, tett linjeavstand (1–1.1)

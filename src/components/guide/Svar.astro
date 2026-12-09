@@ -1,0 +1,29 @@
+---
+// Ett svaralternativ i en <Quiz>. Bruk i MDX (skriv svaret på én linje):
+//   <Svar riktig forklaring="Hvorfor dette er riktig.">Svarteksten</Svar>
+//   <Svar forklaring="Hvorfor dette ikke er best.">Svarteksten</Svar>
+// «riktig» uten verdi i MDX betyr riktig={true}.
+interface Props {
+  riktig?: boolean;
+  forklaring: string;
+}
+const { riktig = false, forklaring } = Astro.props;
+---
+
+<!--
+  data-riktig finnes bare på det riktige svaret (undefined = attributtet skrives ikke ut).
+  data-forklaring bæres med, så skriptet i Quiz.astro kan vise den etter klikket.
+  data-[resultat=riktig]: / data-[resultat=feil]: = styling skriptet slår på etter svaret.
+  enabled:hover: = hover-effekt bare før man har svart (etterpå er knappene «disabled»).
+-->
+<button
+  type="button"
+  data-svar
+  data-riktig={riktig ? '' : undefined}
+  data-forklaring={forklaring}
+  class="flex min-h-11 w-full items-center gap-3 rounded-kort border-2 border-kant bg-flate px-5 py-4 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aksent enabled:hover:border-aksent disabled:cursor-default data-dempet:opacity-50 data-[resultat=feil]:border-status-feil data-[resultat=feil]:bg-status-feil/10 data-[resultat=riktig]:border-status-ferdig data-[resultat=riktig]:bg-status-ferdig/10"
+>
+  <span class="flex-1"><slot /></span>
+  <!-- ✓ eller ✗ settes inn av skriptet. aria-hidden: skjermlesere får beskjeden fra tilbakemeldingen i stedet. -->
+  <span data-ikon aria-hidden="true" class="text-lg font-semibold"></span>
+</button>
