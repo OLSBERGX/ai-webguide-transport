@@ -42,13 +42,20 @@ export async function getStaticPaths() {
     // Neste stopp = første stasjon med høyere nummer enn denne. find() gir undefined hvis ingen finnes.
     const nesteStopp = stasjoner.find((g) => g.data.rekkefolge > guide.data.rekkefolge);
 
+    // «Du trenger fra før»: byggerPa er en liste med referanser ({ collection, id }).
+    // Vi slår opp hver id blant guidene vi allerede har hentet, og fjerner treff som mangler
+    // (f.eks. en guide som er utkast). filter((g) => g !== undefined) gjør at TypeScript vet at alle finnes.
+    const forkunnskap = guide.data.byggerPa
+      .map((ref) => guider.find((g) => g.id === ref.id))
+      .filter((g) => g !== undefined);
+
     // params = hva som står i adressen. props = data siden får med seg.
-    return { params: { slug: guide.id }, props: { guide, stasjoner, nesteStopp } };
+    return { params: { slug: guide.id }, props: { guide, stasjoner, nesteStopp, forkunnskap } };
   });
 }
 
 // Her henter siden ut det getStaticPaths ga den.
-const { guide, stasjoner, nesteStopp } = Astro.props;
+const { guide, stasjoner, nesteStopp, forkunnskap } = Astro.props;
 
 // Linjens navn og farge, f.eks. «Booking» og oransje.
 const linje = finnLinje(guide.data.linje);
@@ -172,6 +179,32 @@ const { Content: Innhold } = await render(guide);
       <div class="mt-8 rounded-kort bg-varm-flate p-6">
         <p class="text-sm font-semibold text-varm-tekst">Dette får du til</p>
         <p class="mt-1 text-lg">{guide.data.utfall}</p>
+
+        <!-- Ny ferdighet og hva du trenger fra før. dl/dt/dd = en liste med «navn: verdi»-par. -->
+        <dl class="mt-5 grid gap-4 border-t border-varm-tekst/20 pt-5 text-sm sm:grid-cols-2">
+          <div>
+            <dt class="font-semibold text-varm-tekst">Ny ferdighet</dt>
+            <dd class="mt-1">{guide.data.ferdighet}</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-varm-tekst">Du trenger fra før</dt>
+            <dd class="mt-1">
+              {
+                forkunnskap.length === 0
+                  ? 'Ingenting. Du kan starte her.'
+                  : forkunnskap.map((g, i) => (
+                      // Komma mellom lenkene, men ikke foran den første (i > 0).
+                      <>
+                        {i > 0 && ', '}
+                        <a href={`/guider/${g.id}`} class="underline underline-offset-2 hover:text-aksent">
+                          {g.data.tittel}
+                        </a>
+                      </>
+                    ))
+              }
+            </dd>
+          </div>
+        </dl>
       </div>
 
       <!--

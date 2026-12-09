@@ -1,59 +1,289 @@
 ---
-tittel: Booking til sjåfør som utkast
-ingress: Slik lar jeg en AI-agent skrive bookingen til sjåføren i det øyeblikket bilen er meldt inn, med lastested, leveringssted, tider og referanser hentet fra lastelisten.
-utfall: En ferdig skrevet booking ligger klar i innboksen hver gang en bil meldes inn. Du ser over og trykker send.
+tittel: Booking til sjåfør på to minutter
+ingress: Jeg viser deg hvordan du lar AI skrive bookingen ut fra lastelisten og sjåførens innmelding. Vi starter med en enkel prompt, ser hva som går galt, og bygger den opp bit for bit til den er god nok til å bruke hver dag.
+utfall: Du har en ferdig prompt som lager en komplett booking med alle felter, sier fra når noe mangler, og skriver på et språk sjåføren forstår. Du ser over og trykker send selv.
+ferdighet: Gi AI en fast mal og be den si fra i stedet for å gjette
+byggerPa: [l0-start-her/hva-ai-kan-i-transport]
 linje: l2
 rekkefolge: 1
-type: Video · mal
-niva: middels
-reisetid: 15
-verktoy: [ChatGPT eller Claude, Lasteliste i Excel]
+type: Prompt-mal · øvelse
+niva: lett
+reisetid: 25
+verktoy: [ChatGPT eller Claude, Google Sheets, Gmail eller Outlook]
 ---
 
+{/*
+  Prompten vokser gjennom guiden. I stedet for å skrive den samme teksten fire ganger,
+  lager vi bitene én gang her og setter dem sammen med + lenger ned.
+  «export const» i MDX = en verdi vi kan bruke i resten av fila.
+  Da blir det aldri forskjell på versjon 2 og starten av versjon 4.
+*/}
+
+export const mal = `Du er disponent i et norsk transportfirma. Lag en booking til sjåføren
+ut fra raden fra lastelisten og e-posten fra sjåføren under.
+
+Bruk nøyaktig denne malen, med feltene i denne rekkefølgen:
+
+LASTING
+Dato og tid:
+Adresse:
+Lastereferanse:
+
+LEVERING
+Dato og tid:
+Adresse:
+
+GODS OG BIL
+Gods:
+Vekt:
+Lasting (side/bak/topp):
+Bilnummer (bil / henger):
+
+PRIS OG FAKTURA
+Avtalt pris:
+Fakturareferanse (skal stå på fakturaen):
+
+Skriv kort. Ingen innledning eller avslutning utover én linje.
+`;
+
+export const regler = `
+Regler:
+- Finner du ikke et felt i raden eller e-posten, skriv [MANGLER: feltnavn].
+  Gjett aldri, og finn aldri på tider, adresser eller referanser.
+- Sjekk vekta: er godsets vekt høyere enn bilens maks last fra e-posten,
+  skriv øverst: ⚠ VEKT: lasset er X kg, bilen tar maks Y kg.
+- Sjekk datoene: er lastedato i fortiden, eller leveringsdato før
+  lastedato, skriv øverst: ⚠ DATO: og forklar hva som ikke stemmer.
+- Kopier referanser og postnummer tegn for tegn. Ikke rett på dem.
+`;
+
+export const sprak = `
+Språk:
+- Skriv bookingen på det språket sjåføren skrev e-posten på.
+- Er det usikkert, skriv på engelsk.
+- Skal den på et annet språk enn norsk eller engelsk, legg den norske
+  versjonen under, så jeg kan kontrollere at innholdet er likt.
+- Advarslene (⚠) og [MANGLER] skal alltid være på norsk. De er til meg,
+  ikke til sjåføren.
+`;
+
+export const limInn = `
+Raden fra lastelisten:
+[lim inn her]
+
+E-posten fra sjåføren:
+[lim inn her]`;
+
 <ForEtter
-  for="Åpne lastelisten. Finn lasset. Kopier adresser, tider og referanser. Lim inn i e-post. Dobbeltsjekk. Send. Gjenta for neste bil."
-  etter="Bilen meldes inn. Utkastet ligger klart i innboksen. Du ser over og trykker send."
+  for="Du åpner lastelisten, finner riktig rad, kopierer referanser, adresser, tider og vekt én etter én inn i en e-post, sjekker postnummeret, skriver på engelsk fordi sjåføren er polsk, og håper at du ikke tok feil rad. Fem minutter per booking, flere ganger om dagen."
+  etter="Du limer inn raden og sjåførens e-post. AI lager hele bookingen med det viktigste øverst, markerer det som mangler, og sier fra hvis vekta ikke går opp. Du leser over i ett minutt og trykker send."
 />
 
-## Steg for steg
+## Hvorfor dette er verdt 25 minutter
 
-<Steg nr={1} tittel="Bestem hvor bilen «meldes inn»">
-  Det kan være en e-post fra sjåføren, en rad i et regneark eller en melding. Agenten trenger ett fast sted å se etter.
-</Steg>
+Jeg regner med at en booking tar deg minst fem minutter. Ikke fordi den er vanskelig, men fordi det alltid er små endringer fra forrige gang: ny referanse, annen rampe, et tidsvindu som er flyttet.
 
-<Steg nr={2} tittel="Gi agenten tilgang til lastelisten">
-  Her henter den adresser, tider og referanser. Jo ryddigere <Ord ord="lasteliste">lastelisten</Ord> er, jo bedre blir bookingen.
-</Steg>
+Har du fem lass om dagen, er det 25 minutter. Kommer det en feil i tillegg, og det gjør det, bruker du fort en time på bookinger en travel dag.
 
-<Steg nr={3} tittel="Lim inn prompten under og tilpass den">
-  Bytt ut feltene med det dere faktisk bruker. Viktigst: <Ord ord="prompt">prompten</Ord> skal be agenten markere det som mangler i stedet for å gjette.
-</Steg>
+Med prompten du lager i denne guiden går hver booking ned til et par minutter: lime inn, lese over, sende. **Det er rundt 15–20 minutter spart om dagen, eller halvannen time i uka**, med fem lass. Flere lass, mer spart.
 
-<Steg nr={4} tittel="La den lagre som utkast, aldri sende selv">
-  Du ser over og trykker send. Et <Ord ord="utkast" /> betyr at du har kontrollen mens jobben gjøres for deg.
-</Steg>
+Men tiden er ikke det viktigste. Det viktigste er feilene du slipper:
 
-<Prompt tittel="Prompt: booking til sjåfør">
-{`Du er disponent i et norsk transportfirma.
-Når en sjåfør melder inn bil, lager du en booking-e-post til sjåføren.
+- **Feil adresse eller postnummer:** sjåføren kjører til feil sted, kjører ekstra, og kan kreve betalt for det. Kunden venter.
+- **Feil vekt:** sender du et vogntog som kan ta 24 tonn til et lass på 25, får det ikke lov til å laste. Da har hele dagen gått tapt for bilen. Det samme gjelder en varebil eller budbil: er lasset tyngre enn bilens nyttelast, blir det ikke med.
+- **Manglende referanse:** sjåføren står på terminalen, og de der skjønner ikke hva han skal ha. Ventetid som ingen betaler for.
+- **Feil dato:** sjåføren stoler på bookingen og står ikke på plass når han skal.
 
-Hent fra lastelisten: lastested, leveringssted, dato og tidsvindu,
-referansenummer, antall paller og vekt, og kontaktperson.
+AI gjør ikke disse feilene umulige. Men en god prompt kan sjekke dem for deg hver eneste gang, også den dagen du har 15 lass og telefonen ringer.
 
-Mangler noe, skriv [MANGLER: felt] i stedet for å gjette.
-Send aldri. Lagre som utkast.`}
-</Prompt>
+## Før du starter: dette trenger du
 
-<Quiz sporsmal="Sjåføren melder inn bil, men lastelisten mangler tidsvindu. Hva bør prompten be AI-en gjøre?">
-  <Svar forklaring="En gjetning kan sende sjåføren dit til feil tid. Det koster mer enn det sparer.">Gjette et vanlig tidsvindu, for eksempel 08–16</Svar>
-  <Svar riktig forklaring="Da ser du hullet med en gang og fyller det inn selv før du sender.">Skrive [MANGLER: tidsvindu] i utkastet</Svar>
-  <Svar forklaring="Agenten skal aldri sende selv, og sjåføren får en booking med hull i.">Sende bookingen uten tidsvindu</Svar>
+<Sjekkliste punkter={[
+  'En AI-chat: ChatGPT eller Claude. Gratisversjonen holder for å øve.',
+  'Lastelisten din. Jeg bruker Google Sheets i eksempelet, men Excel fungerer likt.',
+  'En innmelding fra en sjåfør. Til å øve bruker du eksempelet under.',
+]} />
+
+<Merk tone="advarsel" tittel="Øv med oppdiktede data først">
+  Gratisversjonene kan bruke det du skriver til å trene modellen. Lim ikke inn ekte kundenavn, priser eller sjåførnavn før du har sjekket innstillingene, eller før firmaet ditt har en jobbkonto. Alt i eksempelet under er oppdiktet. Bruk det til du er trygg.
+</Merk>
+
+## Eksempelet vi jobber med
+
+Dette er det du har foran deg når en bil meldes inn. Én rad i lastelisten, og én e-post fra sjåføren.
+
+<Eksempel tittel="Raden i lastelisten (Google Sheets)">
+
+| Felt | Verdi |
+|---|---|
+| Lastereferanse | NB-44817 |
+| Fakturareferanse | PO 2026-1193 |
+| Kunde | Nordvik Bygg AS |
+| Lastested | Industriveien 12, 2010 Strømmen |
+| Lastedato | 15.12.2026 |
+| Lastetid | |
+| Leveringssted | Sandviksveien 40, 5035 Bergen |
+| Leveringsdato | 16.12.2026 |
+| Leveringstid | 07:00–12:00 |
+| Gods | 22 paller byggevarer |
+| Vekt | 24 800 kg |
+| Lasting | Sidelasting |
+| Avtalt pris | 14 500 kr |
+
+</Eksempel>
+
+<Eksempel tittel="E-post fra sjåføren" tekst={`Hi, truck ready for tomorrow Strommen.
+Tractor + semi curtain, max load 24 t.
+Plate: PZ 4821K / trailer PZ 9930L
+Tomasz`} />
+
+Legg merke til to ting allerede nå. Lastetiden er tom. Og bilen tar 24 tonn, mens lasset veier 24,8. Det skal prompten vår til slutt fange opp av seg selv.
+
+## Steg 1: Prøv den enkleste prompten
+
+<PromptVersjon versjon={1} tittel="Første forsøk" prompt={`Lag en booking til sjåføren ut fra raden og e-posten under.
+${limInn}`} />
+
+Kopier prompten, lim inn raden og e-posten fra eksempelet, og trykk enter. Det tar ett minutt. Gjør det før du leser videre, så ser du det med egne øyne.
+
+## Steg 2: Se hva som gikk galt
+
+Svaret ditt blir ikke helt likt mitt, men det får som regel de samme svakhetene. Slik ble mitt:
+
+<Eksempel tittel="Svaret på versjon 1" tekst={`Hei Tomasz,
+
+Her er bookingen din for i morgen. Du skal laste hos Nordvik Bygg AS
+på Industriveien 12, 2010 Strømmen den 15.12.2026 kl. 08:00 ①.
+Lasset er 22 paller byggevarer på 24 800 kg ② og skal leveres i
+Sandviksveien 40, 5035 Bergen den 16.12.2026 mellom 07:00 og 12:00.
+
+Referanse: NB-44817 ③
+
+Takk for samarbeidet, og god tur!`} />
+
+1. **Den gjettet lastetid (①).** Lastelisten sa ingenting om tid. AI-en fant på «08:00» fordi det høres vanlig ut. Kommer Tomasz kl. 08 og lageret ikke laster før 13, har han ventet i fem timer.
+2. **Den så ikke at vekta ikke går opp (②).** 24 800 kg på en bil som tar 24 tonn. Alt står i teksten AI-en fikk, men den ble aldri bedt om å sjekke.
+3. **Fakturareferanse, pris, bilnummer og sidelasting mangler (③).** Den tok med det den syntes var viktig, ikke det du trenger.
+4. **Den skrev på norsk.** Tomasz skrev på engelsk. Han får en booking han må gjette seg gjennom.
+5. **Alt står i én lang tekst.** Det viktigste (dato, tid, adresse) må letes fram. Det er sånn feil oppstår.
+
+Dette er det viktigste du lærer i hele guiden: **AI gjør det du ber om, ikke det du mener.** Den vet ikke hva en god booking er hos dere. Det må du fortelle den. Resten av guiden handler om nettopp det, én ting om gangen.
+
+## Steg 3: Gi den en fast mal
+
+Den første forbedringen er å si nøyaktig hvilke felter bookingen skal ha, og i hvilken rekkefølge. Det viktigste øverst, så sjåføren aldri må lete.
+
+<PromptVersjon versjon={2} tittel="Fast mal" prompt={mal + limInn}>
+
+- **Rolle:** «Du er disponent» gir AI-en en ramme for hva som er normalt.
+- **Fast mal:** AI-en fyller ut feltene du bestemmer, ikke de den synes er viktige. Nå kommer fakturareferanse, pris og bilnummer alltid med.
+- **Rekkefølge:** dato, tid og adresse står øverst, der sjåføren ser det først.
+
+</PromptVersjon>
+
+Kjør den på samme eksempel. Bookingen ser mye ryddigere ut. Men se på lastetiden: den står fortsatt som 08:00. Malen sier hvilke felter som skal være med, men ikke hva AI-en skal gjøre når den mangler noe. Da fyller den hullet selv.
+
+**Tips:** Kopier malen fra bookingene du allerede sender i dag. Da ser bookingene like ut som før, og sjåførene dine kjenner dem igjen.
+
+## Steg 4: Be den si fra i stedet for å gjette
+
+Dette er den viktigste linjen du skriver i en prompt til transport. En gjetning som ser riktig ut, er farligere enn et hull du ser med en gang.
+
+<PromptVersjon versjon={3} tittel="Ikke gjett, sjekk" prompt={mal + regler + limInn}>
+
+- **[MANGLER: felt]:** hullet blir synlig i stedet for å fylles med en gjetning.
+- **Kontrollregler:** du ber AI-en sjekke det som koster mest når det går galt: vekt og dato.
+- **Advarsler øverst:** problemene havner der du ser dem før du sender, ikke gjemt i teksten.
+
+</PromptVersjon>
+
+Kjør den igjen. Nå skal svaret starte omtrent slik:
+
+<Eksempel tittel="Toppen av svaret på versjon 3" tekst={`⚠ VEKT: lasset er 24 800 kg, bilen tar maks 24 000 kg.
+
+LASTING
+Dato og tid: 15.12.2026, [MANGLER: lastetid]
+...`} />
+
+Nå har du to ting å gjøre før du sender: ringe lageret om lastetid, og finne en annen bil eller dele lasset. Begge deler oppdaget du **før** bilen kjørte, ikke på lasteplassen.
+
+<Merk tone="info" tittel="Hvorfor ikke bare stole på at AI-en sjekker alt?">
+  Den sjekker bare det du ber den om, og bare ut fra teksten du gir den. Den vet ikke at postnummeret 2010 hører til Strømmen hvis du skriver feil i lastelisten. Prompten fanger mange feil, men du er fortsatt siste kontroll.
+</Merk>
+
+## Steg 5: Skriv på sjåførens språk
+
+Tomasz skrev på engelsk. Da skal bookingen være på engelsk. Er sjåføren norsk, norsk. Kan han verken norsk eller engelsk, er det bedre med hans eget språk enn en booking han ikke forstår.
+
+<PromptVersjon versjon={4} tittel="Sjåførens språk (ferdig prompt)" prompt={mal + regler + sprak + limInn}>
+
+- **Språk fra e-posten:** AI-en leser hvilket språk sjåføren bruker, så du slipper å si det hver gang.
+- **Norsk kontrollversjon:** du kan ikke se over en polsk tekst, men du kan se over den norske.
+- **Advarsler til deg på norsk:** skiller det som er til sjåføren fra det som er til deg.
+
+</PromptVersjon>
+
+Dette er den ferdige prompten. Kopier den og ta den med deg.
+
+## Steg 6: Se over før du sender
+
+AI-en trykker aldri send for deg. Du leser over, og du sender. Det tar ett minutt når du vet hva du ser etter:
+
+<Sjekkliste tittel="Ett minutt før du trykker send" punkter={[
+  'Ingen ⚠ igjen øverst, eller du har løst dem',
+  'Ingen [MANGLER] igjen i teksten',
+  'Dato og tid for lasting stemmer med lastelisten',
+  'Adresse og postnummer stemmer, begge steder',
+  'Lastereferansen er tegn for tegn lik den i lastelisten',
+  'Pris og fakturareferanse er med (hvis dere sender pris i bookingen)',
+  'Riktig mottaker i til-feltet',
+]} />
+
+Mer om dette i neste stopp, «Se over og send».
+
+## Steg 7: Gjør det til en vane
+
+En prompt du må lete etter, bruker du ikke. Gjør det enkelt for deg selv:
+
+1. **Lagre prompten der du jobber.** Som et tekstutdrag i Gmail (Maler) eller Outlook (Mine maler), eller som et eget prosjekt i ChatGPT eller Claude med prompten som instruks. Da limer du bare inn raden og e-posten.
+2. **Tilpass malen etter en uke.** Mangler sjåførene noe? Spør de om det samme hver gang? Legg det til i malen.
+3. **Rydd i lastelisten.** Jo likere kolonnene er fra rad til rad, jo bedre blir bookingen. En tom celle blir [MANGLER], og det er bra: da ser du hva som må fikses i lista.
+
+<Merk tone="advarsel" tittel="Aldri la AI-en sende selv">
+  Når du blir vant til dette, er det fristende å koble AI-en direkte til e-posten. Det kan du, men bare så langt at den lager **utkast**. Mens du tester og øver, kan en e-post som sendes av seg selv havne hos feil kunde eller feil sjåfør. Du trykker send. Alltid.
+</Merk>
+
+<Quiz sporsmal="Lastelisten mangler lastetid. Hva skal en god prompt få AI-en til å gjøre?">
+  <Svar forklaring="En gjetning ser riktig ut, og det er derfor den er farlig. Sjåføren kan vente i timevis.">Sette inn et vanlig tidspunkt, for eksempel 08:00</Svar>
+  <Svar riktig forklaring="Da ser du hullet med en gang og kan ringe lageret før du sender.">Skrive [MANGLER: lastetid] i bookingen</Svar>
+  <Svar forklaring="Lastetiden er en av de viktigste opplysningene sjåføren trenger.">Droppe feltet, siden det ikke står noe</Svar>
+</Quiz>
+
+<Quiz sporsmal="Lasset veier 24 800 kg. Sjåføren skriver «max load 24 t». Hva bør skje?">
+  <Svar forklaring="Bilen får ikke lov til å laste. Det oppdages på lasteplassen, og da er dagen tapt.">Sende bookingen, det er bare 800 kg</Svar>
+  <Svar riktig forklaring="Riktig. Da finner du en løsning før bilen kjører, ikke når den står på lasteplassen.">Prompten skriver ⚠ VEKT øverst, og du løser det før du sender</Svar>
+  <Svar forklaring="Lastelisten er det kunden har oppgitt. Problemet er bilen, ikke tallet.">Rette vekta i lastelisten til 24 000 kg</Svar>
 </Quiz>
 
 <VanligeFeil>
-  **Agenten finner ikke lasset.** Sjekk at referansen i innmeldingen skrives likt som i lastelisten, for eksempel med eller uten mellomrom.
+  **AI-en gjetter fortsatt tider.** Sjekk at regelen om [MANGLER] står i prompten, og flytt den gjerne helt øverst. Noen ganger hjelper det å gjenta den.
 
-  **Bookingen blir for lang.** Legg til «Maks 8 linjer» nederst i prompten.
+  **Den «retter» referansen.** Noen referanser ser ut som skrivefeil, og AI-en prøver å rette dem. Behold linjen «Kopier referanser tegn for tegn».
 
-  **Den gjetter på tider.** Gjenta i prompten: «Skriv [MANGLER: felt] i stedet for å gjette.»
+  **Bookingen blir for lang.** Legg til «Maks 15 linjer» eller «Ingen hilsen utover én linje».
+
+  **Den blander rader.** Lim inn bare én rad fra lastelisten om gangen, med overskriftene. Hele arket gir den for mye å velge mellom.
+
+  **Den skriver på feil språk.** Sjåføren har skrevet på norsk i én e-post og engelsk i en annen. Skriv språket rett inn: «Språk: engelsk».
 </VanligeFeil>
+
+<DuKanNa>
+
+- Gi AI-en en **rolle** og en **fast mal**, så du får det du trenger, ikke det den synes er viktig
+- Få den til å skrive **[MANGLER]** i stedet for å gjette
+- Be den **sjekke** vekt og datoer og varsle øverst
+- Styre **språket** etter mottakeren, med en norsk kontrollversjon til deg
+
+Disse fire grepene bruker du i alle promptene videre på linjekartet.
+
+</DuKanNa>
