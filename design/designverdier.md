@@ -20,6 +20,9 @@ Når en verdi er lagt inn i koden, gjelder koden. Endrer du noe, oppdater denne 
 Linjefarger (linjekartet, samme i begge tema):
 L0 #5B6470 · L1 #2F7F76 · L2 #C2611F · L3 #3E64C4 · L4 #8A55B0 · L5 #B23E62
 
+Statusfarger («du er her»-prikken i guiden, pulserer):
+status-underveis #F59E0B (gul) · status-ferdig #10B981 (grønn, endestasjon)
+
 ## Skrift
 - overskrift: Instrument Serif, vekt 400, tett linjeavstand (1–1.1)
 - brødtekst: Inter, 400 / 500 / 600

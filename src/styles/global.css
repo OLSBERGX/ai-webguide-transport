@@ -67,6 +67,10 @@
   --color-l4: #8a55b0;
   --color-l5: #b23e62;
 
+  /* Statusfarger for «du er her»-prikken: bg-status-underveis / bg-status-ferdig */
+  --color-status-underveis: #f59e0b; /* gul: du er i gang */
+  --color-status-ferdig: #10b981; /* grønn: endestasjon */
+
   /* Hjørner: rounded-liten / rounded-kort / rounded-stor (pille = rounded-full) */
   --radius-liten: 12px;
   --radius-kort: 20px;
