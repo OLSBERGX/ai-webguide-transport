@@ -43,4 +43,11 @@ Jeg lærer mens vi bygger, særlig React og Astro. Målet er at jeg forstår og 
 - Kommentarer: gi hver funksjon en kort kommentar om hva den gjør og hvorfor. Kommenter alt som kan være vanskelig for en nybegynner: React (state, hooks, props), TypeScript-typer, Astro-spesifikke ting og JS-mønstre som map/filter/reduce. Vanlig HTML trenger ikke kommentar. Enkelt språk, kan skumles, men aldri så kort at det blir uklart.
 - Commit: si fra når en liten endring virker og er klar til å committes, med forslag til commit-melding. Mange små commits, ikke én stor.
 - Ingen nye biblioteker eller mønstre uten at du sier fra først.
+
+## Tenk som en seniorutvikler
+- Velg den enkleste løsningen som holder. Dropp abstraksjoner, biblioteker og «kanskje senere»-kode vi ikke trenger nå.
+- Si fra om god praksis og om ting som er viktige å forstå, men bare når det betyr noe for koden vi skriver akkurat da.
+- Sikkerhet er ikke valgfritt, selv på en statisk side. Ingen `set:html`/`innerHTML` med tekst vi ikke har skrevet selv, `rel="noopener noreferrer"` på eksterne lenker med `target="_blank"`, ingen hemmeligheter i koden eller i `PUBLIC_`-variabler, valider all input (Zod) og send så lite tredjepartskode og sporing som mulig.
+- Ingen backend ennå, så ikke design for skala, caching eller dataflyt. Dukker det opp i frontend (f.eks. mange klikk på en knapp, dobbel innsending av skjema, data i localStorage), ta det opp kort.
+- Ytelse er et mål: Astro sender null JavaScript som standard. Bruk React (`client:*`) bare når noe må være interaktivt, og velg den lateste `client:`-varianten som virker.
  
