@@ -31,7 +31,7 @@ const { sporsmal } = Astro.props;
     class="mt-5 rounded-kort p-5 outline-none data-[resultat=feil]:bg-status-feil/10 data-[resultat=riktig]:bg-status-ferdig/10"
   >
     <p data-overskrift class="font-semibold"></p>
-    <p data-forklaring class="mt-1 text-tekst-dempet"></p>
+    <p data-svar-forklaring class="mt-1 text-tekst-dempet"></p>
     <p data-riktig-forklaring class="mt-2 text-tekst-dempet"></p>
     <button
       type="button"
@@ -49,7 +49,9 @@ const { sporsmal } = Astro.props;
     const svar = quiz.querySelectorAll<HTMLButtonElement>('[data-svar]');
     const tilbake = quiz.querySelector<HTMLElement>('[data-tilbakemelding]')!;
     const overskrift = quiz.querySelector<HTMLElement>('[data-overskrift]')!;
-    const forklaring = quiz.querySelector<HTMLElement>('[data-forklaring]')!;
+    // NB: ikke '[data-forklaring]'. Det attributtet har også hver svarknapp (fra Svar.astro),
+    // og querySelector tar det FØRSTE treffet, som da ble svarknapp nr. 1 i stedet for tekstfeltet.
+    const forklaring = quiz.querySelector<HTMLElement>('[data-svar-forklaring]')!;
     const riktigForklaring = quiz.querySelector<HTMLElement>('[data-riktig-forklaring]')!;
 
     // Markerer ett svar som riktig (✓) eller feil (✗). Fargen kommer fra data-resultat i CSS.
