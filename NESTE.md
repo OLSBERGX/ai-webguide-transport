@@ -11,6 +11,15 @@ Sist oppdatert: 2026-12-09
   tidskalkulator (React).
 - Tre eksempelguider: L0 «Hva AI faktisk kan», L2 «Booking til sjåfør», L2 «Se over og send».
 
+## Bug å fikse først
+**«↺ Ta den på nytt» i hurtigquizen nullstiller ikke.** Etter at man har svart, fjerner knappen bare
+fargen på svaret. Tilbakemeldingen («Riktig! Godt sett.») blir stående.
+- Fil: `src/components/guide/Quiz.astro`, klikk-handleren for `[data-igjen]` nederst i skriptet.
+- Koden ser riktig ut på papiret (`tilbake.hidden = true`), så noe stopper den underveis.
+- Mistanke (ikke bekreftet): en feil inne i `svar.forEach(…)` krasjer løkken før linjen
+  `tilbake.hidden = true` rekker å kjøre. Det passer med at bare fargen forsvinner.
+- Første steg: åpne konsollen i nettleseren (Cmd+Option+J), trykk «Ta den på nytt», og se om det kommer en rød feilmelding.
+
 ## Neste steg
 1. **Myk design-finpuss** (steg 6 i planen). Trenger: skjermbilder/lenker fra Granola,
    Wispr Flow, Duolingo i `design/inspirasjon/` med én setning om hva du liker.
