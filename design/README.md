@@ -19,4 +19,5 @@ forklarer, ikke som et dataprogram.
 3. Alt skal fungere på mobil og i både lyst og mørkt tema.
 4. Ikke kopier oppsettet til andre nettsider. Vi låner følelsen, ikke designet.
 5. Bruk byggeklosser som finnes fra før før du lager nye.
+   Avkrysningsbokser: bruk alltid `src/components/Avkrysning.astro` (blå boks, hake som tegnes inn). Trengs den i React, kopier klassene derfra.
 6. `skisse/*.html` er skissefiler i et designformat, ikke kode å kopiere. Les dem for tall og tekst.

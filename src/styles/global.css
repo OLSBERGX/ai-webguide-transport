@@ -78,6 +78,9 @@
   --radius-kort: 20px;
   --radius-stor: 28px;
 
+  /* Animasjon: animate-hake = liten «bølge» når en sjekkliste-boks krysses av (keyframes under) */
+  --animate-hake: hake 0.4s ease;
+
   /* Bredder: max-w-side / max-w-les */
   --container-side: 1200px;
   --container-les: 760px;
@@ -87,5 +90,12 @@
 @layer base {
   body {
     @apply bg-bakgrunn text-tekst antialiased;
+  }
+}
+
+/* Boksen krymper litt midt i animasjonen og spretter tilbake. Brukes av animate-hake. */
+@keyframes hake {
+  50% {
+    transform: scale(0.9);
   }
 }

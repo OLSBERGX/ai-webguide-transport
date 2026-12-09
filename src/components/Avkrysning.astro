@@ -1,0 +1,49 @@
+---
+// Standard avkrysningsboks for hele siden: blå boks, hake som tegnes inn, og en liten «bølge».
+// Bruk denne hver gang vi trenger en checkbox, så alle ser og oppfører seg likt.
+// Bruk:
+//   <Avkrysning>Ingen [MANGLER] igjen</Avkrysning>
+//   <Avkrysning navn="samtykke" verdi="ja">Jeg vil ha svar på e-post</Avkrysning>   (i et skjema)
+type Props = {
+  navn?: string; // name-attributtet, trengs bare når boksen er del av et skjema som sendes inn
+  verdi?: string; // value-attributtet, det som sendes når boksen er krysset av
+};
+const { navn, verdi } = Astro.props;
+---
+
+<!--
+  <label> rundt alt gjør hele linjen klikkbar uten id/for, og min-h-11 gir en tommelvennlig høyde på mobil.
+  «group» lar boksen reagere når musa er over hele linjen (group-hover:).
+-->
+<label
+  class="group -mx-2 flex min-h-11 cursor-pointer items-start gap-3 rounded-liten px-2 py-2 transition select-none hover:bg-aksent/5"
+>
+  <!--
+    Den ekte avkrysningsboksen er usynlig (sr-only), men finnes fortsatt.
+    Da virker tastatur (Tab + mellomrom) og skjermlesere som før.
+    «peer» = elementene ETTER den kan reagere på om den er krysset av (peer-checked:).
+  -->
+  <input type="checkbox" name={navn} value={verdi} class="peer sr-only" />
+  <!--
+    Den synlige boksen. Krysset av: blå bakgrunn, og haken tegnes inn.
+    Haken er en strek med stroke-dasharray/-dashoffset: streken er «skjøvet ut av syne» (16)
+    og glir på plass (0) når boksen krysses av. Det ser ut som den tegnes.
+    [&_polyline]:… = style streken inne i SVG-en.
+    motion-safe: = bølgen spilles bare hvis leseren ikke har skrudd av animasjoner i systemet.
+  -->
+  <span
+    class="mt-0.5 grid size-[18px] shrink-0 place-items-center rounded-[4px] border border-kant bg-flate transition-all duration-200 group-hover:border-aksent peer-checked:border-aksent peer-checked:bg-aksent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-aksent motion-safe:peer-checked:animate-hake [&_polyline]:[stroke-dasharray:16] [&_polyline]:[stroke-dashoffset:16] [&_polyline]:transition-all [&_polyline]:delay-100 [&_polyline]:duration-300 peer-checked:[&_polyline]:[stroke-dashoffset:0]"
+  >
+    <svg viewBox="0 0 12 10" class="h-2.5 w-3" aria-hidden="true">
+      <polyline
+        points="1.5 6 4.5 9 10.5 1"
+        fill="none"
+        stroke="white"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"></polyline>
+    </svg>
+  </span>
+  <!-- slot = teksten mellom <Avkrysning> og </Avkrysning> -->
+  <span class="leading-snug"><slot /></span>
+</label>

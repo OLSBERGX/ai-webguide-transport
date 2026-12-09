@@ -3,6 +3,8 @@
 // Ingen JavaScript og ingen lagring: krysset forsvinner når siden lastes på nytt. Det er med vilje.
 // Bruk i MDX:
 //   <Sjekkliste tittel="Før du sender" punkter={['Ingen [MANGLER] igjen', 'Riktig mottaker']} />
+import Avkrysning from '../Avkrysning.astro';
+
 type Props = {
   tittel?: string;
   punkter: string[]; // string[] = en liste med tekster
@@ -12,16 +14,13 @@ const { tittel, punkter } = Astro.props;
 
 <div class="my-8 rounded-kort border border-kant bg-flate p-5 sm:p-6">
   {tittel && <p class="mb-3 font-semibold">{tittel}</p>}
-  <ul class="space-y-1">
+  <!-- list-none! og pl-0!: ! = «vinn over» guidens [&_ul]:list-disc, så kulepunktene ikke vises foran boksene -->
+  <ul class="list-none! space-y-1 pl-0!">
     {
-      // map() lager ett <li> for hver tekst i listen.
+      // map() lager ett <li> med en standard avkrysningsboks for hver tekst i listen.
       punkter.map((punkt) => (
         <li>
-          {/* <label> rundt boksen gjør hele linjen klikkbar, og min-h-11 gir en tommelvennlig høyde på mobil */}
-          <label class="flex min-h-11 cursor-pointer items-start gap-3 py-2">
-            <input type="checkbox" class="mt-1 size-5 shrink-0 accent-aksent" />
-            <span>{punkt}</span>
-          </label>
+          <Avkrysning>{punkt}</Avkrysning>
         </li>
       ))
     }
