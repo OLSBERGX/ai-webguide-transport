@@ -63,6 +63,16 @@ const linje = finnLinje(guide.data.linje);
 // Hvilket nummer i rekken denne guiden har (1, 2 …). findIndex teller fra 0, derfor + 1.
 const stasjonNr = stasjoner.findIndex((g) => g.id === guide.id) + 1;
 
+// Farge på nivå-merkelappen: grønn = lett, gul = middels, rolig rød = avansert.
+// Klassene må stå skrevet ut i sin helhet her. Tailwind leser koden som tekst og lager bare
+// klasser den finner ordrett, så en klasse bygd med `bg-${…}` ville aldri fått noen farge.
+const nivaFarger = {
+  lett: { pille: 'border-status-ferdig/30 bg-status-ferdig/10', prikk: 'bg-status-ferdig' },
+  middels: { pille: 'border-status-underveis/40 bg-status-underveis/10', prikk: 'bg-status-underveis' },
+  avansert: { pille: 'border-niva-avansert/30 bg-niva-avansert/10', prikk: 'bg-niva-avansert' },
+};
+const nivaFarge = nivaFarger[guide.data.niva];
+
 // render() gjør MDX-teksten om til en komponent. «Content: Innhold» gir den et norsk navn.
 const { Content: Innhold } = await render(guide);
 ---
@@ -191,21 +201,34 @@ const { Content: Innhold } = await render(guide);
       <h1 class="mt-4 font-overskrift text-4xl leading-tight sm:text-5xl">{guide.data.tittel}</h1>
       <p class="mt-4 text-lg text-tekst-dempet">{guide.data.ingress}</p>
 
-      <!-- Merkelapper: nivå, reisetid og verktøy -->
+      <!--
+        Merkelapper: nivå, reisetid og verktøy, hver med sin farge.
+        Teksten står i vanlig tekstfarge, og fargen ligger i bakgrunn, kant og prikk.
+        Da er den lett å lese i både lyst og mørkt tema.
+      -->
       <div class="mt-5 flex flex-wrap gap-2 text-sm">
-        <span class="rounded-full border border-kant px-3 py-1">Nivå: {guide.data.niva}</span>
-        <span class="rounded-full border border-kant px-3 py-1">Reisetid: {guide.data.reisetid} min</span>
+        <span class:list={['flex items-center gap-2 rounded-full border px-3 py-1', nivaFarge.pille]}>
+          <span class:list={['size-2 rounded-full', nivaFarge.prikk]} aria-hidden="true"></span>
+          Nivå: {guide.data.niva}
+        </span>
+        <span class="flex items-center gap-2 rounded-full border border-varm-tekst/30 bg-varm-flate px-3 py-1">
+          <span class="size-2 rounded-full bg-varm-tekst" aria-hidden="true"></span>
+          Reisetid: {guide.data.reisetid} min
+        </span>
         {
           // Vis verktøy bare hvis listen ikke er tom. join(', ') = slå sammen til én tekst med komma.
           guide.data.verktoy.length > 0 && (
-            <span class="rounded-full border border-kant px-3 py-1">Verktøy: {guide.data.verktoy.join(', ')}</span>
+            <span class="flex items-center gap-2 rounded-full border border-aksent/30 bg-aksent/10 px-3 py-1">
+              <span class="size-2 shrink-0 rounded-full bg-aksent" aria-hidden="true" />
+              Verktøy: {guide.data.verktoy.join(', ')}
+            </span>
           )
         }
       </div>
 
-      <!-- «Dette får du til»: målet med guiden, før selve innholdet -->
+      <!-- «Dette får du ut av guiden»: målet med guiden, før selve innholdet -->
       <div class="mt-8 rounded-kort bg-varm-flate p-6">
-        <p class="text-sm font-semibold text-varm-tekst">Dette får du til</p>
+        <p class="text-sm font-semibold text-varm-tekst">Dette får du ut av guiden</p>
         <p class="mt-1 text-lg">{guide.data.utfall}</p>
 
         <!-- Ny ferdighet og hva du trenger fra før. dl/dt/dd = en liste med «navn: verdi»-par. -->

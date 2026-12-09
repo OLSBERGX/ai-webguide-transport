@@ -71,6 +71,7 @@
   --color-status-underveis: #f59e0b; /* gul: du er i gang */
   --color-status-ferdig: #10b981; /* grønn: endestasjon og riktig svar i quiz */
   --color-status-feil: #e5484d; /* rød: feil svar i quiz */
+  --color-niva-avansert: #c0564b; /* rolig rød: nivå «avansert» (mykere enn status-feil) */
 
   /* Hjørner: rounded-liten / rounded-kort / rounded-stor (pille = rounded-full) */
   --radius-liten: 12px;

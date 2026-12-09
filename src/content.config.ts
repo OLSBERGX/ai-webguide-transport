@@ -17,7 +17,7 @@ const guider = defineCollection({
   schema: z.object({
     tittel: z.string(), // må være tekst
     ingress: z.string(),
-    utfall: z.string(), // «Dette får du til»: én setning om resultatet leseren sitter igjen med
+    utfall: z.string(), // «Dette får du ut av guiden»: én setning om resultatet leseren sitter igjen med
     ferdighet: z.string(), // «Ny ferdighet»: den ene tingen leseren lærer her og tar med videre
     // «Du trenger fra før»: guider leseren bør ha tatt først, skrevet som id, f.eks. l0-start-her/hva-ai-kan-i-transport.
     // reference('guider') sjekker at guiden finnes. Skriver du feil id, stopper bygget.
