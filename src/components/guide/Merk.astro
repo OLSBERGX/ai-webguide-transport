@@ -1,0 +1,23 @@
+---
+// Boks som skiller seg ut fra brødteksten: en advarsel eller en ekstra forklaring.
+// Bruk i MDX:
+//   <Merk tone="advarsel" tittel="Aldri la AI-en sende selv">Tekst her.</Merk>
+//   <Merk tone="info" tittel="Hvorfor?">Tekst her.</Merk>
+type Props = {
+  // 'advarsel' | 'info' = bare disse to verdiene er lov. Skriver du noe annet, sier TypeScript fra.
+  tone?: 'advarsel' | 'info';
+  tittel: string;
+};
+const { tone = 'info', tittel } = Astro.props;
+---
+
+<aside
+  class:list={[
+    'my-8 rounded-kort border-l-4 p-5 sm:p-6',
+    // Gul for advarsler, blå (aksentfargen) for info. /10 = fargen med 10 % styrke som bakgrunn.
+    tone === 'advarsel' ? 'border-status-underveis bg-status-underveis/10' : 'border-aksent bg-aksent/10',
+  ]}
+>
+  <p class="font-semibold">{tone === 'advarsel' ? '⚠ ' : ''}{tittel}</p>
+  <div class="mt-2 text-tekst-dempet"><slot /></div>
+</aside>

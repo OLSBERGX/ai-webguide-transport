@@ -13,6 +13,10 @@ import { finnLinje } from '../../data/linjer';
 // så guidefilene slipper å importere dem selv.
 import Prompt from '../../components/Prompt.astro';
 import PromptVersjon from '../../components/guide/PromptVersjon.astro';
+import Eksempel from '../../components/guide/Eksempel.astro';
+import Merk from '../../components/guide/Merk.astro';
+import Sjekkliste from '../../components/guide/Sjekkliste.astro';
+import DuKanNa from '../../components/guide/DuKanNa.astro';
 import ForEtter from '../../components/guide/ForEtter.astro';
 import Steg from '../../components/guide/Steg.astro';
 import VanligeFeil from '../../components/guide/VanligeFeil.astro';
@@ -178,7 +182,7 @@ const { Content: Innhold } = await render(guide);
       <div
         class="mt-10 space-y-4 [&_h2]:mt-12 [&_h2]:font-overskrift [&_h2]:text-3xl [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6"
       >
-        <Innhold components={{ Prompt, PromptVersjon, ForEtter, Steg, VanligeFeil, Ord, Quiz, Svar }} />
+        <Innhold components={{ Prompt, PromptVersjon, Eksempel, Merk, Sjekkliste, DuKanNa, ForEtter, Steg, VanligeFeil, Ord, Quiz, Svar }} />
       </div>
 
       <!-- !nesteStopp = «det finnes ingen neste stopp», altså er dette endestasjonen -->

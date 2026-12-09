@@ -1,0 +1,19 @@
+---
+// «Du kan nå»: oppsummering nederst i guiden av ferdighetene leseren har lært.
+// Gir følelsen av fremgang før «Fikk du det til?» og «Neste stopp».
+// Bruk i MDX (punktliste mellom taggene, med tom linje før og etter):
+//   <DuKanNa>
+//
+//   - Gi AI-en en fast mal
+//   - Få den til å skrive [MANGLER]
+//
+//   </DuKanNa>
+---
+
+<section class="my-12 rounded-stor bg-flate-dempet p-6 sm:p-8">
+  <p class="font-overskrift text-3xl">Du kan nå</p>
+  <!-- marker:… farger kulepunktene grønne, som et «ferdig»-merke -->
+  <div class="mt-4 [&_li]:mt-2 [&_li]:pl-1 [&_li]:marker:text-status-ferdig [&_ul]:list-disc [&_ul]:pl-5">
+    <slot />
+  </div>
+</section>

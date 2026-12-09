@@ -1,0 +1,37 @@
+---
+// Ramme rundt et eksempel: en rad fra lastelisten, en e-post fra sjåføren, et svar fra AI.
+// To måter å bruke den på i MDX:
+//
+// 1) Ren tekst (e-post, AI-svar), der linjeskift skal beholdes:
+//      <Eksempel tittel="E-post fra sjåføren" tekst={`Hi, truck ready …`} />
+//
+// 2) Markdown mellom taggene, f.eks. en tabell:
+//      <Eksempel tittel="Raden i lastelisten">
+//
+//      | Felt | Verdi |
+//      |---|---|
+//
+//      </Eksempel>
+//    (Tomme linjer før og etter tabellen trengs, ellers leser ikke MDX den som Markdown.)
+type Props = {
+  tittel: string;
+  tekst?: string; // «?» = valgfri. Mangler den, vises det som står mellom taggene.
+};
+const { tittel, tekst } = Astro.props;
+---
+
+<figure class="my-8 overflow-hidden rounded-kort border border-kant">
+  <figcaption class="bg-flate-dempet px-5 py-3 text-sm font-semibold">{tittel}</figcaption>
+  {
+    tekst ? (
+      // whitespace-pre-wrap = behold linjeskift, men bryt lange linjer så mobilen slipper å rulle sidelengs
+      <pre class="bg-flate p-5 font-mono text-sm leading-relaxed whitespace-pre-wrap">{tekst}</pre>
+    ) : (
+      // overflow-x-auto: blir tabellen bredere enn skjermen, ruller bare tabellen, ikke hele siden.
+      // [&_td]:… styler tabellcellene som kommer fra Markdown.
+      <div class="overflow-x-auto bg-flate text-sm [&_table]:w-full [&_td]:border-t [&_td]:border-kant [&_td]:px-5 [&_td]:py-2 [&_th]:px-5 [&_th]:py-2 [&_th]:text-left [&_th]:font-semibold [&_td:first-child]:text-tekst-dempet">
+        <slot />
+      </div>
+    )
+  }
+</figure>
