@@ -34,4 +34,9 @@ export const ordliste: Record<string, { ord: string; forklaring: string }> = {
     forklaring:
       'AI-verktøy du skriver til som i en chat. Begge har gratisversjoner som holder fint til å komme i gang.',
   },
+  personopplysninger: {
+    ord: 'Personopplysninger',
+    forklaring:
+      'Opplysninger som kan knyttes til en bestemt person, for eksempel navn, telefonnummer eller personnummer. Firmaet har ansvaret for hvordan de brukes og deles.',
+  },
 };
