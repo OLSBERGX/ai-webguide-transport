@@ -13,6 +13,11 @@
 //
 //      </Eksempel>
 //    (Tomme linjer før og etter tabellen trengs, ellers leser ikke MDX den som Markdown.)
+//
+// Alle eksempler får «Kopier»-knappen, så leseren kan øve med de samme dataene.
+// En tabell kopieres slik at den kan limes rett inn i Excel eller Google Sheets.
+import KopierKnapp from '../KopierKnapp.astro';
+
 type Props = {
   tittel: string;
   tekst?: string; // «?» = valgfri. Mangler den, vises det som står mellom taggene.
@@ -20,12 +25,16 @@ type Props = {
 const { tittel, tekst } = Astro.props;
 ---
 
-<figure class="my-8 overflow-hidden rounded-kort border border-kant">
-  <figcaption class="bg-flate-dempet px-5 py-3 text-sm font-semibold">{tittel}</figcaption>
+<!-- data-kopier-boks / data-kopier-innhold = merkelappene KopierKnapp leter etter -->
+<figure data-kopier-boks class="my-8 overflow-hidden rounded-kort border border-kant">
+  <figcaption class="flex items-center justify-between gap-3 bg-flate-dempet px-5 py-3 text-sm font-semibold">
+    <span>{tittel}</span>
+    <KopierKnapp />
+  </figcaption>
   {
     tekst ? (
       // whitespace-pre-wrap = behold linjeskift, men bryt lange linjer så mobilen slipper å rulle sidelengs
-      <pre class="bg-flate p-5 font-mono text-sm leading-relaxed whitespace-pre-wrap">{tekst}</pre>
+      <pre data-kopier-innhold class="bg-flate p-5 font-mono text-sm leading-relaxed whitespace-pre-wrap">{tekst}</pre>
     ) : (
       // overflow-x-auto: blir tabellen bredere enn skjermen, ruller bare tabellen, ikke hele siden.
       // [&_td]:… styler tabellcellene som kommer fra Markdown.

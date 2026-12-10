@@ -60,15 +60,33 @@ export default function Tidskalkulator() {
           // key = en unik merkelapp per rad, så React vet hvilken rad som er hvilken
           // når listen endres. Uten den gir React en advarsel.
           <li key={jobb.navn} className="flex items-center gap-3 rounded-kort border border-kant bg-flate p-3">
-            <label className="flex flex-1 items-center gap-3 text-sm">
+            {/* Samme avkrysning som Avkrysning.astro (se forklaringen der): ekte boks er usynlig (sr-only),
+                og den synlige boksen etter den reagerer med peer-checked:. Astro-komponenter kan ikke
+                brukes inni React, derfor er klassene kopiert. Endrer du stilen, endre begge steder. */}
+            <label className="group flex min-h-11 flex-1 cursor-pointer items-center gap-3 text-sm select-none">
               {/* checked = React bestemmer om boksen er krysset av (fra state).
                   onChange = kjøres når brukeren klikker. e.target.checked er true/false. */}
               <input
                 type="checkbox"
-                className="size-5 accent-aksent"
+                className="peer sr-only"
                 checked={jobb.valgt}
                 onChange={(e) => oppdater(index, { valgt: e.target.checked })}
               />
+              <span
+                aria-hidden="true"
+                className="grid size-[18px] shrink-0 place-items-center rounded-[4px] border border-kant bg-flate transition-all group-hover:border-aksent peer-checked:border-aksent peer-checked:bg-aksent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-aksent motion-safe:peer-checked:animate-hake [&_polyline]:[stroke-dasharray:16] [&_polyline]:[stroke-dashoffset:16] [&_polyline]:transition-all [&_polyline]:delay-100 peer-checked:[&_polyline]:[stroke-dashoffset:0]"
+              >
+                <svg viewBox="0 0 12 10" className="h-2.5 w-3">
+                  <polyline
+                    points="1.5 6 4.5 9 10.5 1"
+                    fill="none"
+                    stroke="white"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
               {jobb.navn}
             </label>
 
