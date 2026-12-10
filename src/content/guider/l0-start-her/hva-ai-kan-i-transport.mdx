@@ -1,46 +1,300 @@
 ---
 tittel: Hva AI faktisk kan i transport
-ingress: En rolig gjennomgang av hva AI er god på i en vanlig arbeidsdag på disponentkontoret, og hva den ikke bør røre.
-utfall: Du vet hvilke av dine daglige oppgaver AI kan ta, og hvilke du skal beholde selv.
-ferdighet: Skille det AI er god på fra det du skal gjøre selv
+ingress: Jeg viser deg hva AI kan ta av den daglige jobben på disponentkontoret, hvor den går galt, og hva du kan og ikke kan gi den. Til slutt prøver du selv, med en e-post fra en kunde.
+utfall: Du vet hvilke av dine daglige oppgaver AI kan hjelpe deg med, hvilke du skal beholde selv, og du har sett med egne øyne hvorfor AI-en aldri skal få gjette.
+ferdighet: Skille det AI er god på fra det du skal gjøre selv, og be den si fra i stedet for å gjette
 linje: l0
 rekkefolge: 1
-type: Les · 6 min
-reisetid: 6
-verktoy: [Ingen, bare les]
+type: Les + øvelse · 15 min
+reisetid: 15
+verktoy: [Claude, ChatGPT eller Grok]
 ---
 
-## Kort fortalt
+{/*
+  Promptbitene til øvelsen lages én gang her og settes sammen med + lenger ned,
+  på samme måte som i booking-guiden. «export const» i MDX = en verdi vi kan bruke i resten av fila.
+*/}
 
-AI er god på å **lese, sortere og skrive utkast**. Den er dårlig på å vite ting den ikke har fått se.
+export const hent = `Les e-posten fra kunden under og hent ut dette:
 
-Verktøy som <Ord ord="chatgpt">ChatGPT og Claude</Ord> kan allerede i dag:
+Lastested:
+Leveringssted:
+Lastedato:
+Lastetid:
+Gods:
+Vekt:
+Kundens referanse:
+`;
 
-- Lese en e-post og finne lastested, dato og referanse
-- Skrive et utkast til booking eller statusmelding
-- Si fra når noe mangler, i stedet for å gjette
+export const ikkeGjett = `
+Finner du ikke en opplysning i e-posten, skriv [MANGLER] i feltet.
+Gjett aldri. Regn heller ikke ut datoer fra ord som «i morgen» eller «torsdag».
+`;
 
-<Quiz sporsmal="Hvilken av disse jobbene passer AI best til i dag?">
-  <Svar riktig forklaring="Å lese, finne fram og skrive utkast er akkurat det AI er god på.">Lese en e-post og finne lastested, dato og referanse</Svar>
-  <Svar forklaring="Det krever kjennskap til sjåfører, biler og kunder som AI ikke har. Den jobben er din.">Bestemme hvilken sjåfør som skal få lasset</Svar>
-  <Svar forklaring="AI kan lage utkastet, men det som går til kunder, ser du alltid over først.">Sende fakturaer til kunder helt på egen hånd</Svar>
-</Quiz>
+export const svar = `
+Skriv deretter et kort og vennlig svar til kunden på norsk.
+Bekreft det vi har fått, og spør om alt som står som [MANGLER].
+Ikke lov noe om pris eller tid. Jeg ser over og sender selv.
+`;
 
-## Hva den ikke skal gjøre
-
-Sende ting på egen hånd. Du ser alltid over og trykker send selv.
+export const limInn = `
+E-posten fra kunden:
+[lim inn her]`;
 
 <ForEtter
-  for="Du skriver alt selv, fra bunnen, hver gang."
-  etter="AI skriver første versjon. Du retter og sender. Du gjør det du er best på: vurderingene."
+  for="Du åpner e-post etter e-post, leser deg gjennom tråden, plukker ut lastested, tid og referanse, og skriver svaret fra bunnen. Hundre ganger om dagen, og det er alltid den travleste dagen det blir feil."
+  etter="AI-en leser e-posten, henter det du trenger og skriver første utkast. Du ser over, retter det som må rettes, og trykker send. Du bruker tiden på vurderingene, ikke på å skrive av."
 />
 
+## Ikke vær redd for å begynne
+
+Har du brukt Google, kan du bruke AI. Det er nesten det samme: du skriver hva du lurer på. Forskjellen er at du får et svar tilbake, i stedet for en liste med lenker du må lete gjennom selv.
+
+Og den kan mer enn å svare. Den kan skrive, rydde og gjøre om tekst for deg. Du limer inn en rotete e-post og ber om en ryddig en. Du limer inn en lang tråd og spør hva kunden egentlig vil. Du ber om et svar til sjåføren på engelsk.
+
+Det var der det startet for meg. Første gang jeg tenkte «oi», var da jeg lot AI-en rydde opp i en e-post jeg skulle sende til en kunde. Det tok sekunder, og den ble bedre enn den jeg hadde skrevet selv. Da skjønte jeg at det var tid å spare.
+
+I dag kan den gjøre mye mer enn det. Den kan ta hele oppgaver som gjentar seg, ikke bare skrive et svar du kopierer og limer inn. Men det krever at du gir den gode nok instrukser, og det lærer du ved å starte med det grunnleggende. Det er det denne guiden handler om.
+
+Teksten du skriver til AI-en, kaller vi en <Ord ord="prompt" />. Den kommer du til å høre mye om videre på linjekartet.
+
+## Hva AI kan ta av dagen din
+
+En vanlig dag på kontoret er for det meste e-post. Kunder som vil vite hvor bilen er. Sjåfører som trenger informasjon. Bookinger. Tollagenten som trenger papirene. Lastelister som skal oppdateres og legges ut. Beskjeder til teamet om ting som må gjøres før dagen er omme, og som er fort glemt.
+
+Det meste av dette er det samme som går igjen. Og det er akkurat der AI er god: på å **lese, sortere og skrive utkast**.
+
+| Oppgave | Dette kan AI-en gjøre | Dette gjør du |
+|---|---|---|
+| Svare på e-post fra kunder | Lese tråden, finne hva kunden spør om, skrive et utkast til svar | Se over, rette og sende |
+| «Hvor er bilen?» | Skrive en ryddig statusmelding ut fra det sjåføren har meldt | Vite hvor bilen er. Det vet ikke AI-en, med mindre du gir den sjåførens melding |
+| Informasjon til sjåføren | Sette opp bookingen etter en fast mal, på sjåførens språk | Velge sjåfør og bil, og sjekke at alt stemmer |
+| Informasjon til tollagenten | Sette opp opplysningene du har i en oversiktlig liste, og si fra om det som mangler i det du har limt inn | Vite hvilke papirer som kreves, og ha ansvaret for at de er riktige |
+| Lastelister | Hente opplysninger ut av e-poster og sette dem opp i kolonner | Holde listen oppdatert og riktig |
+| Beskjeder til teamet | Gjøre stikkordene dine om til en tydelig liste over hva som må gjøres i dag | Bestemme hva som er viktigst |
+
+Ser du mønsteret? AI-en gjør skrivejobben. Du gjør vurderingene, og du har det siste ordet.
+
+## Hvorfor dette er verdt tiden
+
+Jeg åpner e-post mellom 100 og 200 ganger på en arbeidsdag. Ikke 200 forskjellige tråder, men ofte den samme tråden flere ganger, når kunden svarer, sjåføren melder seg eller noe endrer seg.
+
+Hver gang må jeg åpne meldingen, lese meg opp på tråden, finne fram informasjonen, skrive svaret og trykke send. Det tar minst ett minutt, ofte mer, avhengig av hvor grundig jeg må være.
+
+**Det er 1,5 til 3 timer om dagen på e-post.** Hver dag.
+
+Det meste av den tiden går ikke til å tenke, men til å lese av og skrive av. Det er den delen AI-en kan ta. Tiden du får igjen, kan du bruke på det som faktisk flytter bedriften: kundene, planleggingen, de vanskelige sakene.
+
+## Der AI går galt: den gjetter
+
+AI-en har én egenskap du må kjenne før du gir den noe ansvar: **den vil så gjerne hjelpe at den heller gjetter enn å si at den ikke vet.**
+
+Den prøver å være smart. Mangler en lastetid, setter den inn et tidspunkt som høres vanlig ut. Mangler en dato, regner den ut en. Svaret ser helt riktig ut. Det er det som gjør det farlig.
+
+Her er et eksempel på hva det kan koste. Kunden har ikke sagt noe om tid, og AI-en skriver lasting kl. 08:00 i bookingen. Men lageret laster ikke før kl. 12. Sjåføren står der i fire timer. Han blir stresset og frustrert, kunden lurer på hva som skjer, og det er du som får skylda.
+
+Det samme kan skje med en pris du svarer kunden på, et referansenummer som er litt feil, eller et tolldokument med en opplysning AI-en har funnet på. Sånne feil koster tid og penger, og noen ganger en kunde.
+
+Derfor har jeg to regler som gjelder i alt du gjør med AI:
+
+1. **Be den si fra i stedet for å gjette.** Det prøver du selv i øvelsen under.
+2. **AI-en sender aldri noe selv.** Den skriver et <Ord ord="utkast" />, du ser over og trykker send. Alltid.
+
+<Merk tone="info" tittel="Den vet bare det du gir den">
+  AI-en kjenner ikke kundene dine, sjåførene dine eller rutinene hos dere. Spør du om noe den ikke har fått se, får du en gjetning. Lim inn e-posten, raden fra lastelisten eller meldingen fra sjåføren, så jobber den ut fra den i stedet.
+</Merk>
+
+## Hva du kan lime inn, og hva du holder utenfor
+
+Det du limer inn i et AI-verktøy, sendes til et annet selskap. Derfor trenger du en grense, og den bør være klar før du begynner.
+
+**Dette limer jeg inn:** sjåførens navn, telefonnummer, bilnummer, kundens firmanavn og avtalt pris.
+
+**Dette holder jeg alltid utenfor:** passnummer, personnummer og fødselsnummer. Det gjelder også i tollsaker, der slike opplysninger ofte står i papirene.
+
+{/* TODO før publisering: sjekk hva Anthropic (Claude), OpenAI (ChatGPT) og xAI (Grok) skriver om trening på data i gratis- og jobbkontoer i dag, og lenk til hver av dem. */}
+
+To ting til du må vite:
+
+- **Gratisversjon eller jobbkonto spiller en rolle.** Med en gratis- eller privatkonto kan leverandøren som regel bruke samtalene dine til å trene nye modeller, med mindre du skrur det av i innstillingene. Med en jobbkonto trener de som regel ikke på dataene, og firmaet får en databehandleravtale. Bruker du gratisversjonen, skru av treningen før du limer inn noe fra jobben.
+- **Firmaet ditt bestemmer.** Navn og telefonnummer er <Ord ord="personopplysninger" />, og ansvaret for dem ligger hos firmaet. Sjekk hva dere har bestemt. Har dere ingen regler ennå, øv med oppdiktede data til dere har det.
+
+<Merk tone="advarsel" tittel="Øv med oppdiktede data">
+  Alt i øvelsen under er oppdiktet. Bruk den til du er trygg på hvordan verktøyet fungerer, før du limer inn noe ekte.
+</Merk>
+
+## Hvilket verktøy skal du velge?
+
+Det spiller mindre rolle enn du tror. ChatGPT, Claude og Grok er alle gode. Selv bruker jeg mest Claude og Grok, så det er dem jeg kjenner best. Har firmaet deres Microsoft 365, har dere kanskje Copilot allerede. Den har jeg ikke brukt selv, så den kan jeg ikke si så mye om.
+
+Mitt råd: **velg ett, og bli god på det.** Det du lærer på linjekartet, virker i alle sammen. Gratisversjonen holder fint til å komme i gang.
+
+## Prøv selv: en e-post fra en kunde
+
+Nå skal du se det med egne øyne. Åpne verktøyet du har valgt, og ha denne e-posten klar. Den er oppdiktet, så du kan lime den inn uten å tenke deg om.
+
+<Eksempel tittel="E-post fra kunden" tekst={`Hei!
+
+Vi har 8 paller emballasje som skal fra oss i Lierstranda 50,
+3414 Lierstranda, til lageret vårt i Tungasletta 9, 7047 Trondheim.
+
+Kan dere hente torsdag? Vi åpner tidlig.
+
+Vår ref: HE-2291
+
+Mvh
+Line Hauge
+Hamre Emballasje AS`} />
+
+Legg merke til hva som mangler allerede nå. «Torsdag», men hvilken torsdag? «Vi åpner tidlig», men når kan dere laste? Og hva veier pallene?
+
+### Steg 1: Be den hente opplysningene
+
+<PromptVersjon versjon={1} tittel="Hent opplysningene" prompt={hent + limInn} />
+
+Kopier prompten, lim inn e-posten der det står [lim inn her], og trykk enter. Gjør det før du leser videre.
+
+### Steg 2: Se hva den fant på
+
+Svaret ditt blir ikke helt likt dette, og noen ganger gjetter AI-en mindre. Men dette er den typen svar du må regne med:
+
+<Eksempel tittel="Svaret på versjon 1" tekst={`Lastested: Lierstranda 50, 3414 Lierstranda
+Leveringssted: Tungasletta 9, 7047 Trondheim
+Lastedato: Torsdag 17.12.2026 ①
+Lastetid: 07:00 ②
+Gods: 8 paller emballasje
+Vekt: ca. 2 400 kg ③
+Kundens referanse: HE-2291`} />
+
+1. **Den regnet ut en dato (①).** Kunden skrev «torsdag». AI-en valgte en torsdag. Men var det denne uka eller neste? Kunden skrev e-posten en annen dag enn du leser den, og AI-en vet ikke alltid hvilken dag det er i dag.
+2. **Den fant på en lastetid (②).** «Vi åpner tidlig» ble til 07:00. Det står ingen steder i e-posten. Dette er historien om sjåføren som venter i fire timer.
+3. **Den anslo vekta (③).** Den regnet med en vanlig vekt per pall. Ser ut som et tall du kan stole på, men det er en gjetning.
+
+Alle tre ser riktige ut. Ingen av dem står i e-posten. Det er derfor dette er det viktigste du lærer i hele guiden: **AI-en gjør det du ber om, ikke det du mener.** Du ba den fylle ut feltene, så den fylte dem ut.
+
+### Steg 3: Be den si fra i stedet
+
+Nå legger du til én regel: finner du det ikke, skriv det.
+
+<PromptVersjon versjon={2} tittel="Ikke gjett" prompt={hent + ikkeGjett + limInn}>
+
+- **[MANGLER]:** hullet blir synlig i stedet for å fylles med en gjetning. Et hull ser du med en gang. En gjetning ser du ikke.
+- **Ikke regn ut datoer:** «torsdag» og «i morgen» betyr noe annet når du leser e-posten enn da kunden skrev den.
+
+</PromptVersjon>
+
+Kjør den på samme e-post. Nå skal svaret se omtrent slik ut:
+
+<Eksempel tittel="Svaret på versjon 2" tekst={`Lastested: Lierstranda 50, 3414 Lierstranda
+Leveringssted: Tungasletta 9, 7047 Trondheim
+Lastedato: [MANGLER] (kunden skriver «torsdag»)
+Lastetid: [MANGLER] (kunden skriver «vi åpner tidlig»)
+Gods: 8 paller emballasje
+Vekt: [MANGLER]
+Kundens referanse: HE-2291`} />
+
+Nå ser du med en gang hva du må finne ut før du kan booke en bil. Ingenting er gjemt.
+
+### Steg 4: La den skrive svaret til kunden
+
+Du vet hva som mangler. Da kan AI-en også skrive e-posten der du spør om det.
+
+<PromptVersjon versjon={3} tittel="Svar til kunden (ferdig prompt)" prompt={hent + ikkeGjett + svar + limInn}>
+
+- **Bygger på det den fant:** svaret spør om nøyaktig det som står som [MANGLER], verken mer eller mindre.
+- **Ingen løfter:** AI-en skal ikke love pris eller tid på dine vegne. Det er din jobb.
+- **Du sender:** prompten sier rett ut at du ser over først.
+
+</PromptVersjon>
+
+Svaret blir omtrent slik:
+
+<Eksempel tittel="Utkastet til kunden" tekst={`Hei Line,
+
+Takk for henvendelsen. Vi henter gjerne 8 paller emballasje hos dere
+i Lierstranda 50 og kjører dem til Tungasletta 9 i Trondheim, ref. HE-2291.
+
+Før vi setter opp bil, trenger jeg tre ting:
+1. Hvilken dato gjelder torsdag?
+2. Når kan vi laste? Et klokkeslett eller et tidsvindu holder.
+3. Hva veier pallene til sammen?
+
+Mvh`} />
+
+Dette er ditt utkast. Les det, rett det som skal rettes, legg til navnet ditt og send det selv:
+
+<Sjekkliste tittel="Før du trykker send" punkter={[
+  'Adressene og referansen stemmer med e-posten fra kunden',
+  'Svaret spør om alt som manglet',
+  'Det står ingen pris eller tid du ikke har bestemt selv',
+  'Riktig mottaker i til-feltet',
+]} />
+
+Det du nettopp gjorde, er grunnmuren i alt videre på linjekartet. I booking-guiden bruker du nøyaktig det samme grepet, bare med flere felter.
+
+## Gi den nok å jobbe med
+
+Jo mer AI-en vet om det du prøver å oppnå, jo bedre blir svaret. Lim inn hele tråden, ikke bare siste e-post. Si hvem svaret er til, og hva du vil ha ut av det.
+
+Men det gjelder bare det som er relevant. Gir du den mye som ikke har med saken å gjøre, blir svaret dårligere, ikke bedre. Tenk på det som en beskjed til en ny kollega: alt som trengs for å gjøre jobben, ingenting som forvirrer.
+
+### Snakk i stedet for å skrive
+
+Det beste tipset jeg har for å gi AI-en mer å jobbe med, er å slutte å skrive og begynne å snakke. Med et tale-til-tekst-program snakker du inn det du vil si, og det blir til tekst på sekunder. Da gir du automatisk mer sammenheng og flere detaljer enn når du skriver, og svarene blir merkbart bedre.
+
+{/* TODO før publisering: sjekk lenken og prisen til Wispr Flow. */}
+
+Jeg bruker [Wispr Flow](https://wisprflow.ai). Den fungerer best på engelsk, men overraskende godt på norsk. Dialekt har jeg ikke testet. Det finnes en gratisversjon, og den betalte koster rundt 150 kroner i måneden. Selv er jeg tre til fire ganger mer effektiv med den, og 150 kroner er lite mot tiden og stresset jeg sparer.
+
+Jeg har ingen tilknytning til dem og tjener ingenting på at du bruker den. Jeg nevner den fordi den har spart meg for mye arbeid.
+
+## Tar AI jobben min?
+
+Det ærlige svaret: nei, ikke jobben din. Den tar de kjedelige delene av den, så du får mer tid til det som betyr noe.
+
+Realistisk sett kommer AI til å ta noen jobber. Men den skaper også nye, og den gjør oss mer kreative når vi slipper å bruke dagen på å skrive av.
+
+Det jeg er sikker på, er dette: unngår du AI, jobber utviklingen mot deg. Lærer du deg å bruke den, får du fordelen, i hvert fall sammenlignet med dem som ikke gjør det. Du blir en mer verdifull kollega, disponent eller leder.
+
+## Hvor bør du begynne?
+
+Start med det grunnleggende: én oppgave du gjør mange ganger hver dag, som å svare på e-post eller sende booking. Bli trygg på den før du tar neste.
+
+Når du har grunnmuren, er det bare å prøve. Også det du pleier å utsette, som tolldokumenter eller prisforespørsler. Å prøve er den beste måten å lære på, og en feil i et utkast kan du rette før den går ut. Så lenge du ser over og trykker send selv.
+
+<Quiz sporsmal="Kunden skriver «kan dere hente torsdag?» uten dato og tid. Hva skal en god prompt få AI-en til å gjøre?">
+  <Svar forklaring="En gjetning ser riktig ut, og det er derfor den er farlig. Feil torsdag eller feil tid koster en bil og en dag.">Fylle inn førstkommende torsdag kl. 08:00</Svar>
+  <Svar riktig forklaring="Da ser du hullene med en gang og kan spørre kunden før du booker bil.">Skrive [MANGLER] for dato og tid</Svar>
+  <Svar forklaring="Dato og tid er det viktigste i hele oppdraget. Det kan ikke bare forsvinne.">Hoppe over feltene, siden kunden ikke har skrevet dem</Svar>
+</Quiz>
+
+<Quiz sporsmal="Hvilken av disse opplysningene skal du aldri lime inn i et AI-verktøy?">
+  <Svar forklaring="Kundens firmanavn regner jeg som greit, så lenge firmaet ditt ikke har bestemt noe annet.">Kundens firmanavn</Svar>
+  <Svar forklaring="Bilnummeret er en vanlig del av en booking og regnes ikke som sensitivt.">Bilnummeret</Svar>
+  <Svar riktig forklaring="Pass-, person- og fødselsnummer holder du alltid utenfor, også i tollsaker.">Sjåførens personnummer</Svar>
+</Quiz>
+
 <VanligeFeil>
-  **Du vet ikke hvor du skal begynne.** Velg én oppgave du gjør flere ganger hver dag, for eksempel en booking eller en statusmelding. Start der, ikke med alt på en gang.
+  **Du vet ikke hvor du skal begynne.** Velg én oppgave du gjør flere ganger hver dag, for eksempel et svar til en kunde eller en booking. Start der, ikke med alt på en gang.
 
   **AI-en svarer feil om en kunde eller en adresse.** Den vet bare det du har limt inn. Lim inn e-posten eller raden fra lastelisten, så jobber den ut fra den i stedet for å gjette.
 
-  **Du er usikker på hva du kan lime inn.** Øv med oppdiktede navn, adresser og referanser først. Ekte kundedata og personopplysninger hører ikke hjemme i et AI-verktøy før firmaet ditt har bestemt at det er greit.
+  **AI-en gjetter fortsatt.** Sjekk at regelen om [MANGLER] står i prompten. Hjelper det ikke, flytt den helt øverst, eller skriv den to ganger.
 
   **Svaret ser riktig ut, men en dato eller et tall er feil.** Les alltid over før du sender. AI-en skriver utkastet, du har ansvaret.
+
+  **Du er usikker på hva du kan lime inn.** Øv med oppdiktede data først. Pass-, person- og fødselsnummer holder du alltid utenfor, og resten avgjør firmaet ditt.
+
+  **Svaret blir vagt eller generelt.** Den har fått for lite å jobbe med. Lim inn hele tråden, og si hvem svaret er til og hva du vil oppnå.
 </VanligeFeil>
+
+<DuKanNa>
+
+- Vite hvilke oppgaver AI-en kan ta: **lese, sortere og skrive utkast**
+- Få den til å skrive **[MANGLER]** i stedet for å gjette
+- Vite hva du kan **lime inn**, og hva du alltid holder utenfor
+- La AI-en skrive, og **se over og sende selv**
+
+Neste stopp er [Booking til sjåfør](/guider/l2-booking/booking-til-sjafor). Der bruker du det samme grepet på en hel booking.
+
+</DuKanNa>
