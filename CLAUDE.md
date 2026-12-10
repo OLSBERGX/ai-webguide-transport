@@ -12,20 +12,22 @@ Gratis norsk nettside med AI-guider for transportbransjen. Målgruppe: speditør
 ## Struktur
 - Guidene sorteres etter oppgave og vises som et linjekart (linje = arbeidsflyt, stasjon = guide): L0 Start her, L1 Oppdrag inn, L2 Booking, L3 Dokumenter, L4 Toll, L5 Kundeservice
 - Forside: «Hvilken jobb vil du bli kvitt?», linjekart, tidskalkulator, ønske-skjema, LinkedIn-lenke
-- Guide: steg for steg, kopierbar prompt, video, maler til nedlasting, «Neste stopp»
+- Guide: prompten vokser steg for steg, kopierbar prompt, maler til nedlasting, «Neste stopp». Oppskriften står i `STRUKTUR.md`, les den før du skriver eller endrer en guide
  
 ## Design
 Myk og varm, lyst og mørkt tema. Aksent: sky-600 (#0284C7). Lyst tema: hvit bakgrunn, tekst #27272A. Tredje farge: myk oransje (#FBEDE6, tekst #9A3F22).
  
 ## Start og slutt på en økt
-- Start: les `NESTE.md` for status, neste steg og løse tråder.
+- Start: les `NESTE.md` for status, neste steg og løse tråder. Sjekk at du står på `main` og har kjørt `git pull` før du lager en ny gren.
 - «Vi avslutter»: sjekk at alt er committet og pushet, og skriv om `NESTE.md` (kort, ikke logg).
 
 ## Publisering
 - GitHub → Vercel: det som ligger i `main` er den ekte nettsiden. Andre grener og pull requests skal få en egen forhåndsvisning.
-- Hver endring får egen gren og pull request (`gh pr create`). Push aldri rett til `main` uten at jeg ber om det.
+- Hver endring får egen gren og pull request (`gh pr create`). Grennavn: kort, små bokstaver, bindestrek (f.eks. `guide-tolldokumenter`). Push aldri rett til `main` uten at jeg ber om det.
+- Små commits på grenen underveis. Vi merger med «Squash and merge», så `main` får én commit per PR.
 - Kjør `npm run build` før push. Feiler bygget, push ikke.
-- Merge gjør jeg selv, etter at jeg har sett forhåndsvisningen. Etter merge: `git switch main && git pull`.
+- Merge gjør jeg selv, etter at jeg har sett forhåndsvisningen. Du merger aldri. Etter merge: `git switch main && git pull` og slett den lokale grenen (`git branch -D navn`, `-D` fordi squash gir nye commits).
+- Status på bygget: `gh pr checks <nr>`. Live: https://ai-webguide-transport.vercel.app
 - Hemmeligheter legges i Vercel → Settings → Environment Variables, aldri i koden.
 
 ## Filer å lese ved behov
