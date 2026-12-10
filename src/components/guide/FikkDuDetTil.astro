@@ -69,8 +69,10 @@ const { guideId, erEndestasjon, linjeNavn } = Astro.props;
   </div>
 
   <div data-hjelp hidden role="status" class="mt-4 text-tekst-dempet">
-    Det er helt vanlig og du er ikke alene. Se «Vanlige feil» over. Står du fortsatt fast, send meg en
-    melding på LinkedIn, så hjelper jeg deg.
+    Det er helt vanlig og du er ikke alene.
+    <!-- Skjules av skriptet hvis guiden ikke har «Vanlige feil», så vi aldri peker på noe som ikke finnes. -->
+    <span data-se-feil>Se «Vanlige feil» over.</span>
+    Står du fortsatt fast, send meg en melding på LinkedIn, så hjelper jeg deg.
   </div>
 </section>
 
@@ -120,6 +122,9 @@ const { guideId, erEndestasjon, linjeNavn } = Astro.props;
       if (feil) {
         feil.open = true;
         feil.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        // Ingen «Vanlige feil» i denne guiden: fjern setningen som peker dit.
+        hjelp.querySelector<HTMLElement>('[data-se-feil]')?.remove();
       }
     });
   }
