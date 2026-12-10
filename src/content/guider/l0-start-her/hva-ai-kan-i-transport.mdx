@@ -41,6 +41,12 @@ export const limInn = `
 E-posten fra kunden:
 [lim inn her]`;
 
+export const sitterFast = `Forklar dette som om jeg var fem år.
+Bruk en enkel analogi fra transport, så jeg kan se det for meg.
+
+Dette forstår jeg ikke:
+[lim inn her]`;
+
 <ForEtter
   for="Du åpner e-post etter e-post, leser deg gjennom tråden, plukker ut lastested, tid og referanse, og skriver svaret fra bunnen. Hundre ganger om dagen, og det er alltid den travleste dagen det blir feil."
   etter="AI-en leser e-posten, henter det du trenger og skriver første utkast. Du ser over, retter det som må rettes, og trykker send. Du bruker tiden på vurderingene, ikke på å skrive av."
@@ -286,11 +292,7 @@ Spør AI-en. Den forklarer gjerne det samme fem ganger, på fem forskjellige må
 
 Forstår du ikke svaret, be den forklare enklere. Det som virker best for meg, er å be om en analogi fra transport. Da blir det lett å se for seg.
 
-<Prompt tittel="Når du sitter fast">{`Forklar dette som om jeg var fem år.
-Bruk en enkel analogi fra transport, så jeg kan se det for meg.
-
-Dette forstår jeg ikke:
-[lim inn her]`}</Prompt>
+<Prompt tittel="Når du sitter fast">{sitterFast}</Prompt>
 
 <Quiz sporsmal="Kunden skriver «kan dere hente torsdag?» uten dato og tid. Hva skal en god prompt få AI-en til å gjøre?">
   <Svar forklaring="En gjetning ser riktig ut, og det er derfor den er farlig. Feil torsdag eller feil tid koster en bil og en dag.">Fylle inn førstkommende torsdag kl. 08:00</Svar>
