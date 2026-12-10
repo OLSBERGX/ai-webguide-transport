@@ -1,0 +1,89 @@
+---
+// Den ene «Kopier»-knappen på hele siden. Brukes av Prompt og Eksempel, så alle ser og oppfører seg likt.
+// Knappen kopierer innholdet i nærmeste element rundt seg som har data-kopier-boks:
+//   - finnes det en tabell der, kopieres den med tabulator mellom kolonnene, så den kan limes rett
+//     inn i Excel eller Google Sheets og havner i riktige celler
+//   - ellers kopieres teksten i elementet med data-kopier-innhold
+---
+
+<!--
+  Knappen har to tekster stablet oppå hverandre i samme rute (col-start-1 row-start-1):
+  «Kopier» og «✓ Kopiert». Skriptet slår på data-kopiert, og da glir den ene ut og den andre inn.
+  Fordi begge alltid ligger der, er knappen like bred hele tiden. Ingenting hopper.
+  group-data-kopiert: = «når knappen (group) har data-kopiert».
+-->
+<button
+  type="button"
+  data-kopier-knapp
+  class="group grid min-h-11 shrink-0 rounded-full bg-aksent px-4 text-sm font-medium text-pa-aksent"
+>
+  <span class="col-start-1 row-start-1 self-center transition group-data-kopiert:-translate-y-1 group-data-kopiert:opacity-0">
+    Kopier
+  </span>
+  <!-- Haken tegnes inn akkurat som i Avkrysning.astro, så de to føles som samme familie. -->
+  <span
+    aria-hidden="true"
+    class="col-start-1 row-start-1 flex translate-y-1 items-center justify-center gap-1.5 self-center opacity-0 transition group-data-kopiert:translate-y-0 group-data-kopiert:opacity-100 [&_polyline]:[stroke-dasharray:16] [&_polyline]:[stroke-dashoffset:16] [&_polyline]:transition-all [&_polyline]:delay-100 group-data-kopiert:[&_polyline]:[stroke-dashoffset:0]"
+  >
+    <svg viewBox="0 0 12 10" class="h-2.5 w-3">
+      <polyline
+        points="1.5 6 4.5 9 10.5 1"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"></polyline>
+    </svg>
+    Kopiert
+  </span>
+  <!-- Usynlig for øyet, men skjermlesere leser opp «Kopiert» når teksten settes (role="status"). -->
+  <span role="status" class="sr-only" data-melding></span>
+</button>
+
+<script>
+  // Gjør en HTML-tabell om til tekst: tabulator mellom cellene, linjeskift mellom radene.
+  // Det er formatet Excel og Google Sheets forstår når du limer inn.
+  // Array.from(...).map(...) = gå gjennom hver rad (og hver celle i raden) og lag en ny liste med tekst.
+  function tabellSomTekst(tabell: HTMLTableElement): string {
+    return Array.from(tabell.rows)
+      .map((rad) => Array.from(rad.cells).map((celle) => celle.innerText.trim()).join('\t'))
+      .join('\n');
+  }
+
+  // Astro tar med dette skriptet én gang, selv om knappen står mange steder på siden.
+  // Derfor finner vi ALLE knappene og gir hver sin klikk-lytter.
+  document.querySelectorAll<HTMLButtonElement>('[data-kopier-knapp]').forEach((knapp) => {
+    // Husker nedtellingen til «Kopiert» skal forsvinne. number | undefined = et tall, eller ingenting ennå.
+    let nedtelling: number | undefined;
+    const melding = knapp.querySelector<HTMLElement>('[data-melding]');
+
+    // async = funksjonen inneholder noe vi må vente på (await).
+    knapp.addEventListener('click', async () => {
+      // Gå OPP til boksen knappen står i, og finn innholdet der.
+      const boks = knapp.closest('[data-kopier-boks]');
+      const tabell = boks?.querySelector('table');
+      // ?? '' = bruk tom tekst hvis noe mangler.
+      const tekst = tabell
+        ? tabellSomTekst(tabell)
+        : (boks?.querySelector<HTMLElement>('[data-kopier-innhold]')?.innerText ?? '');
+      try {
+        // Legg teksten i utklippstavlen. await = vent til det er gjort.
+        await navigator.clipboard.writeText(tekst);
+      } catch {
+        // Nettleseren sa nei (f.eks. manglende tillatelse). Da later vi ikke som det gikk.
+        return;
+      }
+      // Slå på «Kopiert»-tilstanden. CSS-en i knappen tar seg av animasjonen.
+      knapp.toggleAttribute('data-kopiert', true);
+      if (melding) melding.textContent = 'Kopiert';
+
+      // Klikker man flere ganger raskt, starter vi nedtellingen på nytt i stedet for
+      // å ha flere som går samtidig (ellers kunne «Kopier» blinke tilbake for tidlig).
+      clearTimeout(nedtelling);
+      nedtelling = window.setTimeout(() => {
+        knapp.removeAttribute('data-kopiert');
+        if (melding) melding.textContent = '';
+      }, 2000);
+    });
+  });
+</script>
