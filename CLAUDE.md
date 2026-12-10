@@ -21,6 +21,13 @@ Myk og varm, lyst og mørkt tema. Aksent: sky-600 (#0284C7). Lyst tema: hvit bak
 - Start: les `NESTE.md` for status, neste steg og løse tråder.
 - «Vi avslutter»: sjekk at alt er committet og pushet, og skriv om `NESTE.md` (kort, ikke logg).
 
+## Publisering
+- GitHub → Vercel: det som ligger i `main` er den ekte nettsiden. Andre grener og pull requests skal få en egen forhåndsvisning.
+- Hver endring får egen gren og pull request (`gh pr create`). Push aldri rett til `main` uten at jeg ber om det.
+- Kjør `npm run build` før push. Feiler bygget, push ikke.
+- Merge gjør jeg selv, etter at jeg har sett forhåndsvisningen. Etter merge: `git switch main && git pull`.
+- Hemmeligheter legges i Vercel → Settings → Environment Variables, aldri i koden.
+
 ## Filer å lese ved behov
 - Mappestruktur og navneregler: `STRUKTUR.md` (les før du lager nye filer eller mapper)
 - Design: `design/README.md` (les før du lager eller endrer design)
