@@ -17,7 +17,7 @@ tomkjoring/
 │   ├── content.config.ts   ← schema (Zod) for guidene
 │   ├── data/               ← faste lister i TypeScript (linjer, jobber, ordliste)
 │   ├── components/         ← gjenbrukbare deler (Astro, React bare når interaktivt)
-│   │   └── guide/          ← byggeklosser til guidene (Steg, ForEtter, VanligeFeil, Ord …), sendes inn til MDX uten import
+│   │   └── guide/          ← byggeklosser til guidene (PromptVersjon, Eksempel, Sjekkliste, Merk, Quiz …), sendes inn til MDX uten import
 │   ├── scripts/            ← TypeScript som kjører i nettleseren og deles av flere komponenter (fremdrift.ts)
 │   ├── layouts/            ← sidemaler (Base, Guide)
 │   ├── pages/              ← ruter: index.astro, guider/[...slug].astro
@@ -33,3 +33,31 @@ tomkjoring/
 - Design i `design/` er referanse. Når verdier er lagt inn i Tailwind-oppsettet, gjelder koden
 - Ved uenighet mellom skisse og inspirasjon gjelder skissen
 - Ny mappe eller nytt mønster: oppdater denne filen
+
+## Oppskrift: slik bygges en guide
+Mal: `src/content/guider/l2-booking/booking-til-sjafor.mdx`. Kopier den og bytt innhold.
+
+**Kjerneidé:** prompten vokser gjennom guiden. Leseren starter enkelt, ser hva som går galt, og legger til én ting per steg. Hvert steg lærer én ny ting.
+
+**Frontmatter** (schema i `src/content.config.ts`, bygget stopper hvis noe mangler):
+`tittel`, `ingress`, `utfall` (én setning: hva leseren sitter igjen med), `ferdighet` (den ene tingen leseren lærer), `byggerPa` (guider leseren bør ha tatt før, eller tom), `linje`, `rekkefolge`, `type`, `niva` (lett/middels/avansert), `reisetid` (minutter), `verktoy`. `utkast: true` skjuler guiden.
+
+**Rekkefølge i guiden:**
+1. `export const` med promptbitene øverst (f.eks. `mal`, `regler`, `sprak`, `limInn`). Versjonene settes sammen med `+`, så teksten bare finnes ett sted.
+2. `<ForEtter>`: hvordan det er i dag mot etterpå.
+3. **Hvorfor dette er verdt tiden:** konkrete tall (minutter per oppgave × antall per dag, hva en feil koster).
+4. **Før du starter:** `<Sjekkliste>` med det du trenger, og `<Merk tone="advarsel">` om å øve med oppdiktede data.
+5. **Eksempelet:** `<Eksempel>` med realistiske, oppdiktede data (aldri ekte kunder eller sjåfører).
+6. **Steg 1:** `<PromptVersjon versjon={1}>`, den enkleste prompten.
+7. **Steg 2:** vis svaret i `<Eksempel>` med nummererte feil (①②③), og forklar hver feil.
+8. **Steg 3 og utover:** én ny `<PromptVersjon>` per steg. Teksten mellom taggene blir boksen «Nytt i denne versjonen». Siste versjon er den ferdige prompten.
+9. **Se over før du sender:** `<Sjekkliste>`. AI-en sender aldri selv, mennesket trykker send.
+10. **Gjør det til en vane:** hvor prompten lagres, neste nivå.
+11. `<Quiz>` (1–2 spørsmål), `<VanligeFeil>`, `<DuKanNa>` (3–4 ferdigheter leseren tar med videre).
+
+**Regler for innholdet:**
+- Stemme: personlig, «jeg viser deg», ikke korporativt. Konkret framfor vagt, heller mer tekst enn uklar tekst.
+- Fagstoff kommer fra Daniel (intervju). Ikke finn på rutiner, systemer (TMS) eller tall fra bransjen.
+- Ord som trenger forklaring: `<Ord ord="…">`, og ordet må finnes i `src/data/ordliste.ts`.
+- Quiz-svar skrives på én linje i MDX.
+- Avkrysning bruker alltid `src/components/Avkrysning.astro` (via `<Sjekkliste>`).
