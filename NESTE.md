@@ -8,11 +8,11 @@ Sist oppdatert: 2026-12-10
 - Publisering: gren → PR → Vercel-forhåndsvisning → Daniel merger med «Squash and merge» → live etter ca. 30 sek. Reglene står i `CLAUDE.md`.
 - Ferdig: designsystem, linjekart, jobbvelger, tidskalkulator, guidemal med byggeklosser, felles `KopierKnapp` og avkrysning, 300 ms-rytme, fremdrift i localStorage, ordliste.
 - L2 «Booking til sjåfør» følger oppskriften i `STRUKTUR.md`.
-- **L0 «Hva AI faktisk kan» er skrevet om etter intervju med Daniel.** Ligger i PR #6 (gren `guide-hva-ai-kan`), ikke merget.
-- **Promptkassa** (`/promptkassa`): fire prompter fra guidene, filter etter jobb. Gren `prompter`, laget ut fra `guide-hva-ai-kan`. Merg PR #6 først, så rydder Claude grenen (`git rebase --onto main guide-hva-ai-kan prompter`, før den lokale grenen `guide-hva-ai-kan` slettes).
+- **L0 «Hva AI faktisk kan» er skrevet om etter intervju med Daniel** og er live (PR #6).
+- **Promptkassa** (`/promptkassa`): fire prompter fra guidene, filter etter jobb. PR #7, ikke merget.
 
 ## Neste steg
-1. **Gjør ferdig PR #6 (L0):**
+1. **Gjør ferdig L0 (live, men ikke sjekket):**
    - Daniel leser forhåndsvisningen på mobil: stemme, tabellen «Dette gjør du» (særlig tollagent-raden), knappen til Wispr Flow.
    - Kjør øvelsen på ekte i Claude og Grok. AI-svarene i guiden er laget av Claude, ikke kjørt. Gjetter ikke AI-en på e-posten, gjør fellene tydeligere.
    - Løs de to TODO-kommentarene: vilkår for trening på data hos Anthropic, OpenAI og xAI (lenk til hver), og lenke/pris til Wispr Flow.
