@@ -262,9 +262,10 @@ const { Content: Innhold } = await render(guide);
         Innholdet fra MDX-filen.
         components={{ … }} gir guidene tilgang til byggeklossene uten import.
         [&_h2]:… er Tailwind for «styl alle h2 INNE i denne boksen», fordi de lages fra Markdown.
+        guide-tekst = klassen som gir tabellene stil (se nederst i global.css).
       -->
       <div
-        class="mt-10 space-y-4 [&_h2]:mt-12 [&_h2]:font-overskrift [&_h2]:text-3xl [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6"
+        class="guide-tekst mt-10 space-y-4 [&_h2]:mt-12 [&_h2]:font-overskrift [&_h2]:text-3xl [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6"
       >
         <Innhold components={{ Prompt, PromptVersjon, Eksempel, Merk, Sjekkliste, DuKanNa, ForEtter, Steg, VanligeFeil, Ord, Quiz, Svar }} />
       </div>

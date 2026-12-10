@@ -130,3 +130,40 @@
     transform: scale(0.9);
   }
 }
+
+/*
+  Tabeller skrevet i Markdown rett i guideteksten.
+  «.guide-tekst > table» = bare tabeller som ligger rett i guideteksten, ikke de inne i <Eksempel>,
+  som har sin egen stil. @layer components gjør at en Tailwind-klasse fortsatt vinner hvis vi trenger det.
+  Fargene er variablene fra toppen av fila, så lyst og mørkt tema virker av seg selv.
+*/
+@layer components {
+  .guide-tekst > table {
+    display: block; /* lar tabellen rulle sideveis på smal skjerm i stedet for å presse teksten sammen */
+    overflow-x: auto;
+    border: 1px solid var(--kant);
+    border-radius: var(--radius-liten);
+    border-collapse: separate; /* trengs for at de runde hjørnene skal synes */
+    border-spacing: 0;
+  }
+
+  .guide-tekst > table th {
+    background: var(--flate-dempet);
+    text-align: left;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+  }
+
+  .guide-tekst > table td {
+    border-top: 1px solid var(--kant);
+    padding: 0.75rem 1rem;
+    vertical-align: top; /* teksten starter øverst i hver celle, også når nabocellen er høyere */
+    min-width: 11rem; /* på mobil: heller rulle sideveis enn å få ett ord per linje */
+  }
+
+  /* Første kolonne er «navnet» på raden, så den får litt tyngde. */
+  .guide-tekst > table td:first-child {
+    font-weight: 600;
+    min-width: 9rem;
+  }
+}
