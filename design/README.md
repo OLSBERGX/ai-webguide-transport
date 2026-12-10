@@ -19,6 +19,6 @@ forklarer, ikke som et dataprogram.
 3. Alt skal fungere på mobil og i både lyst og mørkt tema.
 4. Ikke kopier oppsettet til andre nettsider. Vi låner følelsen, ikke designet.
 5. Bruk byggeklosser som finnes fra før før du lager nye.
-   Avkrysningsbokser: bruk alltid `src/components/Avkrysning.astro` (blå boks, hake som tegnes inn). Trengs den i React, kopier klassene derfra.
-6. Bevegelse: alt bruker samme rytme, 300 ms og samme kurve (satt i `global.css`). Ikke skriv egne `duration-*` uten god grunn. Tekst som bytter i en knapp: stable begge tekstene oppå hverandre, så knappen ikke endrer bredde (se `Prompt.astro`).
+   Avkrysningsbokser: bruk alltid `src/components/Avkrysning.astro` (blå boks, hake som tegnes inn). Trengs den i React, kopier klassene derfra (som i `Tidskalkulator.tsx`).
+6. Bevegelse: alt bruker samme rytme, 300 ms og samme kurve (satt i `global.css`). Ikke skriv egne `duration-*` uten god grunn. Tekst som bytter i en knapp: stable begge tekstene oppå hverandre, så knappen ikke endrer bredde (se `KopierKnapp.astro`). Alt som kan kopieres bruker `KopierKnapp.astro`.
 6. `skisse/*.html` er skissefiler i et designformat, ikke kode å kopiere. Les dem for tall og tekst.
