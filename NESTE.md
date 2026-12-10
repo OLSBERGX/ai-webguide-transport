@@ -9,6 +9,7 @@ Sist oppdatert: 2026-12-10
 - Ferdig: designsystem, linjekart, jobbvelger, tidskalkulator, guidemal med byggeklosser, felles `KopierKnapp` og avkrysning, 300 ms-rytme, fremdrift i localStorage, ordliste.
 - L2 «Booking til sjåfør» følger oppskriften i `STRUKTUR.md`.
 - **L0 «Hva AI faktisk kan» er skrevet om etter intervju med Daniel.** Ligger i PR #6 (gren `guide-hva-ai-kan`), ikke merget.
+- **Promptkassa** (`/promptkassa`): fire prompter fra guidene, filter etter jobb. Gren `prompter`, laget ut fra `guide-hva-ai-kan`. Merg PR #6 først, så rydder Claude grenen (`git rebase --onto main guide-hva-ai-kan prompter`, før den lokale grenen `guide-hva-ai-kan` slettes).
 
 ## Neste steg
 1. **Gjør ferdig PR #6 (L0):**
