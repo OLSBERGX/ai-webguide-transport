@@ -148,13 +148,13 @@ Hamre Emballasje AS`} />
 
 Legg merke til hva som mangler allerede nå. «Torsdag», men hvilken torsdag? «Vi åpner tidlig», men når kan dere laste? Og hva veier pallene?
 
-### Steg 1: Be den hente opplysningene
+## Steg 1: Be den hente opplysningene
 
 <PromptVersjon versjon={1} tittel="Hent opplysningene" prompt={hent + limInn} />
 
 Kopier prompten, lim inn e-posten der det står [lim inn her], og trykk enter. Gjør det før du leser videre.
 
-### Steg 2: Se hva den fant på
+## Steg 2: Se hva den fant på
 
 Svaret ditt blir ikke helt likt dette, og noen ganger gjetter AI-en mindre. Men dette er den typen svar du må regne med:
 
@@ -172,7 +172,7 @@ Kundens referanse: HE-2291`} />
 
 Alle tre ser riktige ut. Ingen av dem står i e-posten. Det er derfor dette er det viktigste du lærer i hele guiden: **AI-en gjør det du ber om, ikke det du mener.** Du ba den fylle ut feltene, så den fylte dem ut.
 
-### Steg 3: Be den si fra i stedet
+## Steg 3: Be den si fra i stedet
 
 Nå legger du til én regel: finner du det ikke, skriv det.
 
@@ -195,7 +195,7 @@ Kundens referanse: HE-2291`} />
 
 Nå ser du med en gang hva du må finne ut før du kan booke en bil. Ingenting er gjemt.
 
-### Steg 4: La den skrive svaret til kunden
+## Steg 4: La den skrive svaret til kunden
 
 Du vet hva som mangler. Da kan AI-en også skrive e-posten der du spør om det.
 
@@ -238,29 +238,59 @@ Jo mer AI-en vet om det du prøver å oppnå, jo bedre blir svaret. Lim inn hele
 
 Men det gjelder bare det som er relevant. Gir du den mye som ikke har med saken å gjøre, blir svaret dårligere, ikke bedre. Tenk på det som en beskjed til en ny kollega: alt som trengs for å gjøre jobben, ingenting som forvirrer.
 
-### Snakk i stedet for å skrive
+## Snakk i stedet for å skrive
 
 Det beste tipset jeg har for å gi AI-en mer å jobbe med, er å slutte å skrive og begynne å snakke. Med et tale-til-tekst-program snakker du inn det du vil si, og det blir til tekst på sekunder. Da gir du automatisk mer sammenheng og flere detaljer enn når du skriver, og svarene blir merkbart bedre.
 
 {/* TODO før publisering: sjekk lenken og prisen til Wispr Flow. */}
 
-Jeg bruker [Wispr Flow](https://wisprflow.ai). Den fungerer best på engelsk, men overraskende godt på norsk. Dialekt har jeg ikke testet. Det finnes en gratisversjon, og den betalte koster rundt 150 kroner i måneden. Selv er jeg tre til fire ganger mer effektiv med den, og 150 kroner er lite mot tiden og stresset jeg sparer.
+Jeg bruker Wispr Flow. Den fungerer best på engelsk, men overraskende godt på norsk. Dialekt har jeg ikke testet. Det finnes en gratisversjon, og den betalte koster rundt 150 kroner i måneden. Selv er jeg tre til fire ganger mer effektiv med den, og 150 kroner er lite mot tiden og stresset jeg sparer.
+
+{/*
+  Kort med knapp til Wispr Flow. Vanlig HTML rett i MDX, ingen egen komponent, siden den bare brukes her.
+  target="_blank" åpner siden i ny fane. rel="noopener noreferrer" hindrer den nye fanen i å
+  styre denne siden, og sender ikke med hvor leseren kom fra.
+*/}
+<div class="my-8 flex flex-col gap-4 rounded-kort border border-kant bg-flate p-6 sm:flex-row sm:items-center sm:justify-between">
+  <div>
+    <p class="font-semibold">Wispr Flow</p>
+    <p class="text-sm text-tekst-dempet">Tale til tekst. Gratis å prøve, rundt 150 kr i måneden for full versjon.</p>
+  </div>
+  <a
+    href="https://wisprflow.ai"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-aksent px-5 font-medium text-pa-aksent no-underline hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aksent active:scale-[0.98]"
+  >
+    Last ned Wispr Flow
+  </a>
+</div>
 
 Jeg har ingen tilknytning til dem og tjener ingenting på at du bruker den. Jeg nevner den fordi den har spart meg for mye arbeid.
-
-## Tar AI jobben min?
-
-Det ærlige svaret: nei, ikke jobben din. Den tar de kjedelige delene av den, så du får mer tid til det som betyr noe.
-
-Realistisk sett kommer AI til å ta noen jobber. Men den skaper også nye, og den gjør oss mer kreative når vi slipper å bruke dagen på å skrive av.
-
-Det jeg er sikker på, er dette: unngår du AI, jobber utviklingen mot deg. Lærer du deg å bruke den, får du fordelen, i hvert fall sammenlignet med dem som ikke gjør det. Du blir en mer verdifull kollega, disponent eller leder.
 
 ## Hvor bør du begynne?
 
 Start med det grunnleggende: én oppgave du gjør mange ganger hver dag, som å svare på e-post eller sende booking. Bli trygg på den før du tar neste.
 
-Når du har grunnmuren, er det bare å prøve. Også det du pleier å utsette, som tolldokumenter eller prisforespørsler. Å prøve er den beste måten å lære på, og en feil i et utkast kan du rette før den går ut. Så lenge du ser over og trykker send selv.
+Når du har grunnmuren, er det bare å prøve.
+
+Ikke utsett det som virker vanskelig, som tolldokumenter eller prisforespørsler. Lag en prompt for dem også, selv om det føles avansert. Det er sånn du lærer. Hopp i det, prøv, gjør feil, prøv igjen. Til slutt får du det til. En feil i et utkast kan du rette før den går ut, så lenge du ser over og trykker send selv.
+
+Det viktigste er hvordan du møter det. Forakter du AI og bare ser det negative, kommer du til å unngå den. Og er du pessimistisk til teknologien fra start, blir du aldri god på den, fordi du allerede har bestemt deg.
+
+Gjør det motsatte. Ta den i bruk og bli så dyktig du kan. Du sparer enormt med tid, du får gjort mer i løpet av dagen, og du får tid til det som er viktig for deg. Hva det er, bestemmer du selv.
+
+## Når du sitter fast
+
+Spør AI-en. Den forklarer gjerne det samme fem ganger, på fem forskjellige måter, uten å bli lei.
+
+Forstår du ikke svaret, be den forklare enklere. Det som virker best for meg, er å be om en analogi fra transport. Da blir det lett å se for seg.
+
+<Prompt tittel="Når du sitter fast">{`Forklar dette som om jeg var fem år.
+Bruk en enkel analogi fra transport, så jeg kan se det for meg.
+
+Dette forstår jeg ikke:
+[lim inn her]`}</Prompt>
 
 <Quiz sporsmal="Kunden skriver «kan dere hente torsdag?» uten dato og tid. Hva skal en god prompt få AI-en til å gjøre?">
   <Svar forklaring="En gjetning ser riktig ut, og det er derfor den er farlig. Feil torsdag eller feil tid koster en bil og en dag.">Fylle inn førstkommende torsdag kl. 08:00</Svar>
