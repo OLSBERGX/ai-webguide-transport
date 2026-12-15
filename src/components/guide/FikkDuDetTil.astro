@@ -1,4 +1,5 @@
 ---
+import { linkedinUrl } from '../../data/kontakt';
 // «Fikk du det til?» nederst i hver guide.
 //   Ja  → stasjonen krysses av (lagres i nettleseren) og du får en liten ros.
 //   Nei → «Vanlige feil» åpnes, og du får en vennlig hjelpetekst.
@@ -72,7 +73,9 @@ const { guideId, erEndestasjon, linjeNavn } = Astro.props;
     Det er helt vanlig og du er ikke alene.
     <!-- Skjules av skriptet hvis guiden ikke har «Vanlige feil», så vi aldri peker på noe som ikke finnes. -->
     <span data-se-feil>Se «Vanlige feil» over.</span>
-    Står du fortsatt fast, send meg en melding på LinkedIn, så hjelper jeg deg.
+    Står du fortsatt fast,
+    <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" class="font-medium text-aksent underline underline-offset-4 hover:no-underline">send meg en melding på LinkedIn</a>,
+    så hjelper jeg deg.
   </div>
 </section>
 
