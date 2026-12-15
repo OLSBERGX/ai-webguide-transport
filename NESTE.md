@@ -1,7 +1,7 @@
 # Neste økt
 
 Skrives om på slutten av hver økt. Historikken ligger i `git log`, ikke her.
-Sist oppdatert: 2026-12-10
+Sist oppdatert: 2026-12-11
 
 ## Status
 - **Live:** https://ai-webguide-transport.vercel.app (offentlig). Repo: `OLSBERGX/ai-webguide-transport` (offentlig, HTTPS, `gh` er innlogget).
@@ -9,11 +9,11 @@ Sist oppdatert: 2026-12-10
 - Ferdig: designsystem, linjekart, jobbvelger, tidskalkulator, guidemal med byggeklosser, felles `KopierKnapp` og avkrysning, 300 ms-rytme, fremdrift i localStorage, ordliste.
 - L2 «Booking til sjåfør» følger oppskriften i `STRUKTUR.md`.
 - **L0 «Hva AI faktisk kan» er skrevet om etter intervju med Daniel** og er live (PR #6).
-- **Promptkassa** (`/promptkassa`): fire prompter fra guidene, filter etter jobb. PR #7, ikke merget.
+- **Promptkassa** (`/promptkassa`): fire prompter fra guidene, filter etter jobb. Live (PR #7). Nye ferdige prompter legges inn i `src/data/prompter.ts`.
 
 ## Neste steg
 1. **Gjør ferdig L0 (live, men ikke sjekket):**
-   - Daniel leser forhåndsvisningen på mobil: stemme, tabellen «Dette gjør du» (særlig tollagent-raden), knappen til Wispr Flow.
+   - Daniel leser den live på mobil: stemme, tabellen «Dette gjør du» (særlig tollagent-raden), knappen til Wispr Flow.
    - Kjør øvelsen på ekte i Claude og Grok. AI-svarene i guiden er laget av Claude, ikke kjørt. Gjetter ikke AI-en på e-posten, gjør fellene tydeligere.
    - Løs de to TODO-kommentarene: vilkår for trening på data hos Anthropic, OpenAI og xAI (lenk til hver), og lenke/pris til Wispr Flow.
 2. **Daniel leser booking-guiden på mobil** og sier fra om fag, språk og lengde.
@@ -35,4 +35,5 @@ Sist oppdatert: 2026-12-10
 
 ## Husk
 - Avkrysning i React: kopier klassene fra `Avkrysning.astro` (som i `Tidskalkulator.tsx`).
+- En gren som bygger på en annen PR som ikke er merget, får konflikt etter squash-merge. Vent, eller rydd med `git rebase --onto main <gammel-gren> <ny-gren>`.
 - Talegjenkjenning gir rare navn: «GlockBot» = Grok, «Biskeflow»/«Wisprofil» = Wispr Flow.
