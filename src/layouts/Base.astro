@@ -27,7 +27,8 @@ const {
 <html lang="nb">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <!-- initial-scale=1: telefonen starter uten zoom, i stedet for å zoome ut når noe er for bredt -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={beskrivelse} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
@@ -56,14 +57,14 @@ const {
   </head>
   <body class="min-h-screen">
     <Header />
-    <main class="mx-auto max-w-side px-4 sm:px-6 pb-24">
+    <main class="mx-auto max-w-side px-5 sm:px-6 pb-24">
       <!-- slot = hullet der innholdet til siden som bruker malen, havner -->
       <slot />
     </main>
 
     <!-- Bunntekst på alle sider: hvem som står bak, og lenke til LinkedIn -->
     <footer class="border-t border-kant">
-      <div class="mx-auto max-w-side px-4 py-10 text-sm text-tekst-dempet sm:px-6">
+      <div class="mx-auto max-w-side px-5 py-10 text-sm text-tekst-dempet sm:px-6">
         <p class="max-w-2xl">
           Laget av Daniel Olsberg. Jeg jobber med transport og logistikk i Olsberg Logistikk AS, et lite
           familieselskap. Det jeg viser i guidene, bruker vi i bedriften i dag, og verktøyene koder jeg selv.

@@ -123,8 +123,13 @@ const { Content: Innhold } = await render(guide);
       </div>
     </aside>
 
-    <!-- data-guide-id og data-tittel leses av skriptet nederst, som husker «sist besøkt» -->
-    <article class="max-w-les" data-guide-id={guide.id} data-tittel={guide.data.tittel}>
+    <!--
+      data-guide-id og data-tittel leses av skriptet nederst, som husker «sist besøkt».
+      min-w-0: et grid-element blir ellers aldri smalere enn innholdet sitt. Da presset tabellen
+      i L0 hele artikkelen bredere enn mobilskjermen, og telefonen zoomet ut.
+      Med min-w-0 holder artikkelen skjermbredden, og tabellen ruller sideveis i sin egen boks.
+    -->
+    <article class="max-w-les min-w-0" data-guide-id={guide.id} data-tittel={guide.data.tittel}>
       <a href="/#linjekartet" class="text-sm text-tekst-dempet hover:text-tekst">← Linjekartet</a>
 
       <!--
@@ -280,9 +285,11 @@ const { Content: Innhold } = await render(guide);
         components={{ … }} gir guidene tilgang til byggeklossene uten import.
         [&_h2]:… er Tailwind for «styl alle h2 INNE i denne boksen», fordi de lages fra Markdown.
         guide-tekst = klassen som gir tabellene stil (se nederst i global.css).
+        text-[17px] leading-relaxed sm:text-base: litt større tekst og mer luft mellom linjene på mobil,
+        så leseren slipper å zoome. Fra sm (640 px) og opp er teksten som før.
       -->
       <div
-        class="guide-tekst mt-10 space-y-4 [&_h2]:mt-12 [&_h2]:font-overskrift [&_h2]:text-3xl [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6"
+        class="guide-tekst mt-10 space-y-4 text-[17px] leading-relaxed sm:text-base [&_h2]:mt-12 [&_h2]:font-overskrift [&_h2]:text-3xl [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6"
       >
         <Innhold components={{ Prompt, PromptVersjon, Eksempel, Merk, Sjekkliste, DuKanNa, ForEtter, Steg, VanligeFeil, Ord, Quiz, Svar }} />
       </div>
