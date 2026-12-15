@@ -44,7 +44,7 @@ export const prompter: KassaPrompt[] = [
   {
     id: 'booking-til-sjafor',
     tittel: 'Booking til sjåfør',
-    nar: 'Du har raden fra lastelisten og innmeldingen fra sjåføren. AI-en lager hele bookingen, sjekker vekt og dato, og skriver på sjåførens språk.',
+    nar: 'Du har bestillingen fra kunden og innmeldingen fra sjåføren. AI-en lager hele bookingen, sjekker vekt og dato, og skriver på sjåførens språk.',
     jobb: 'Booking',
     linje: 'l2',
     guide: 'l2-booking/booking-til-sjafor',
