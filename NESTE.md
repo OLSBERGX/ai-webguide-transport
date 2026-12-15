@@ -1,39 +1,36 @@
 # Neste økt
 
 Skrives om på slutten av hver økt. Historikken ligger i `git log`, ikke her.
-Sist oppdatert: 2026-12-11
+Sist oppdatert: 2026-12-15
 
 ## Status
 - **Live:** https://ai-webguide-transport.vercel.app (offentlig). Repo: `OLSBERGX/ai-webguide-transport` (offentlig, HTTPS, `gh` er innlogget).
-- Publisering: gren → PR → Vercel-forhåndsvisning → Daniel merger med «Squash and merge» → live etter ca. 30 sek. Reglene står i `CLAUDE.md`.
-- Ferdig: designsystem, linjekart, jobbvelger, tidskalkulator, guidemal med byggeklosser, felles `KopierKnapp` og avkrysning, 300 ms-rytme, fremdrift i localStorage, ordliste.
-- L2 «Booking til sjåfør» følger oppskriften i `STRUKTUR.md`.
-- **L0 «Hva AI faktisk kan» er skrevet om etter intervju med Daniel** og er live (PR #6).
-- **Promptkassa** (`/promptkassa`): fire prompter fra guidene, filter etter jobb. Live (PR #7). Nye ferdige prompter legges inn i `src/data/prompter.ts`.
+- Publisering: gren → PR → Vercel-forhåndsvisning → Daniel merger med «Squash and merge». Reglene står i `CLAUDE.md`.
+- **Mål nå:** siden skal være klar for LinkedIn-innlegg som lenker til forsiden og bygger tillit.
+- **L0 og hele L2 er skrevet:** L0 «Hva AI faktisk kan», «Booking til sjåfør med AI» (kilden er kundens bestilling, ikke lastelisten) og «Se over og send» (kontroll-prompt i en ny samtale, nivå middels).
+- **Forsiden:** «Ny her?», kontaktboksen «Savner du en guide?» (LinkedIn, erstatter ønske-skjemaet), bunntekst på alle sider. Guidene har «Hent den ferdige prompten».
+- **Tall for tid er merket som anslag.** Ingen tidsbesparelser er målt.
+- **`privat/`** (gitignorert, bare lokalt): Daniels beskrivelse av agentene og rutinene hans. Les `privat/sammendrag.md` før du skriver en guide. Beslutningene om retningen står der.
 
 ## Neste steg
-1. **Gjør ferdig L0 (live, men ikke sjekket):**
-   - Daniel leser den live på mobil: stemme, tabellen «Dette gjør du» (særlig tollagent-raden), knappen til Wispr Flow.
-   - Kjør øvelsen på ekte i Claude og Grok. AI-svarene i guiden er laget av Claude, ikke kjørt. Gjetter ikke AI-en på e-posten, gjør fellene tydeligere.
-   - Løs de to TODO-kommentarene: vilkår for trening på data hos Anthropic, OpenAI og xAI (lenk til hver), og lenke/pris til Wispr Flow.
-2. **Daniel leser booking-guiden på mobil** og sier fra om fag, språk og lengde.
-3. **Bygg om L2 «Se over og send»** etter oppskriften. Fagstoff hentes ved å intervjue Daniel.
-4. **Branch protection:** PR er påkrevd, men Vercel-sjekken er ikke krevd ennå (Settings → Branches → «Require status checks»).
+1. **Daniel, før første lenke:** kjør øvelsen i L0 og den ferdige kontroll-prompten i «Se over og send» i Claude eller Grok, og send svarene. AI-svarene i guidene er skrevet av Claude, ikke kjørt. Les L0, booking-guiden og «Se over og send» på mobil.
+2. **Rett det Daniel finner.** Da kan siden deles.
+3. **Første avanserte guide: «Ingen faktura uten signert fraktbrev»** (POD/CMR, L3). Skriv først oppskriften for avanserte guider i `STRUKTUR.md` (se `privat/sammendrag.md`), og intervju så Daniel.
 
 ## Løse tråder
-- LinkedIn-lenken mangler (header, «Fikk du det til?», ønske-skjema).
-- Ønske-skjemaet og «Hvem står bak» er ikke bygget.
+- Etter lansering: Promptkassa synlig i headeren, og eventuelt valgfri e-post om nye linjer (krever skjematjeneste og personvernerklæring).
+- **Branch protection:** krev at Vercel-sjekken er grønn (Settings → Branches), og slå på «Automatically delete head branches».
 - Myk design-finpuss: trenger inspirasjonsbilder i `design/inspirasjon/`.
-- Fargene for nivå middels/avansert finnes i koden, men ingen guide bruker dem ennå.
 - Resultatkortet i tidskalkulatoren er lyst også i mørkt tema. Sjekk om det er meningen.
 - HTML-kommentarer `<!-- -->` havner i ferdig HTML. Vurder `{/* */}`.
-- `###` i guidene har ingen stil (bare `##` er stylet). Bruk `##`, eller legg til stil hvis vi trenger underoverskrifter.
-- «Neste stopp» peker bare innenfor samme linje, så L0 (eneste stasjon) har ingen. L0 lenker til booking-guiden i «Du kan nå».
+- `###` i guidene har ingen stil. Bruk `##`, eller legg til stil.
 - `astro check` krever `@astrojs/check` og `typescript` (ikke installert).
-- Claude in Chrome er ikke koblet til. Claude tester med headless Chrome via et CDP-skript i scratchpad (forsvinner mellom økter).
-- Slå gjerne på «Automatically delete head branches» på GitHub, så slipper vi å slette grener etter merge.
+- Claude in Chrome-verktøyene er nå tilgjengelige, men ikke prøvd. Kan brukes til å sjekke siden i mobilstørrelse.
 
 ## Husk
-- Avkrysning i React: kopier klassene fra `Avkrysning.astro` (som i `Tidskalkulator.tsx`).
-- En gren som bygger på en annen PR som ikke er merget, får konflikt etter squash-merge. Vent, eller rydd med `git rebase --onto main <gammel-gren> <ny-gren>`.
-- Talegjenkjenning gir rare navn: «GlockBot» = Grok, «Biskeflow»/«Wisprofil» = Wispr Flow.
+- Guidene skal passe både for megling og for egne biler. Pris sendes bare til en innleid transportør.
+- Agentene kalles ved rollenavn på siden: Chief of Staff (ikke Quoli) og LinkedIn-agent (ikke Content Wali).
+- Den ferdige prompten merkes med «(ferdig prompt)» i tittelen. Da får guiden snarveien øverst.
+- LinkedIn-adressen står ett sted: `src/data/kontakt.ts`.
+- En gren som bygger på en PR som ikke er merget, får konflikt etter squash-merge. Vent, eller bruk `git rebase --onto main <gammel-gren> <ny-gren>`.
+- Talegjenkjenning gir rare navn: «GlockBot»/«Groq»/«Rockbot» = Grok, «Biskeflow»/«Wisprofil» = Wispr Flow, «Quality» = Quoli, «Os for Logistikk» = Olsberg Logistikk.
