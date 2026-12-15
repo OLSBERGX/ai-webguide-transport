@@ -1,27 +1,212 @@
 ---
 tittel: Se over og send
-ingress: En kort sjekkliste før du trykker send på et utkast agenten har laget.
-utfall: Du vet nøyaktig hva du skal sjekke, så du kan sende trygt på under ett minutt.
-ferdighet: Se over et AI-utkast raskt og trygt før du sender
+ingress: Jeg viser deg hvordan du lar en ny AI-samtale sjekke bookingen mot bestillingen fra kunden, så du ser feilene før sjåføren gjør det.
+utfall: Du har en kontroll-prompt som sammenligner bookingen med bestillingen og bare viser det som ikke stemmer. Du retter og trykker send selv.
+ferdighet: La en ny samtale kontrollere utkastet mot kilden
 byggerPa: [l2-booking/booking-til-sjafor]
 linje: l2
 rekkefolge: 2
-type: Sjekkliste
-reisetid: 5
+type: Prompt-mal · øvelse
+niva: middels
+reisetid: 10
+verktoy: [ChatGPT eller Claude]
 ---
 
+{/*
+  Kontroll-prompten vokser gjennom guiden, akkurat som booking-prompten.
+  Bitene skrives én gang her og settes sammen med + lenger ned.
+  «export const» gjør at Promptkassa (src/data/prompter.ts) kan hente den ferdige prompten.
+*/}
+
+export const kontroll = `Du kontrollerer en booking før den sendes til sjåføren.
+Sammenlign bookingen med bestillingen fra kunden under.
+`;
+
+export const bareAvvik = `
+Sjekk disse feltene:
+- Dato og tid for lasting og levering
+- Adresser og postnummer
+- Lastereferanse og fakturareferanse
+- Vekt og lastemåte (side/bak/topp)
+- Hvem laster og hvem losser
+- Kontakt og telefon
+- Ring før ankomst
+
+Sammenlign referanser, telefonnummer og postnummer tegn for tegn.
+
+Skriv bare det som ikke stemmer, slik:
+AVVIK: felt – bookingen sier … – bestillingen sier …
+
+Stemmer alt, skriv bare: Alt stemmer.
+Ikke skriv om bookingen, og ikke ros den.
+`;
+
+export const ikkeFunnetPa = `
+Står det noe i bookingen som ikke finnes i bestillingen, skriv:
+IKKE I BESTILLINGEN: felt – hva bookingen sier
+Det kan være en gjetning.
+`;
+
+export const limInn = `
+Bestillingen fra kunden (eller last opp PDF-en):
+[lim inn her]
+
+Bookingen:
+[lim inn her]`;
+
 <ForEtter
-  for="Du leser hele utkastet ord for ord, usikker på hva du egentlig ser etter."
-  etter="Fire raske sjekker. Stemmer de, trykker du send."
+  for="Du leser bookingen og bestillingen side om side, hopper fram og tilbake mellom to vinduer og håper du ser at et tall er byttet om. Under stress er det lett å overse."
+  etter="Du limer inn begge i en ny samtale. På sekunder får du en kort liste over det som ikke stemmer, eller «Alt stemmer». Du retter og trykker send."
 />
 
-## Sjekk dette før du sender
+<Merk tittel="Fra min hverdag">
+  En booking med lastetid kl. 08, der bestillingen sa kl. 12. Fire timer feil. Det koster tid, penger og frustrasjon, og det er akkurat den typen feil som skjer når det er travelt.
+</Merk>
 
-<Steg nr={1} tittel="Riktig sjåfør og bil">Navn og registreringsnummer stemmer med innmeldingen.</Steg>
-<Steg nr={2} tittel="Riktige adresser">Lastested og leveringssted stemmer med ordren.</Steg>
-<Steg nr={3} tittel="Ingen hull">Det står ingen `[MANGLER: …]` igjen i teksten.</Steg>
-<Steg nr={4} tittel="Referansen er med">Uten den blir det trøbbel på lager og i faktureringen.</Steg>
+## Før du starter
+
+<Sjekkliste punkter={[
+  'Du har tatt guiden «Booking til sjåfør på to minutter»',
+  'En AI-chat: ChatGPT eller Claude',
+  'Bestillingen og bookingen fra eksempelet under',
+]} />
+
+## Eksempelet vi jobber med
+
+Samme kunde som i booking-guiden, ny bestilling. Denne gangen går bookingen til en av dine egne sjåfører, så den har ingen pris. Bookingen har to feil. Se om du finner dem selv før du leser videre.
+
+<Eksempel tittel="Bestilling fra kunden (PDF)" tekst={`TRANSPORTBESTILLING – Nordvik Bygg AS
+Vår ref. (oppgis på faktura): PO 2026-1193
+
+HENTING
+Industriveien 12, 2010 Strømmen
+Dato: 17.12.2026, kl. 12:00
+Lastereferanse: NB-45102
+Lastes av lageret med truck. Kontakt: Kari, 900 00 111
+
+LEVERING
+Sandviksveien 40, 5035 Bergen
+Dato: 18.12.2026, kl. 07:00–12:00
+Mottaker losser med truck. Kontakt: Ole, 900 00 222. Ring 1 time før ankomst.
+
+GODS
+18 paller byggevarer, 16 200 kg. Sidelasting.`} />
+
+<Eksempel tittel="Bookingen til sjåføren" tekst={`LASTING
+Dato og tid: 17.12.2026, kl. 08:00
+Adresse: Industriveien 12, 2010 Strømmen
+Lastereferanse: NB-45102
+Hvem laster: Lageret, med truck
+Kontakt og telefon: Kari, 900 00 111
+
+LEVERING
+Dato og tid: 18.12.2026, kl. 07:00–12:00
+Adresse: Sandviksveien 40, 5035 Bergen
+Hvem losser: Mottaker, med truck
+Kontakt og telefon: Ole, 900 00 222
+
+GODS OG BIL
+Gods: 18 paller byggevarer
+Vekt: 16 200 kg
+Lasting: Side
+Bilnummer: SU 48213 / henger SU 3307
+
+ANNET
+Ring før ankomst: 1 time før levering
+Fakturareferanse: PO 2026-1139`} />
+
+## Steg 1: Prøv den enkleste kontrollen
+
+Åpne en **ny** samtale, ikke den der bookingen ble laget. Hvorfor kommer under.
+
+<PromptVersjon versjon={1} tittel="Første forsøk" prompt={`Sjekk om bookingen stemmer med bestillingen.
+${limInn}`} />
+
+## Steg 2: Se hva som gikk galt
+
+Svaret ditt blir ikke likt mitt, men det ser ofte slik ut:
+
+<Eksempel tittel="Svaret på versjon 1" tekst={`Bookingen ser stort sett bra ut! ①
+
+✓ Adressene stemmer
+✓ Lastereferansen stemmer
+✓ Vekt og antall paller stemmer
+✓ Kontaktpersonene stemmer
+...
+
+Én ting å merke seg: lastetiden er 08:00 i bookingen,
+men 12:00 i bestillingen. Ellers er alt i orden. ②`} />
+
+1. **Den roser og lister opp alt som stemmer (①).** Den ene feilen den fant, drukner i haker. Det er sånn man slutter å lese.
+2. **Den bommet på fakturareferansen (②).** PO 2026-1193 ble til PO 2026-1139. To tall byttet om ser riktig ut når man leser fort, også for AI-en, så lenge den ikke blir bedt om å sjekke tegn for tegn.
+
+## Steg 3: Bare avvik, tegn for tegn
+
+<PromptVersjon versjon={2} tittel="Bare avvik" prompt={kontroll + bareAvvik + limInn}>
+
+- **Feltene du alltid sjekker:** AI-en går gjennom de samme feltene som du ville gjort, hver gang.
+- **Tegn for tegn:** referanser og telefonnummer sammenlignes nøyaktig, ikke «ser likt ut».
+- **Bare avvik:** du leser to linjer, ikke tjue. Er det ingen feil, står det bare «Alt stemmer».
+
+</PromptVersjon>
+
+Nå skal svaret se slik ut:
+
+<Eksempel tittel="Svaret på versjon 2" tekst={`AVVIK: Lastetid – bookingen sier 08:00 – bestillingen sier 12:00
+AVVIK: Fakturareferanse – bookingen sier PO 2026-1139 – bestillingen sier PO 2026-1193`} />
+
+<Merk tittel="Hvorfor en ny samtale?">
+  Samtalen som skrev bookingen, har allerede bestemt seg for at den er riktig. Den er snill med sitt eget arbeid. En ny samtale har bare de to tekstene foran seg og sjekker strengere. Det er som å la en kollega lese over fraktbrevet i stedet for den som skrev det.
+</Merk>
+
+## Steg 4: Fang det AI-en fant på
+
+Den forrige guiden lærte AI-en å skrive [MANGLER] i stedet for å gjette. Men det hender den gjetter likevel. Det siste grepet fanger opp det:
+
+<PromptVersjon versjon={3} tittel="Fang gjetninger (ferdig prompt)" prompt={kontroll + bareAvvik + ikkeFunnetPa + limInn}>
+
+- **Ikke i bestillingen:** finnes en tid, en adresse eller en referanse bare i bookingen, er det trolig en gjetning. Nå ser du den.
+
+</PromptVersjon>
+
+Dette er den ferdige prompten. Kopier den og ta den med deg.
+
+<Merk tone="advarsel" tittel="Kontrollen finner ikke kundens feil">
+  AI-en sammenligner bookingen med bestillingen. Har kunden skrevet feil tid i bestillingen, står det feil begge steder, og da ser det riktig ut. Ser noe rart ut i selve bestillingen, spør kunden.
+</Merk>
+
+## Steg 5: Rett og send
+
+<Sjekkliste tittel="Før du trykker send" punkter={[
+  'Hvert AVVIK er rettet i bookingen, eller du vet hvorfor det er riktig',
+  'Hver linje under IKKE I BESTILLINGEN er sjekket med kunden eller fjernet',
+  'Svaret er «Alt stemmer» når du kjører kontrollen på nytt',
+  'Riktig mottaker i til-feltet',
+]} />
+
+Lagre kontroll-prompten ved siden av booking-prompten. Da tar kontrollen 20 sekunder: ny samtale, lim inn, les to linjer.
+
+<Quiz sporsmal="Hvorfor skal kontrollen gjøres i en ny samtale?">
+  <Svar forklaring="Den samme samtalen har bestemt seg for at bookingen er riktig, og er snill med sitt eget arbeid.">Fordi det går raskere</Svar>
+  <Svar riktig forklaring="Riktig. Friske øyne, som en kollega som leser over fraktbrevet.">Fordi en ny samtale ikke har sett bookingen bli laget, og sjekker strengere</Svar>
+  <Svar forklaring="Begge samtalene kan lese bestillingen. Poenget er at den nye ikke har skrevet bookingen selv.">Fordi den gamle samtalen ikke kan lese PDF</Svar>
+</Quiz>
 
 <VanligeFeil>
-  **Det står [MANGLER] i utkastet.** Det er bra! Agenten gjettet ikke. Fyll inn selv, eller rett opp lastelisten, så slipper du det neste gang.
+  **Den skriver om hele bookingen.** Behold linjen «Ikke skriv om bookingen».
+
+  **Den lister opp alt som stemmer.** Sjekk at «Skriv bare det som ikke stemmer» står i prompten.
+
+  **Den finner ingenting, men du ser en feil.** Legg feltet til i listen over felter den skal sjekke.
 </VanligeFeil>
+
+<DuKanNa>
+
+- La en **ny samtale** kontrollere det en annen samtale har laget
+- Be om **bare avvik**, så du leser to linjer i stedet for tjue
+- Få AI-en til å sammenligne **tegn for tegn**
+- Fange **gjetninger** ved å spørre hva som ikke finnes i kilden
+
+Kontroll mot kilden kan du bruke på alt AI-en lager: tollpapirer, svar til kunder og fakturagrunnlag.
+
+</DuKanNa>
