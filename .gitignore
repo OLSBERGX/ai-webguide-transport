@@ -31,6 +31,10 @@ pnpm-debug.log*
 .vercel/
 .netlify/
 
+# ── Privat ────────────────────────────────
+# Daniels egne notater (rutiner, kunder, verktøy). Repoet er offentlig
+privat/
+
 # ── Midlertidige filer ────────────────────
 *.zip
 *.tmp
