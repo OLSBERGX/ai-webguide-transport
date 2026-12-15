@@ -73,6 +73,11 @@ const nivaFarger = {
 };
 const nivaFarge = nivaFarger[guide.data.niva];
 
+// Har guiden en ferdig prompt? guide.body er MDX-teksten som ren tekst.
+// Samme kjennetegn som i PromptVersjon.astro: «(ferdig prompt)» i tittelen.
+// «?? ''» = bruk tom tekst hvis body mangler.
+const harFerdigPrompt = (guide.body ?? '').includes('(ferdig prompt)');
+
 // render() gjør MDX-teksten om til en komponent. «Content: Innhold» gir den et norsk navn.
 const { Content: Innhold } = await render(guide);
 ---
@@ -225,6 +230,18 @@ const { Content: Innhold } = await render(guide);
           )
         }
       </div>
+
+      {
+        // Snarvei for den som har dårlig tid: hopp rett til den ferdige prompten.
+        harFerdigPrompt && (
+          <p class="mt-5 text-sm">
+            Har du dårlig tid?{' '}
+            <a href="#ferdig-prompt" class="font-medium text-aksent underline underline-offset-4 hover:no-underline">
+              Hent den ferdige prompten ↓
+            </a>
+          </p>
+        )
+      }
 
       <!-- «Dette får du ut av guiden»: målet med guiden, før selve innholdet -->
       <div class="mt-8 rounded-kort bg-varm-flate p-6">
