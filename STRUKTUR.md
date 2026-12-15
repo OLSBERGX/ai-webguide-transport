@@ -51,7 +51,7 @@ Mal: `src/content/guider/l2-booking/booking-til-sjafor.mdx`. Kopier den og bytt 
 5. **Eksempelet:** `<Eksempel>` med realistiske, oppdiktede data (aldri ekte kunder eller sjåfører).
 6. **Steg 1:** `<PromptVersjon versjon={1}>`, den enkleste prompten.
 7. **Steg 2:** vis svaret i `<Eksempel>` med nummererte feil (①②③), og forklar hver feil.
-8. **Steg 3 og utover:** én ny `<PromptVersjon>` per steg. Teksten mellom taggene blir boksen «Nytt i denne versjonen». Siste versjon er den ferdige prompten.
+8. **Steg 3 og utover:** én ny `<PromptVersjon>` per steg. Teksten mellom taggene blir boksen «Nytt i denne versjonen». Siste versjon er den ferdige prompten, og tittelen skal slutte med «(ferdig prompt)». Da får guiden lenken «Hent den ferdige prompten» øverst.
 9. **Se over før du sender:** `<Sjekkliste>`. AI-en sender aldri selv, mennesket trykker send.
 10. **Gjør det til en vane:** hvor prompten lagres, neste nivå.
     Legg den ferdige prompten inn i Promptkassa: importer bitene fra guiden i `src/data/prompter.ts` og velg en jobb.

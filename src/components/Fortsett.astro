@@ -1,7 +1,21 @@
 ---
 // «Fortsett der du slapp» på forsiden. Skjult for nye besøkende.
 // Skriptet viser den bare hvis nettleseren husker en guide leseren har åpnet før.
+// Nye besøkende ser i stedet «Ny her?», som peker til første stasjon (L0).
 ---
+
+<!-- Vises fra start, også uten JavaScript. Skriptet skjuler den for dem som har begynt. -->
+<a
+  data-ny-her
+  href="/guider/l0-start-her/hva-ai-kan-i-transport"
+  class="mx-auto mt-8 flex max-w-md items-center justify-between gap-4 rounded-kort border border-aksent bg-flate px-5 py-4 text-left transition-colors hover:bg-aksent/10"
+>
+  <span>
+    <span class="block text-sm text-tekst-dempet">Ny her? Start med</span>
+    <span class="font-medium">Hva AI faktisk kan</span>
+  </span>
+  <span class="text-xl text-aksent">→</span>
+</a>
 
 <!-- hidden fra start. Lenken og tittelen fylles inn av skriptet. -->
 <a
@@ -22,6 +36,7 @@
 
   const lenke = document.querySelector<HTMLAnchorElement>('[data-fortsett]');
   const tittel = document.querySelector<HTMLElement>('[data-fortsett-tittel]');
+  const nyHer = document.querySelector<HTMLAnchorElement>('[data-ny-her]');
   const { sistBesokt } = hentFremdrift();
 
   // Bare hvis alt finnes: sett adresse og tittel, og vis boksen.
@@ -30,5 +45,7 @@
     // textContent (ikke innerHTML) = teksten settes inn som ren tekst, aldri som HTML. Tryggest.
     tittel.textContent = sistBesokt.tittel;
     lenke.hidden = false;
+    // Den som har begynt, trenger ikke «Ny her?». Én knapp er tydeligere enn to.
+    if (nyHer) nyHer.hidden = true;
   }
 </script>

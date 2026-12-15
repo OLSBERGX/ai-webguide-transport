@@ -23,9 +23,15 @@ const { versjon, tittel, prompt } = Astro.props;
 // Astro.slots.has('default') = «står det noe mellom taggene?»
 // Versjon 1 har ofte ingenting nytt å forklare, og da skal «Nytt»-boksen ikke vises.
 const harNytt = Astro.slots.has('default');
+
+// Den ferdige prompten kjennes igjen på «(ferdig prompt)» i tittelen.
+// Den får id="ferdig-prompt", så lenken «Hent den ferdige prompten» øverst i guiden kan hoppe hit.
+// Ingen andre versjoner får id, så det finnes bare én slik adresse per side.
+const erFerdig = tittel.includes('(ferdig prompt)');
 ---
 
-<div class="my-8">
+<!-- id={undefined} = ingen id i HTML-en. scroll-mt-24 = hopper vi hit, stopper boksen litt under toppen. -->
+<div class="my-8 scroll-mt-24" id={erFerdig ? 'ferdig-prompt' : undefined}>
   <Prompt tittel={`Versjon ${versjon} · ${tittel}`} luft="my-0">{prompt}</Prompt>
 
   {
