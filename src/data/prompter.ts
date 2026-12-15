@@ -3,6 +3,7 @@
 // «export const». Retter du en prompt i guiden, blir den rettet her også.
 // En MDX-fil kan importeres som en vanlig modul: export const i MDX = en eksport vi kan hente.
 import { mal, regler, sprak, limInn as limInnBooking } from '../content/guider/l2-booking/booking-til-sjafor.mdx';
+import { kontroll, bareAvvik, ikkeFunnetPa, limInn as limInnKontroll } from '../content/guider/l2-booking/se-over-og-send.mdx';
 import { hent, ikkeGjett, svar, limInn as limInnKunde, sitterFast } from '../content/guider/l0-start-her/hva-ai-kan-i-transport.mdx';
 import type { LinjeId } from './linjer';
 
@@ -49,6 +50,15 @@ export const prompter: KassaPrompt[] = [
     linje: 'l2',
     guide: 'l2-booking/booking-til-sjafor',
     tekst: mal + regler + sprak + limInnBooking,
+  },
+  {
+    id: 'kontroller-booking',
+    tittel: 'Kontroller bookingen før du sender',
+    nar: 'Bookingen er laget. En ny samtale sammenligner den med bestillingen fra kunden og viser bare det som ikke stemmer.',
+    jobb: 'Booking',
+    linje: 'l2',
+    guide: 'l2-booking/se-over-og-send',
+    tekst: kontroll + bareAvvik + ikkeFunnetPa + limInnKontroll,
   },
   {
     id: 'nar-du-star-fast',
