@@ -43,6 +43,7 @@ Myk og varm, lyst og mørkt tema. Aksent: sky-600 (#0284C7). Lyst tema: hvit bak
 
 - Mappestruktur og navneregler: `STRUKTUR.md` (les før du lager nye filer eller mapper)
 - Design: `design/README.md` (les før du lager eller endrer design)
+- Daniels automatisering i dag: `privat/sammendrag.md` (les før du skriver en guide; hele `privat/automatisering.md` ved behov). Mappen er gitignorert og finnes bare lokalt. Ingenting derfra publiseres uten Daniels ja
 
 ## Slik jobber vi
 

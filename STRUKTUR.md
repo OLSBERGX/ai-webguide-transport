@@ -5,6 +5,7 @@ tomkjoring/
 ├── CLAUDE.md               ← regler for alle agenter
 ├── STRUKTUR.md             ← denne filen
 ├── NESTE.md                ← hvor vi slapp, neste steg, løse tråder (skrives om hver økt)
+├── privat/                 ← Daniels egne notater om rutiner og verktøy. Gitignorert, bare lokalt
 ├── design/                 ← referanse, publiseres ikke
 │   ├── README.md           ← les først ved designarbeid
 │   ├── designverdier.md    ← farger, skrift, hjørner, avstander
