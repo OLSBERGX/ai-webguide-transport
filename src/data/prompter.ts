@@ -5,10 +5,11 @@
 import { mal, regler, sprak, limInn as limInnBooking } from '../content/guider/l2-booking/booking-til-sjafor.mdx';
 import { kontroll, bareAvvik, ikkeFunnetPa, limInn as limInnKontroll } from '../content/guider/l2-booking/se-over-og-send.mdx';
 import { hent, ikkeGjett, svar, limInn as limInnKunde, sitterFast } from '../content/guider/l0-start-her/hva-ai-kan-i-transport.mdx';
+import { rolle, stil, sprak as sprakPurring, situasjoner, limInn as limInnPurring } from '../content/guider/l3-dokumenter/purring-signert-fraktbrev.mdx';
 import type { LinjeId } from './linjer';
 
 // Jobbene vi filtrerer etter. Rekkefølgen her er rekkefølgen på knappene.
-export const promptJobber = ['E-post fra kunde', 'Booking', 'Når du står fast'] as const;
+export const promptJobber = ['E-post fra kunde', 'Booking', 'Fraktbrev', 'Når du står fast'] as const;
 
 // typeof promptJobber[number] = én av tekstene i listen over, og ingen andre.
 export type PromptJobb = (typeof promptJobber)[number];
@@ -59,6 +60,15 @@ export const prompter: KassaPrompt[] = [
     linje: 'l2',
     guide: 'l2-booking/se-over-og-send',
     tekst: kontroll + bareAvvik + ikkeFunnetPa + limInnKontroll,
+  },
+  {
+    id: 'purring-signert-fraktbrev',
+    tittel: 'Purring på signert fraktbrev',
+    nar: 'Du venter på signert fraktbrev fra en transportør. AI-en leser bookingtråden, ser om det allerede er kommet, og skriver ellers riktig purring på hans språk.',
+    jobb: 'Fraktbrev',
+    linje: 'l3',
+    guide: 'l3-dokumenter/purring-signert-fraktbrev',
+    tekst: rolle + stil + sprakPurring + situasjoner + limInnPurring,
   },
   {
     id: 'nar-du-star-fast',
