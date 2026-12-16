@@ -83,7 +83,7 @@ Pris avtalt med transportøren (la stå tomt til egne sjåfører):
 [skriv her]`;
 
 <ForEtter
-  for="Du leter i bestillingen fra kunden, kopierer referanser, adresser, tider og vekt én etter én inn i en e-post, skriver på engelsk fordi sjåføren er polsk, og håper at du ikke har oversett noe. Fort fem minutter per booking, flere ganger om dagen."
+  for="Du leter i bestillingen fra kunden, kopierer referanser, adresser, tider og vekt én etter én inn i en e-post, skriver på engelsk når sjåføren ikke kan norsk, og håper at du ikke har oversett noe. Fort fem minutter per booking, flere ganger om dagen."
   etter="Du laster opp bestillingen og limer inn sjåførens e-post. AI lager hele bookingen, markerer det som mangler, og sier fra hvis vekta ikke går opp. Du leser over i ett minutt og trykker send."
 />
 
@@ -132,12 +132,12 @@ Kontakt: Ole, 900 00 222. Ring 1 time før ankomst.
 GODS
 22 paller byggevarer, 24 800 kg. Sidelasting.`} />
 
-<Eksempel tittel="E-post fra sjåføren" tekst={`Hi, truck ready for tomorrow Strommen.
-Semi curtain, max load 24 t.
-Plate: PZ 4821K / trailer PZ 9930L
-Tomasz`} />
+<Eksempel tittel="E-post fra sjåføren" tekst={`Hei, bil klar til i morgen på Strømmen.
+Semi curtain, maks last 24 t.
+Bil: EB 48210 / henger EB 99307
+Lars`} />
 
-Prisen du har avtalt med Tomasz, er 14 500 kr.
+Prisen du har avtalt med Lars, er 14 500 kr.
 
 Legg merke til to ting allerede nå. Bestillingen sier ingenting om lastetid. Og bilen tar 24 tonn, mens lasset veier 24,8. Det skal prompten til slutt fange opp av seg selv.
 
@@ -152,7 +152,7 @@ Kopier prompten, lim inn eksempelet og trykk enter. Gjør det før du leser vide
 
 Svaret ditt blir ikke helt likt mitt, men det får som regel de samme svakhetene:
 
-<Eksempel tittel="Svaret på versjon 1" tekst={`Hei Tomasz,
+<Eksempel tittel="Svaret på versjon 1" tekst={`Hei Lars,
 
 Her er bookingen din for i morgen. Du skal laste hos Nordvik Bygg AS
 på Industriveien 12, 2010 Strømmen den 15.12.2026 kl. 08:00 ①.
@@ -163,10 +163,9 @@ Referanse: NB-44817 ③
 
 Takk for samarbeidet, og god tur!`} />
 
-1. **Den gjettet lastetid (①).** Bestillingen sa ingenting om tid. AI-en fant på «08:00» fordi det høres vanlig ut. Laster lageret først kl. 12, står Tomasz og venter i fire timer.
+1. **Den gjettet lastetid (①).** Bestillingen sa ingenting om tid. AI-en fant på «08:00» fordi det høres vanlig ut. Laster lageret først kl. 12, står Lars og venter i fire timer.
 2. **Den så ikke at vekta ikke går opp (②).** 24 800 kg på en bil som tar 24 tonn. Alt sto i teksten, men den ble aldri bedt om å sjekke.
 3. **Mye mangler (③).** Fakturareferanse, kontakter, «ring før ankomst», bilnummer og sidelasting. Den tok med det den syntes var viktig, ikke det du trenger.
-4. **Den skrev på norsk.** Tomasz skrev på engelsk.
 
 Det viktigste du lærer i hele guiden: **AI gjør det du ber om, ikke det du mener.** Resten av guiden handler om å si det, én ting om gangen.
 
@@ -210,12 +209,12 @@ Nå vet du hva du må gjøre før du sender: spørre kunden om lastetid, og finn
 
 ## Steg 5: Skriv på sjåførens språk
 
-Tomasz skrev på engelsk, så bookingen skal være på engelsk. Kan sjåføren verken norsk eller engelsk, er hans eget språk bedre enn en booking han ikke forstår.
+Lars skrev på norsk, så her blir bookingen på norsk. Skriver sjåføren på engelsk, skal bookingen være på engelsk. Kan sjåføren verken norsk eller engelsk, er hans eget språk bedre enn en booking han ikke forstår.
 
 <PromptVersjon versjon={4} tittel="Sjåførens språk (ferdig prompt)" prompt={mal + regler + sprak + limInn}>
 
 - **Språk fra e-posten:** AI-en ser hvilket språk sjåføren bruker.
-- **Norsk kontrollversjon:** du kan ikke se over en polsk tekst, men du kan se over den norske.
+- **Norsk kontrollversjon:** du kan ikke se over en tekst på et språk du ikke kan, men du kan se over den norske.
 - **Advarsler til deg på norsk:** skiller det som er til sjåføren fra det som er til deg.
 
 </PromptVersjon>
