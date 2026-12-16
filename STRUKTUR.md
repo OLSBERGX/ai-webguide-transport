@@ -71,7 +71,7 @@ En avansert guide viser en rutine Daniel bruker i dag, og hvordan leseren kan gj
 
 **Rekkefølge i guiden:**
 1. **Problemet:** jobben slik den er uten rutinen, og hva den koster (tid som anslag, penger som står fast, feil).
-2. **Slik gjør jeg det i dag:** hva rutinen gjør, når den kjører, og ett ekte resultat (bare målte tall, ingen navn).
+2. **Slik gjør jeg det i dag:** hva rutinen gjør, når den kjører, og ett ekte resultat (bare målte tall, ingen navn). Vis veien en sak går med `<StatusFlyt>`.
 3. **Dette trenger du:** `<Sjekkliste>` med verktøy og oppsett, pris per måned og regnestykket «lønner det seg?» (se under).
 4. **Steg for steg:** `<Steg>` for hvert steg i oppsettet, i den rekkefølgen leseren gjør det.
 5. **Der jeg godkjenner:** trafikklyset 🟢 agenten gjør det selv, 🟡 jeg godkjenner, 🔴 bare jeg (pris, kontrakt, betaling). Si ærlig fra om det som skjer automatisk, og hvorfor Daniel har sagt ja til det.
