@@ -1,0 +1,122 @@
+---
+tittel: Ingen faktura uten signert fraktbrev
+ingress: Jeg purrer ikke på fraktbrev selv lenger. En agent går gjennom bookingene mine hver morgen, purrer og sender fraktbrevene videre til fakturering. Her viser jeg hvordan den jobber, og hvordan du lærer opp din egen.
+utfall: Du vet hvordan du setter opp en agent som purrer på signert fraktbrev hver morgen, og har en instruks du kan gi den med en gang.
+ferdighet: Lære opp en AI-agent som en ny kollega, og gi den ansvar litt etter litt
+byggerPa: [l3-dokumenter/purring-signert-fraktbrev]
+linje: l3
+rekkefolge: 2
+type: Slik gjør jeg det · agent
+niva: avansert
+reisetid: 30
+verktoy: [Grok, Gmail]
+---
+
+## Problemet
+
+Fraktbrevet er kvitteringen din. Uten signert fraktbrev betaler de fleste kunder ikke fakturaen.
+
+I forrige stopp lagde du en prompt som skriver purringen for deg. Men du må fortsatt huske hvilke bookinger som mangler fraktbrev, finne trådene, og følge opp dem som ikke svarer. Med mange bookinger på en gang blir det mange baller i lufta.
+
+## Slik gjør jeg det i dag
+
+Jeg har en <Ord ord="ai-agent">agent</Ord> i Grok som gjør dette for meg. Tenk på den som en ny kollega jeg har lært opp. Hver hverdag kl. 10:30 går den gjennom bookingene mine:
+
+<StatusFlyt tittel="Slik går en booking" steg={[
+  { tittel: 'Bookingen sendes', tekst: 'Den havner under booking-etiketten i Gmail, som alle andre bookinger.' },
+  { tittel: 'Dag 5: første forespørsel', tekst: 'Har ikke fraktbrevet kommet, sender agenten en kort, vennlig e-post i bookingtråden.', ut: 'Fraktbrevet kommer: sendes videre til fakturering' },
+  { tittel: '3 virkedager senere: én påminnelse', tekst: 'Fortsatt ingenting? Da kommer én kort påminnelse.', ut: 'Fraktbrevet kommer: sendes videre til fakturering' },
+  { tittel: '3 virkedager til: beskjed til meg', tekst: 'Agenten sender ikke mer. Den sier fra til meg, og jeg ringer transportøren.' },
+]} />
+
+Når fraktbrevet kommer, sender agenten det videre til den som fakturerer, med emnet «POD: bookingnummer / rute». Det legges i en egen etikett, så alle fraktbrevene ligger samlet. Er agenten usikker på om et vedlegg faktisk er et signert fraktbrev, spør den meg først.
+
+Jeg får bare beskjed når noe trenger meg. En morgen i desember sendte den 8 forespørsler, og 3 signerte fraktbrev gikk rett videre til fakturering.
+
+## Dette trenger du
+
+<Sjekkliste punkter={[
+  'Grok med betalt plan. Jeg bruker Premium, som kostet 30 dollar i måneden da jeg skrev dette. Sjekk prisene på grok.com.',
+  'Gmail, med én etikett der alle bookingene dine ligger.',
+  'E-postadressen til den som fakturerer. Det kan være deg selv.',
+]} />
+
+**Lønner det seg?** Se på det som en investering. 30 dollar er rundt 350 kroner i måneden, eller rundt 4 200 kroner i året. Jeg anslår at jeg sparer rundt to timer i uka, men det avhenger av hvor mange bookinger du har. To timer i 46 uker er over 90 timer i året. Sett inn hva en time er verdt for deg, og sammenlign. I tillegg går fakturaene ut tidligere, så pengene kommer raskere inn.
+
+## Steg for steg
+
+Du trenger ingen kodeerfaring. Du snakker til agenten som til en ny ansatt: du forklarer jobben, gir den verktøyene, og den gjør resten.
+
+<Steg nr={1} tittel="Lag en ny agent i Grok">
+  Gi den et navn som sier hva den gjør. Min heter Admin & Invoicing og tar seg av fakturaarbeidet.
+</Steg>
+
+<Steg nr={2} tittel="Fortell hva jobben er">
+  Snakk til den som til en kollega på første arbeidsdag. Jeg bruker tale-til-tekst, for da får den med mer enn når jeg skriver.
+</Steg>
+
+<Steg nr={3} tittel="Be den koble seg til Gmail">
+  Si at den skal jobbe i innboksen din. Grok viser deg selv hva du må trykke på for å gi den tilgang.
+</Steg>
+
+<Steg nr={4} tittel="Gi den reglene">
+  Last ned instruksfilen lenger ned, bytt ut alt i [klammer] med dine egne opplysninger, og lim den inn til agenten.
+</Steg>
+
+<Steg nr={5} tittel="Si når den skal jobbe">
+  En vanlig setning holder: «Gjør dette hver hverdag kl. 10:30.»
+</Steg>
+
+<Steg nr={6} tittel="Test først, bare til deg selv">
+  Be den lage utkast i stedet for å sende. Les hvert utkast. Først når den gjør rett gang på gang, gir du den lov til å sende selv.
+</Steg>
+
+Slik kan første beskjed høres ut:
+
+<Eksempel tittel="Første beskjed til agenten" tekst={`Hei! Fra nå av passer du på at jeg får signert fraktbrev etter hver levering. Alle bookingene mine ligger under etiketten «Bookinger» i Gmail. Koble deg til Gmail, så viser du meg hva jeg må gjøre. Reglene får du i filen jeg limer inn under. Gjør dette hver hverdag kl. 10:30. Lag bare utkast til å begynne med. Jeg vil se over alt før noe blir sendt.`} />
+
+## Der jeg godkjenner
+
+I starten fikk ikke agenten sende noe uten at jeg hadde sett over. Jeg leste hvert utkast. Etter hvert så jeg at den gjorde rett hver gang, og nå sender den purringene selv. Det har fungert veldig bra så langt.
+
+Den har to faste regler fra meg. Er den usikker, skal den spørre i stedet for å gjette. Og ser den noe den kan gjøre bedre, foreslår den det. Jeg godkjenner forslaget før det blir en del av instruksen.
+
+Slik er ansvaret fordelt i dag:
+
+- 🟢 **Agenten gjør det selv:** første forespørsel, én påminnelse, svaret når transportøren skriver at fraktbrevet kommer med fakturaen, og videresending av tydelig signerte fraktbrev.
+- 🟡 **Jeg godkjenner:** vedlegg og svar den er usikker på, og forslag til endringer i instruksen.
+- 🔴 **Bare meg:** pris, avtaler og betaling. Og telefonen når den sier fra om en booking.
+
+## Kom i gang
+
+Instruksfilen er min egen, vasket for navn og adresser. Den starter med at agenten bare lager utkast, så ingenting blir sendt før du har testet.
+
+<a href="/maler/ingen-faktura-uten-fraktbrev/pod-instruks.md" download class="inline-flex min-h-11 items-center rounded-full bg-aksent px-5 font-medium text-pa-aksent no-underline transition-opacity hover:opacity-90">Last ned instruksfilen ↓</a>
+
+1. Bytt ut alt i [klammer]: etiketten din, signaturen din og hvem som fakturerer.
+2. Gi den til agenten, og be den lage utkast en uke.
+3. Les hvert utkast. Retter du noe, si hvorfor, så lærer den.
+4. Når du er trygg, gi den lov til å sende purringene selv.
+
+<Merk tone="info" tittel="Bruker du et annet verktøy?">
+  Jeg har bare brukt Grok til dette, så jeg kan ikke si hvordan det fungerer i andre verktøy. Instruksfilen er vanlig tekst. Kan verktøyet ditt lese e-posten din og kjøre en oppgave til faste tider, kan du prøve den der. Sjekk selv hva det koster og hvilken tilgang det får.
+</Merk>
+
+<VanligeFeil>
+  **Den regner et bilde av lasset som fraktbrev.** Skriv det inn under «Teller ikke» i instruksen. Er den usikker, skal den spørre deg.
+
+  **Den purrer på transportører som alltid sender fraktbrevet med fakturaen.** Gi den en liste over unntak. Jeg har noen selv.
+
+  **Den purrer før leveringen er gjort.** Er leveringen utsatt, si at den skal vente til etter levering.
+
+  **Kvoten tar slutt.** Hver kjøring bruker av kvoten. Kjør rutinen én gang om dagen, ikke hvert kvarter. Jeg har selv skrudd ned hvor ofte rutinene mine kjører, og en gang sviktet en rutine fordi kvoten var brukt opp. Følg med i starten.
+</VanligeFeil>
+
+<DuKanNa>
+
+- Lære opp en **agent** med vanlige beskjeder, som en ny kollega
+- Gi den **én etikett** å jobbe fra og faste **regler**
+- **Teste med utkast** før den får sende selv
+- Gi den **mer ansvar litt etter litt**, og la den spørre når den er usikker
+
+</DuKanNa>
