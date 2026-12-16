@@ -82,20 +82,20 @@ Selv sparer jeg anslagsvis to timer i uka på å slippe å lete og purre for hå
 Du sendte en booking til en innleid transportør for en uke siden. Han bekreftet, og leveringen er gjort. Fraktbrevet har ikke kommet.
 
 <Eksempel tittel="Bookingtråden" tekst={`Fra: deg
-Til: Marek
+Til: Per
 Emne: Booking BK-7731 / Hamar – Trondheim
 
-Hi Marek,
-Booking for Thursday: Hamar – Trondheim, 18 pallets, 9 800 kg.
-Loading 08:00, delivery Friday before 12:00. Price as agreed.
+Hei Per,
+Booking til torsdag: Hamar – Trondheim, 18 paller, 9 800 kg.
+Lasting kl. 08:00, levering fredag før kl. 12:00. Pris som avtalt.
 
 ---
 
-Fra: Marek
+Fra: Per
 Til: deg
 
-Hi, confirmed. Truck PL 5512 / trailer PL 7720.
-Marek`} />
+Hei, bekreftet. Bil EB 12345 / henger EB 67890.
+Per`} />
 
 ## Steg 1: Prøv den enkleste prompten
 
@@ -106,7 +106,7 @@ Kopier prompten, lim inn tråden og trykk enter.
 
 ## Steg 2: Se hva som gikk galt
 
-<Eksempel tittel="Svaret på versjon 1" tekst={`Hei Marek,
+<Eksempel tittel="Svaret på versjon 1" tekst={`Hei Per,
 
 Jeg håper alt står bra til ①. Vi viser til gjennomført transport
 og ber vennligst om at signert fraktbrev oversendes oss snarest
@@ -118,23 +118,22 @@ Med vennlig hilsen
 [Ditt navn] ③`} />
 
 1. **For lang og stiv (①②).** En travel transportør leser to linjer. Resten hopper han over.
-2. **Feil språk.** Marek skriver engelsk, men svaret er på norsk.
-3. **Ingen rute eller bookingnummer.** Har Marek ti oppdrag for deg, vet han ikke hvilket du mener.
-4. **Egen signatur (③).** E-posten din legger den til selv, så nå får du to.
+2. **Ingen rute eller bookingnummer.** Har Per ti oppdrag for deg, vet han ikke hvilket du mener.
+3. **Egen signatur (③).** E-posten din legger den til selv, så nå får du to.
 
 ## Steg 3: Kort, vennlig og riktig språk
 
 <PromptVersjon versjon={2} tittel="Kort og på hans språk" prompt={rolle + stil + sprak + limInn}>
 
 - **Kort stil:** fornavn, rute og bookingnummer. Ikke mer.
-- **Trådens språk:** AI-en ser hvilket språk dere allerede skriver på.
+- **Trådens språk:** AI-en ser hvilket språk dere allerede skriver på. Skriver transportøren engelsk, får han svar på engelsk.
 
 </PromptVersjon>
 
 Nå blir svaret omtrent slik:
 
-<Eksempel tittel="Svaret på versjon 2" tekst={`Hi Marek, could you send me a copy of the signed CMR for
-BK-7731 Hamar – Trondheim? 😊 Thanks!`} />
+<Eksempel tittel="Svaret på versjon 2" tekst={`Hei Per, kan du sende meg en kopi av signert fraktbrev for
+BK-7731 Hamar – Trondheim? 😊 Takk!`} />
 
 Det er akkurat den typen e-post jeg sender selv. Men prompten skriver den samme forespørselen hver gang, også når fraktbrevet allerede er kommet, eller når du har spurt før.
 
@@ -150,18 +149,18 @@ Nå sier du hva AI-en skal gjøre i hver situasjon. Den viktigste er nummer 5: e
 
 </PromptVersjon>
 
-Test den. Legg til en ny melding nederst i tråden, som om Marek har svart:
+Test den. Legg til en ny melding nederst i tråden, som om Per har svart:
 
-<Eksempel tittel="Ny melding fra Marek" tekst={`Hi, POD will come with our invoice at the end of the month.
-Marek`} />
+<Eksempel tittel="Ny melding fra Per" tekst={`Hei, fraktbrevet kommer sammen med fakturaen vår i slutten av måneden.
+Per`} />
 
 Kjør prompten igjen med hele tråden. Nå skal svaret være omtrent slik:
 
-<Eksempel tittel="Svaret på versjon 3" tekst={`Valgte 4: Marek skriver at fraktbrevet kommer med fakturaen.
+<Eksempel tittel="Svaret på versjon 3" tekst={`Valgte 4: Per skriver at fraktbrevet kommer med fakturaen.
 
-Hi Marek, thanks! We invoice our client right after delivery,
-so could you please send the signed CMR for BK-7731
-Hamar – Trondheim separately now? 😊 Thanks!`} />
+Hei Per, takk! Vi fakturerer kunden vår rett etter levering,
+så kan du sende signert fraktbrev for BK-7731 Hamar – Trondheim
+separat nå? 😊 Takk!`} />
 
 Dette er den ferdige prompten. Kopier den og ta den med deg.
 
