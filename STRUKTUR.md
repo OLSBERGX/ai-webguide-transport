@@ -63,3 +63,26 @@ Mal: `src/content/guider/l2-booking/booking-til-sjafor.mdx`. Kopier den og bytt 
 - Ord som trenger forklaring: `<Ord ord="…">`, og ordet må finnes i `src/data/ordliste.ts`.
 - Quiz-svar skrives på én linje i MDX.
 - Avkrysning bruker alltid `src/components/Avkrysning.astro` (via `<Sjekkliste>`).
+
+## Oppskrift: avansert guide («Slik gjør jeg det»)
+En avansert guide viser en rutine Daniel bruker i dag, og hvordan leseren kan gjøre det samme. Den er stasjonen etter prompt-guiden om samme jobb på linjen: først gjør leseren jobben for hånd med en prompt, så ser hen hvordan den kan gå av seg selv.
+
+**Frontmatter:** som over, med `niva: avansert`. `byggerPa` peker på prompt-guiden om samme jobb. `utkast: true` til Daniel har godkjent guiden.
+
+**Rekkefølge i guiden:**
+1. **Problemet:** jobben slik den er uten rutinen, og hva den koster (tid som anslag, penger som står fast, feil).
+2. **Slik gjør jeg det i dag:** hva rutinen gjør, når den kjører, og ett ekte resultat (bare målte tall, ingen navn).
+3. **Dette trenger du:** `<Sjekkliste>` med verktøy og oppsett, pris per måned og regnestykket «lønner det seg?» (se under).
+4. **Steg for steg:** `<Steg>` for hvert steg i oppsettet, i den rekkefølgen leseren gjør det.
+5. **Der jeg godkjenner:** trafikklyset 🟢 agenten gjør det selv, 🟡 jeg godkjenner, 🔴 bare jeg (pris, kontrakt, betaling). Si ærlig fra om det som skjer automatisk, og hvorfor Daniel har sagt ja til det.
+6. **Kom i gang:** test først, bare til deg selv. Den vaskede instruksfilen (MD) til nedlasting.
+7. `<Merk tone="info">` «Bruker du et annet verktøy?»: bare det som er sjekket.
+8. `<VanligeFeil>` og `<DuKanNa>`.
+
+**«Lønner det seg?»:** pris per måned mot tiden rutinen sparer. Tiden er alltid et eksempel leseren endrer, ikke en måling. Regn i år: pris × 12 mot timer spart per dag × arbeidsdager × hva timen er verdt.
+
+**Regler for innholdet:**
+- Bare rutiner som er i drift. Det som er planlagt eller usikkert, skrives ikke som fakta.
+- Rollenavn, ikke kallenavn: Chief of Staff, Transport Ops, Admin & Invoicing, Tollagent, Booking Bot, LinkedIn-agent.
+- Ingen kunde-, transportør- eller personnavn, priser til kunder, marginer eller Daniels mål.
+- Instruksfilen vaskes for navn, adresser og interne detaljer, og Daniel godkjenner den før publisering.
