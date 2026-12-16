@@ -1,0 +1,50 @@
+---
+// Statusdiagram: veien en sak går gjennom en rutine, tegnet som stasjoner på en linje.
+// Samme bilde som linjekartet, så leseren kjenner det igjen. Ingen JavaScript, ingen bildefil.
+// Bruk i MDX:
+//   <StatusFlyt tittel="Slik går en booking" steg={[
+//     { tittel: 'Booking sendt', tekst: 'Havner under booking-etiketten.' },
+//     { tittel: 'Dag 5: første forespørsel', tekst: '…', ut: 'Fraktbrevet kommer: sendes til fakturering' },
+//   ]} />
+
+// Ett steg i diagrammet. «ut» er valgfri (?): en avkjøring der saken blir ferdig.
+type StatusSteg = {
+  tittel: string;
+  tekst: string;
+  ut?: string;
+};
+
+type Props = {
+  tittel?: string;
+  steg: StatusSteg[]; // StatusSteg[] = en liste med steg
+};
+const { tittel, steg } = Astro.props;
+---
+
+<figure class="my-8 rounded-kort border border-kant bg-flate p-5 sm:p-6">
+  {tittel && <figcaption class="mb-5 font-semibold">{tittel}</figcaption>}
+  <!-- list-none!, pl-0! og space-y-0!: ! vinner over guidens egne regler for <ol> (tall og avstand) -->
+  <ol class="list-none! space-y-0! pl-0!">
+    {
+      // map() lager én stasjon per steg. i = plassen i listen (0, 1, 2 …).
+      steg.map((s, i) => (
+        <li class="relative flex gap-4 pb-6 last:pb-0">
+          {/* Streken ned til neste stasjon. Den siste stasjonen (i === steg.length - 1) får ingen. */}
+          {i < steg.length - 1 && (
+            <span class="absolute top-6 bottom-0 left-[11px] w-0.5 bg-(--linjefarge)" aria-hidden="true" />
+          )}
+          {/* Selve stasjonen: en ring i linjens farge, som på linjekartet */}
+          <span class="relative mt-0.5 size-6 shrink-0 rounded-full border-4 border-(--linjefarge) bg-flate" aria-hidden="true" />
+          {/* min-w-0 = teksten kan bryte linjen i stedet for å presse boksen bredere enn skjermen */}
+          <div class="min-w-0">
+            <p class="font-semibold">{s.tittel}</p>
+            <p class="mt-1 text-tekst-dempet">{s.tekst}</p>
+            {s.ut && (
+              <p class="mt-2 inline-block rounded-liten bg-status-ferdig/15 px-3 py-1 text-sm">✓ {s.ut}</p>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</figure>
