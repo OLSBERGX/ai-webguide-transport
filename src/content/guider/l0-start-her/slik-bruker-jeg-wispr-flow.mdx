@@ -1,0 +1,193 @@
+---
+tittel: Slik bruker jeg Wispr Flow
+ingress: Jeg snakker inn det meste jeg skriver i jobben. Her viser jeg hvordan jeg har satt opp Wispr Flow, så den skriver fagordene mine riktig, fyller inn faste tekster når jeg sier ett ord, og virker selv når Mac-en er låst.
+utfall: Du har satt opp Wispr Flow for deg og din jobb, med norsk, fagordene dine, din første snippet og en mikrofon som alltid virker.
+ferdighet: Skreddersy et tale-til-tekst-verktøy til din egen jobb
+byggerPa: [l0-start-her/snakk-inn-prompten]
+linje: l0
+rekkefolge: 3
+type: Slik gjør jeg det · oppsett
+niva: avansert
+reisetid: 20
+verktoy: [Wispr Flow]
+---
+
+{/*
+  Snippeten på norsk og engelsk. Lages her, så teksten bare finnes ett sted.
+  Linje 6 er rettet etter toll.no: EORI brukes ikke i Norge, men trengs i EU-tollen.
+*/}
+
+export const snippetNorsk = `Hei,
+
+For å klargjøre tolldokumentene for denne sendingen trenger jeg følgende fra deg:
+
+1. Forventet ankomst til lasting (dato og klokkeslett):
+2. Registreringsnummer på bil og henger:
+3. Grensepassering inn til eller ut av Norge:
+4. Sjåførens fulle navn:
+5. Sjåførens telefonnummer:
+6. Transportørens EORI-nummer (trengs til tolldeklarasjonene i EU, f.eks. når bilen kjører fra Norge inn i EU):
+
+Tar dere ferge til Norge?
+
+Kommer dere fra Tyskland, Belgia, Nederland eller et annet sted med ferge, si fra hvilken fergerute dere tar og hvor dere kommer i land i Norge. Da kan jeg gjøre ferdig dokumentene og sende rettede versjoner hvis noe endrer seg.`;
+
+export const snippetEngelsk = `Hello,
+
+To prepare the customs documents for this shipment, please send me the following:
+
+1. Estimated arrival at loading (date and time):
+2. Truck and trailer registration numbers:
+3. Border crossing into/out of Norway:
+4. Driver's full name:
+5. Driver's phone number:
+6. Carrier's EORI number (needed for the EU customs declarations, e.g. when the truck crosses from Norway into the EU):
+
+Taking a ferry to Norway?
+
+If you are coming from Germany, Belgium, the Netherlands or elsewhere by ferry, please tell me which ferry route you will take and where you will arrive in Norway. This lets me finalise the documents and send corrected versions if anything changes.`;
+
+{/*
+  Hurtiglenker til overskriftene på siden. Astro gir hver ## en id ut fra teksten (f.eks. #kom-i-gang).
+  Ingen nummer: guidesiden nummererer <ol> av seg selv, og lenkene er ikke en rekkefølge, bare snarveier.
+  list-none! og pl-0! = «vinn over» guidens [&_ul]:list-disc, så kulepunktene ikke vises.
+  no-underline: guideteksten streker under lenker, men her er hele raden klikkbar og trenger ikke strek.
+  group + group-hover:text-aksent: når musa er over raden, blir tittelen blå og bakgrunnen svakt blå.
+*/}
+<nav aria-label="Hurtiglenker" class="my-8 rounded-kort border border-kant bg-flate-dempet p-3 sm:p-4">
+  <p class="px-3 pt-2 pb-1 text-xs tracking-widest text-tekst-dempet uppercase">Hopp rett til</p>
+  <ul class="grid list-none! gap-1 pl-0! text-sm sm:grid-cols-2">
+    <li><a href="#problemet" class="block rounded-liten px-3 py-2 group no-underline hover:bg-aksent/10"><span class="font-medium group-hover:text-aksent">Problemet</span> <span class="block text-tekst-dempet">Tre ting som irriterer</span></a></li>
+    <li><a href="#slik-gjør-jeg-det-i-dag" class="block rounded-liten px-3 py-2 group no-underline hover:bg-aksent/10"><span class="font-medium group-hover:text-aksent">Slik gjør jeg det</span> <span class="block text-tekst-dempet">Mitt oppsett i dag</span></a></li>
+    <li><a href="#dette-trenger-du" class="block rounded-liten px-3 py-2 group no-underline hover:bg-aksent/10"><span class="font-medium group-hover:text-aksent">Pris</span> <span class="block text-tekst-dempet">Hva det koster, og om det lønner seg</span></a></li>
+    <li><a href="#steg-for-steg" class="block rounded-liten px-3 py-2 group no-underline hover:bg-aksent/10"><span class="font-medium group-hover:text-aksent">Oppsett</span> <span class="block text-tekst-dempet">Norsk, mikrofon, ordliste og personvern</span></a></li>
+    <li><a href="#snippets-si-ett-ord-få-en-hel-tekst" class="block rounded-liten px-3 py-2 group no-underline hover:bg-aksent/10"><span class="font-medium group-hover:text-aksent">Snippets</span> <span class="block text-tekst-dempet">Si ett ord, få en hel tekst</span></a></li>
+    <li><a href="#kom-i-gang" class="block rounded-liten px-3 py-2 group no-underline hover:bg-aksent/10"><span class="font-medium group-hover:text-aksent">Kom i gang</span> <span class="block text-tekst-dempet">Din første uke</span></a></li>
+  </ul>
+</nav>
+
+## Problemet
+
+I forrige stopp snakket du inn en prompt. Etter noen dager med tale til tekst dukker de samme tre irritasjonene opp:
+
+- **Fagordene blir feil.** Verktøyet «retter» ord som er riktige slik du bruker dem.
+- **Du sier det samme igjen og igjen.** Den samme e-posten til transportøren, den samme listen med spørsmål.
+- **Mikrofonen er borte.** Lokket på PC-en er lukket, og ingenting skjer når du snakker.
+
+Alle tre løses i innstillingene, og det tar mindre tid enn du tror.
+
+## Slik gjør jeg det i dag
+
+Jeg bruker Wispr Flow på Mac og iPhone. Det meste jeg skriver i jobben, snakker jeg inn: e-poster, prompter og beskjeder. Jeg skriver fortsatt for hånd innimellom, så jeg ikke blir treg på tastaturet.
+
+- **Ordlisten** kan fagordene mine, så jeg slipper å rette dem.
+- **Snippets** fyller inn faste tekster. Sier jeg «tolldokumentinfo», kommer hele e-posten med spørsmålene jeg trenger før jeg lager tolldokumentene.
+- **Mikrofonen** bytter av seg selv. Er Mac-en låst, tar telefonen opp det jeg sier, og teksten havner på Mac-en.
+
+Selv opplever jeg at jeg får gjort mye mer på en dag. Det er min erfaring, ikke en måling.
+
+## Dette trenger du
+
+<Sjekkliste punkter={[
+  'Wispr Flow på PC eller Mac, og gjerne på telefonen. Den finnes til Mac, Windows, iPhone og Android.',
+  'Samme konto på alle enhetene, så ordlisten og snippetene følger med.',
+  'Fem fagord du bruker hver dag, og én tekst du skriver mange ganger i uka.',
+]} />
+
+**Hva koster det?** Gratisversjonen har en grense for hvor mange ord du kan snakke inn per uke. Snakker du mye hver dag, går du tom ganske fort. Pro koster 15 USD i måneden, eller 12 USD i måneden hvis du betaler for et år (sjekket desember 2026, se [wisprflow.ai/pricing](https://wisprflow.ai/pricing)). Er du ansatt, kan arbeidsgiveren ofte dekke det. Hvis ikke, ville jeg betalt selv.
+
+**Lønner det seg?** Regn med dine egne tall. Her er et eksempel:
+
+- Pris: rundt 150 kr × 12 måneder = **1 800 kr i året**
+- Spart tid: 15 minutter om dagen × 230 arbeidsdager = **57 timer i året**
+- Er en time av deg verdt 400 kr, er det **rundt 23 000 kr i året**
+
+Tallene for tid er et eksempel, ikke en måling. Bytt dem ut med dine egne.
+
+## Steg for steg
+
+<Steg nr={1} tittel="Installer på PC og telefon">
+  Last ned Wispr Flow fra [wisprflow.ai](https://wisprflow.ai) og logg inn med samme konto overalt. Da synkes snippetene mellom enhetene.
+</Steg>
+
+<Steg nr={2} tittel="Velg norsk">
+  Wispr Flow kjenner ikke igjen norsk av seg selv. Gå til **Settings → General → Languages**, slå av **Auto-detect** og velg **Norwegian**. Velg bare ett språk den ikke kjenner igjen av seg selv, ellers kan den skrive feil språk.
+</Steg>
+
+<Steg nr={3} tittel="Sett opp mikrofonene i riktig rekkefølge">
+  Gå til **Settings → General → Microphone** og velg **Edit Ranking**. Wispr Flow bruker den øverste mikrofonen som er tilgjengelig. Er den borte, går den videre til neste. Slik har jeg det:
+
+  1. Mac-en
+  2. Telefonen, som jeg nesten alltid har med meg
+  3. Klokken, hvis den kan ta opp lyd
+
+  Når lokket er lukket, hopper Wispr Flow over den innebygde mikrofonen. Bluetooth og AirPods virker, men starter tregere og gir flere feil, ifølge Wispr Flow selv.
+</Steg>
+
+<Steg nr={4} tittel="Lær den fagordene dine">
+  Åpne **Dictionary** og legg inn ordene du bruker hver dag, som semi curtain, POD, CMR og <Ord ord="eori">EORI</Ord>. Skriver den et ord feil, kan du også lage en regel som retter feilen hver gang. Wispr Flow kan legge til ord av seg selv når du retter dem. Det kan du slå av under **Settings → Personalization**.
+</Steg>
+
+<Steg nr={5} tittel="Velg hvor mye den skal rydde">
+  Under **Style** velger du hvor mye Wispr Flow skal rydde i teksten (Auto Cleanup, Mac og Windows):
+
+  - **Light** (standard): fjerner fyllord og retter grammatikk.
+  - **Medium:** skriver også om for å gjøre teksten kortere og klarere.
+
+  Jeg synes oppryddingen virker godt på norsk, men Wispr Flow er laget for engelsk. Liker du ikke en endring, angrer du den med **Undo AI edit**.
+</Steg>
+
+<Steg nr={6} tittel="Bestem hva som skjer med opptakene">
+  Talen blir gjort om til tekst på Wispr Flows servere, ikke på maskinen din. Gå til **Settings → Data and Privacy** og slå av at opptakene brukes til å trene modellene deres. Der bestemmer du også om historikken skal lagres i skyen.
+</Steg>
+
+## Snippets: si ett ord, få en hel tekst
+
+En snippet er en tekst du har lagret, med et ord som henter den fram. Du sier ordet, og hele teksten settes inn der markøren står.
+
+Åpne **Snippets**, velg **Add new**, skriv ordet du skal si under **Snippet**, og teksten under **Expansion**. Velg et ord du ikke sier ellers, som «tolldokumentinfo». Teksten kan være opptil 4 000 tegn, men den er alltid lik. Den kan ikke sette inn dagens dato av seg selv.
+
+Her er snippeten jeg bruker før jeg lager tolldokumentene. Utenlandske transportører får den på engelsk. Trykk på språkene for å snu kortet:
+
+<SprakKort tittel="Snippet: tolldokumentinfo" norsk={snippetNorsk} engelsk={snippetEngelsk} />
+
+Kopier den gjerne og gjør den til din egen.
+
+## Der du har kontrollen
+
+Wispr Flow skriver bare teksten der markøren står. Den sender ingenting. Du leser over og trykker send, akkurat som før.
+
+Les ekstra nøye over navn, tall og fagord. Det er der feilene oftest kommer.
+
+## Kom i gang
+
+Ta én uke med gratisversjonen før du betaler:
+
+1. Velg norsk og sett opp mikrofonene (steg 2 og 3).
+2. Legg inn fem fagord i ordlisten.
+3. Lag én snippet av en tekst du skriver mange ganger i uka.
+
+Merker du at du går tom for ord før uka er over, vet du at den er verdt pengene.
+
+<Merk tone="info" tittel="Bruker du et annet verktøy?">
+  Jeg har bare testet Wispr Flow. PC-en og telefonen har egen diktering, men den har jeg ikke prøvd med norske fagord. Prøv gjerne, og se om den skriver fagordene dine riktig.
+</Merk>
+
+<VanligeFeil>
+  **Den skriver på feil språk.** Sjekk at norsk er valgt og at Auto-detect er slått av.
+
+  **Ingenting skjer når du snakker.** Lokket er lukket, eller mikrofonen er borte. Legg telefonen inn som nummer to i rangeringen.
+
+  **Snippeten kommer ikke.** Si ordet tydelig, og velg et ord som ikke ligner på andre ord du bruker.
+
+  **Den retter ord som var riktige.** Legg ordet inn i ordlisten.
+</VanligeFeil>
+
+<DuKanNa>
+
+- Sette opp Wispr Flow med **norsk** og en **mikrofon som alltid virker**
+- Lære den **fagordene dine** i ordlisten
+- Lage en **snippet** som fyller inn en hel tekst når du sier ett ord
+- Bestemme hva som skjer med **opptakene dine**
+
+</DuKanNa>

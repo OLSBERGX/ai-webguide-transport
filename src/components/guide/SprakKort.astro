@@ -1,0 +1,110 @@
+---
+// Et kort med samme tekst på norsk og engelsk. Bryteren øverst snur kortet rundt (3D), som et spillkort.
+// Brukes når leseren trenger en tekst på begge språk, f.eks. en snippet til utenlandske transportører.
+// Bruk i MDX:
+//   <SprakKort tittel="Snippet: tolldokumentinfo" norsk={`Hei …`} engelsk={`Hello …`} />
+// Hver side har sin egen «Kopier»-knapp, så leseren kopierer det språket hen ser på.
+import KopierKnapp from '../KopierKnapp.astro';
+
+type Props = {
+  tittel: string;
+  norsk: string;
+  engelsk: string;
+};
+const { tittel, norsk, engelsk } = Astro.props;
+
+// De to sidene av kortet. Listen gjør at vi skriver HTML-en for en side bare én gang (map lenger ned).
+// «as const» = TypeScript husker de eksakte verdiene ('no', 'en'), ikke bare «tekst».
+const sider = [
+  { id: 'no', navn: 'Norsk', tekst: norsk },
+  { id: 'en', navn: 'English', tekst: engelsk },
+] as const;
+---
+
+<!--
+  group/kort = et navngitt «group». Alt inni kan reagere på attributtet data-engelsk på kortet
+  med group-data-engelsk/kort:. Navnet hindrer forveksling med «group» i KopierKnapp.
+-->
+<figure data-sprak-kort class="group/kort my-8">
+  <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+    <figcaption class="font-semibold">{tittel}</figcaption>
+
+    <!-- Bryteren: en blå pille som glir under det valgte språket. -->
+    <div role="group" aria-label="Velg språk" class="relative grid grid-cols-2 rounded-full border border-kant bg-flate-dempet p-1 text-sm">
+      <span
+        aria-hidden="true"
+        class="absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-aksent shadow-sm transition-transform group-data-engelsk/kort:translate-x-full"
+      ></span>
+      {
+        sider.map((side) => (
+          // aria-pressed sier til skjermlesere hvilket språk som er valgt. Skriptet under oppdaterer det.
+          <button
+            type="button"
+            data-velg={side.id}
+            aria-pressed={side.id === 'no' ? 'true' : 'false'}
+            class="relative min-h-9 rounded-full px-4 font-medium aria-pressed:text-pa-aksent"
+          >
+            {side.navn}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <!--
+    perspective = hvor langt unna «kameraet» står. Uten den ser 3D-snuingen flat ut.
+    Den indre boksen snus 180 grader når kortet har data-engelsk.
+    Varighet 700 ms, ikke sidens vanlige 300 ms: en hel snuing på 300 ms ser ut som et blink.
+    Kurven går litt forbi og tilbake, så kortet «lander» som et ekte kort.
+    motion-reduce: ingen snuing, sidene toner over i stedet (se opacity-klassene under).
+  -->
+  <div class="[perspective:1600px]">
+    <div
+      class="grid transition-transform duration-700 ease-[cubic-bezier(0.34,1.3,0.64,1)] [transform-style:preserve-3d] group-data-engelsk/kort:[transform:rotateY(180deg)] motion-reduce:transition-none motion-reduce:group-data-engelsk/kort:[transform:none]"
+    >
+      {
+        sider.map((side) => (
+          // Begge sidene ligger i samme rute (col-start-1 row-start-1), så kortet blir like høyt som den lengste.
+          // backface-visibility: hidden = siden er usynlig når den vender bort fra deg.
+          // Den engelske siden er snudd fra start (rotateY 180), så den vises når kortet snus.
+          // inert = siden som ikke vises, kan ikke klikkes eller nås med Tab. Skriptet flytter den.
+          <div
+            data-side={side.id}
+            data-kopier-boks
+            inert={side.id === 'en'}
+            class:list={[
+              'col-start-1 row-start-1 overflow-hidden rounded-kort border border-kant shadow-[0_16px_40px_-24px_rgb(0_0_0/0.35)] [backface-visibility:hidden] motion-reduce:transition-opacity',
+              side.id === 'en'
+                ? '[transform:rotateY(180deg)] motion-reduce:[transform:none] motion-reduce:opacity-0 motion-reduce:group-data-engelsk/kort:opacity-100'
+                : 'motion-reduce:group-data-engelsk/kort:opacity-0',
+            ]}
+          >
+            <div class="flex items-center justify-between gap-3 bg-flate-dempet px-5 py-3 text-sm font-semibold">
+              <span>{side.navn}</span>
+              <KopierKnapp />
+            </div>
+            <pre data-kopier-innhold class="h-full bg-flate p-5 font-mono text-sm leading-relaxed whitespace-pre-wrap">{side.tekst}</pre>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</figure>
+
+<script>
+  // Snur kortet når leseren trykker på et språk.
+  // Astro tar med skriptet én gang, selv om kortet står flere steder, så vi går gjennom alle kortene.
+  document.querySelectorAll<HTMLElement>('[data-sprak-kort]').forEach((kort) => {
+    const knapper = kort.querySelectorAll<HTMLButtonElement>('[data-velg]');
+    const sider = kort.querySelectorAll<HTMLElement>('[data-side]');
+
+    // Viser ett språk: snur kortet (data-engelsk), markerer riktig knapp, og gjør baksiden «inert».
+    function vis(sprak: string) {
+      kort.toggleAttribute('data-engelsk', sprak === 'en');
+      knapper.forEach((knapp) => knapp.setAttribute('aria-pressed', String(knapp.dataset.velg === sprak)));
+      sider.forEach((side) => (side.inert = side.dataset.side !== sprak));
+    }
+
+    knapper.forEach((knapp) => knapp.addEventListener('click', () => vis(knapp.dataset.velg ?? 'no')));
+  });
+</script>

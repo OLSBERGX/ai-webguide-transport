@@ -20,6 +20,11 @@ export const ordliste: Record<string, { ord: string; forklaring: string }> = {
     forklaring:
       'En e-post eller melding som er ferdig skrevet, men ikke sendt. Du ser over og trykker send selv, så du har alltid kontrollen.',
   },
+  eori: {
+    ord: 'EORI-nummer',
+    forklaring:
+      'EUs organisasjonsnummer i tollen. Det brukes ikke i Norge, der bruker Tolletaten organisasjonsnummeret. Men skal sendingen gjennom EU-tollen, for eksempel når bilen kjører fra Norge inn i EU, trengs det.',
+  },
   pod: {
     ord: 'POD',
     forklaring: 'Proof of Delivery. Signert bevis på at varene er levert, ofte et bilde av fraktbrevet.',
