@@ -89,6 +89,9 @@
   /* Animasjon: animate-hake = liten «bølge» når en sjekkliste-boks krysses av (keyframes under) */
   --animate-hake: hake 300ms cubic-bezier(0.2, 0, 0, 1);
 
+  /* Animasjon: animate-tall-inn = nytt tall glir inn nedenfra (tidskalkulatoren, keyframes under) */
+  --animate-tall-inn: tall-inn 300ms cubic-bezier(0.2, 0, 0, 1);
+
   /* Bredder: max-w-side / max-w-les */
   --container-side: 1200px;
   --container-les: 760px;
@@ -128,6 +131,14 @@
 @keyframes hake {
   50% {
     transform: scale(0.9);
+  }
+}
+
+/* Tallet starter litt under og gjennomsiktig, og glir på plass. Brukes av animate-tall-inn. */
+@keyframes tall-inn {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
   }
 }
 
