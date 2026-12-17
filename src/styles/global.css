@@ -114,6 +114,15 @@
     transition-timing-function: var(--default-transition-timing-function);
   }
 
+  /*
+    Fingerpeker (hånd som peker) på alt som kan klikkes, så leseren ser hva som er en knapp eller lenke.
+    Tailwind v4 gir knapper vanlig pil som standard, derfor må vi si det selv.
+    :not(:disabled) = en låst knapp beholder pila. :where() = en Tailwind-klasse som cursor-help vinner alltid.
+  */
+  :where(a[href], button:not(:disabled), summary, select, [role='button'], label:has(input:not(:disabled))) {
+    cursor: pointer;
+  }
+
   /* Knapper «trykkes ned» litt mens du holder inne, som en fysisk knapp. Ikke når de er låst (disabled). */
   :where(button, summary):active:not(:disabled) {
     transform: scale(0.98);
