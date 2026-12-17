@@ -6,6 +6,7 @@ import { mal, regler, sprak, limInn as limInnBooking } from '../content/guider/l
 import { kontroll, bareAvvik, ikkeFunnetPa, limInn as limInnKontroll } from '../content/guider/l2-booking/se-over-og-send.mdx';
 import { hent, ikkeGjett, svar, limInn as limInnKunde, sitterFast } from '../content/guider/l0-start-her/hva-ai-kan-i-transport.mdx';
 import { rolle, stil, sprak as sprakPurring, situasjoner, limInn as limInnPurring } from '../content/guider/l3-dokumenter/purring-signert-fraktbrev.mdx';
+import { huskelapp } from '../content/guider/l0-start-her/snakk-inn-prompten.mdx';
 import type { LinjeId } from './linjer';
 
 // Jobbene vi filtrerer etter. Rekkefølgen her er rekkefølgen på knappene.
@@ -42,6 +43,15 @@ export const prompter: KassaPrompt[] = [
     linje: 'l0',
     guide: 'l0-start-her/hva-ai-kan-i-transport',
     tekst: hent + ikkeGjett + svar + limInnKunde,
+  },
+  {
+    id: 'svar-til-kunden',
+    tittel: 'Svar til kunden (snakk den inn)',
+    nar: 'En kunde spør, for eksempel «Hvor er bilen?». Du sier hva du vet og hva du trenger, og AI-en skriver et kort svar fra deg.',
+    jobb: 'E-post fra kunde',
+    linje: 'l0',
+    guide: 'l0-start-her/snakk-inn-prompten',
+    tekst: huskelapp,
   },
   {
     id: 'booking-til-sjafor',
