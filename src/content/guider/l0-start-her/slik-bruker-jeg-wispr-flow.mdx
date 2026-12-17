@@ -52,16 +52,17 @@ If you are coming from Germany, Belgium, the Netherlands or elsewhere by ferry, 
   Ingen nummer: guidesiden nummererer <ol> av seg selv, og lenkene er ikke en rekkefølge, bare snarveier.
   list-none! og pl-0! = «vinn over» guidens [&_ul]:list-disc, så kulepunktene ikke vises.
   no-underline: guideteksten streker under lenker, men her er hele raden klikkbar og trenger ikke strek.
+  group + group-hover:text-aksent: når musa er over raden, blir tittelen blå og bakgrunnen svakt blå.
 */}
 <nav aria-label="Hurtiglenker" class="my-8 rounded-kort border border-kant bg-flate-dempet p-3 sm:p-4">
   <p class="px-3 pt-2 pb-1 text-xs tracking-widest text-tekst-dempet uppercase">Hopp rett til</p>
   <ul class="grid list-none! gap-1 pl-0! text-sm sm:grid-cols-2">
-    <li><a href="#problemet" class="block rounded-liten px-3 py-2 no-underline hover:bg-flate"><span class="font-medium">Problemet</span> <span class="block text-tekst-dempet">Tre ting som irriterer</span></a></li>
-    <li><a href="#slik-gjør-jeg-det-i-dag" class="block rounded-liten px-3 py-2 no-underline hover:bg-flate"><span class="font-medium">Slik gjør jeg det</span> <span class="block text-tekst-dempet">Mitt oppsett i dag</span></a></li>
-    <li><a href="#dette-trenger-du" class="block rounded-liten px-3 py-2 no-underline hover:bg-flate"><span class="font-medium">Pris</span> <span class="block text-tekst-dempet">Hva det koster, og om det lønner seg</span></a></li>
-    <li><a href="#steg-for-steg" class="block rounded-liten px-3 py-2 no-underline hover:bg-flate"><span class="font-medium">Oppsett</span> <span class="block text-tekst-dempet">Norsk, mikrofon, ordliste og personvern</span></a></li>
-    <li><a href="#snippets-si-ett-ord-få-en-hel-tekst" class="block rounded-liten px-3 py-2 no-underline hover:bg-flate"><span class="font-medium">Snippets</span> <span class="block text-tekst-dempet">Si ett ord, få en hel tekst</span></a></li>
-    <li><a href="#kom-i-gang" class="block rounded-liten px-3 py-2 no-underline hover:bg-flate"><span class="font-medium">Kom i gang</span> <span class="block text-tekst-dempet">Din første uke</span></a></li>
+    <li><a href="#problemet" class="block rounded-liten px-3 py-2 group no-underline hover:bg-aksent/10"><span class="font-medium group-hover:text-aksent">Problemet</span> <span class="block text-tekst-dempet">Tre ting som irriterer</span></a></li>
+    <li><a href="#slik-gjør-jeg-det-i-dag" class="block rounded-liten px-3 py-2 group no-underline hover:bg-aksent/10"><span class="font-medium group-hover:text-aksent">Slik gjør jeg det</span> <span class="block text-tekst-dempet">Mitt oppsett i dag</span></a></li>
+    <li><a href="#dette-trenger-du" class="block rounded-liten px-3 py-2 group no-underline hover:bg-aksent/10"><span class="font-medium group-hover:text-aksent">Pris</span> <span class="block text-tekst-dempet">Hva det koster, og om det lønner seg</span></a></li>
+    <li><a href="#steg-for-steg" class="block rounded-liten px-3 py-2 group no-underline hover:bg-aksent/10"><span class="font-medium group-hover:text-aksent">Oppsett</span> <span class="block text-tekst-dempet">Norsk, mikrofon, ordliste og personvern</span></a></li>
+    <li><a href="#snippets-si-ett-ord-få-en-hel-tekst" class="block rounded-liten px-3 py-2 group no-underline hover:bg-aksent/10"><span class="font-medium group-hover:text-aksent">Snippets</span> <span class="block text-tekst-dempet">Si ett ord, få en hel tekst</span></a></li>
+    <li><a href="#kom-i-gang" class="block rounded-liten px-3 py-2 group no-underline hover:bg-aksent/10"><span class="font-medium group-hover:text-aksent">Kom i gang</span> <span class="block text-tekst-dempet">Din første uke</span></a></li>
   </ul>
 </nav>
 
