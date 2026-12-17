@@ -1,0 +1,201 @@
+---
+tittel: Snakk inn prompten
+ingress: Jeg skriver nesten aldri en prompt for hånd lenger. Jeg snakker den inn. Her viser jeg deg hvordan, og hvorfor svaret blir bedre når du snakker enn når du skriver.
+utfall: Du har snakket inn din første prompt med nok kontekst til at AI-en svarer riktig første gang, og du vet når du heller skal skrive.
+ferdighet: "Snakke inn en prompt i fire deler: saken, det du vet, det du trenger og formen på svaret"
+byggerPa: [l0-start-her/hva-ai-kan-i-transport]
+linje: l0
+rekkefolge: 2
+type: Øvelse · tale til tekst
+niva: lett
+reisetid: 10
+verktoy: [Wispr Flow, Claude, ChatGPT eller Grok]
+---
+
+{/*
+  Prompten vokser gjennom guiden, som i booking-guiden. Bitene lages én gang her og settes sammen med +.
+  «export const» i MDX = en verdi vi kan bruke i resten av fila, og i Promptkassa (src/data/prompter.ts).
+*/}
+
+export const sak = `Skriv et svar til kunden som lurer på hvor bilen er.
+`;
+
+export const vet = `
+Kunden heter Kari og jobber i Bakke Trelast. Bilen ble forsinket på lasting i går.
+Den kommer i morgen mellom ni og elleve, og sjåføren ringer en time før.
+`;
+
+export const trenger = `
+Spør også om de har truck til lossing, og hvem sjåføren skal ringe til.
+Da kan vi planlegge leveringen.
+`;
+
+export const form = `
+Skriv kort og vennlig på norsk, som en e-post fra meg. Maks fem linjer.
+Ikke lov noe jeg ikke har sagt, og ikke finn på tider.
+`;
+
+export const limInn = `
+Kundens e-post:
+[lim inn her]`;
+
+{/* Huskelappen: den samme prompten med tomme felt, til Promptkassa og til «Gjør det til en vane». */}
+export const huskelapp = `Skriv et svar til kunden under.
+
+Det jeg vet: [si hva du vet om saken]
+Det jeg trenger fra kunden: [si hva du må få svar på]
+` + form + limInn;
+
+<ForEtter
+  for="Du skriver prompten for hånd, og fordi det tar tid, blir den kort: «Svar kunden om bilen.» Svaret blir like tynt, og du bruker like lang tid på å rette det som du ville brukt på å skrive det selv."
+  etter="Du snakker i tjue sekunder, som om du forklarte saken til en kollega. AI-en får alt den trenger, og svaret er nesten klart til å sendes første gang."
+/>
+
+## Hvorfor dette er verdt ti minutter
+
+Du snakker mye raskere enn du skriver, selv om du skriver fort. Men farten er ikke det viktigste.
+
+Når det er raskt å si noe, sier du mer. Du forteller hva som har skjedd, hva du vet og hva du trenger, sånn du ville gjort i telefonen. Det er nøyaktig det AI-en trenger for å svare riktig. Vi er vant til å snakke mer enn vi skriver, så tankene flyter bedre når du sier dem høyt.
+
+## Snakk eller skriv?
+
+Jeg skriver fortsatt for hånd innimellom, for å holde på farten på tastaturet. Jeg vil ikke bli treg den dagen jeg må skrive. Men det meste snakker jeg inn nå. Min anbefaling er å bruke begge deler:
+
+- **Snakk** når teksten er mer enn én eller to setninger: prompter, e-poster og forklaringer.
+- **Skriv** korte svar, og innimellom for å holde skrivefarten ved like.
+
+## Før du starter: dette trenger du
+
+<Sjekkliste punkter={[
+  'Et tale-til-tekst-program. Jeg bruker Wispr Flow, og gratisversjonen holder for å prøve.',
+  'Norsk valgt som språk i Wispr Flow (Settings → General → Languages). Den kjenner ikke igjen norsk av seg selv.',
+  'En AI-chat: Claude, ChatGPT eller Grok.',
+]} />
+
+<Merk tone="advarsel" tittel="Talen din går via skyen">
+  Wispr Flow gjør talen om til tekst på sine egne servere. Øv med oppdiktede data først, og slå av at opptakene dine brukes til å trene modellene deres (Settings → Data and Privacy).
+</Merk>
+
+## Eksempelet vi jobber med
+
+En kunde har sendt deg denne e-posten. Du vet allerede hva som har skjedd: bilen ble forsinket på lasting i går, og den kommer i morgen formiddag.
+
+<Eksempel tittel="E-post fra kunden" tekst={`Hei,
+Hvor er bilen med materialene våre? Den skulle vært her i dag.
+Mvh Kari, Bakke Trelast`} />
+
+Åpne AI-chatten, start Wispr Flow og snakk inn prompten under. Lim inn e-posten fra Kari der det står [lim inn her].
+
+## Steg 1: Si det korteste du kan
+
+<PromptVersjon versjon={1} tittel="Bare saken" prompt={sak + limInn} />
+
+## Steg 2: Se hva som gikk galt
+
+Svaret ditt blir ikke helt likt mitt, men det får som regel de samme svakhetene:
+
+<Eksempel tittel="Svaret på versjon 1" tekst={`Hei,
+
+Takk for henvendelsen. Bilen er på vei og vil være fremme
+i løpet av kort tid ①. Vi beklager eventuelle ulemper
+dette måtte medføre ②.
+
+Med vennlig hilsen`} />
+
+1. **Den sier ingenting (①).** AI-en vet ikke hvor bilen er, så den skriver noe som høres riktig ut, men ikke betyr noe. Kari ringer deg om en time.
+2. **Den høres ut som en robot (②).** Ingen i transport skriver sånn til en kunde de kjenner.
+3. **Den spør ikke om det du trenger.** Du vil vite om de har truck, og hvem sjåføren skal ringe. Det visste ikke AI-en.
+
+AI-en vet bare det du sier. Nå skal du si mer.
+
+## Steg 3: Si det du vet
+
+Snakk som om du forklarte saken til en kollega som tar over telefonen.
+
+<PromptVersjon versjon={2} tittel="Det du vet" prompt={sak + vet + limInn}>
+
+- **Hva som har skjedd:** forsinket på lasting i går.
+- **Når bilen kommer:** i morgen mellom ni og elleve.
+- **Hvem det gjelder:** Kari i Bakke Trelast. Svaret blir personlig.
+
+</PromptVersjon>
+
+Nå får Kari et ekte svar. Men du har fortsatt ikke fått svar på det du lurer på.
+
+## Steg 4: Si det du trenger
+
+Et svar til kunden er en fin anledning til å be om det du trenger for å planlegge leveringen.
+
+<PromptVersjon versjon={3} tittel="Det du trenger" prompt={sak + vet + trenger + limInn}>
+
+- **Spørsmålene dine:** truck til lossing og hvem sjåføren skal ringe.
+- **Hvorfor:** «så vi kan planlegge leveringen» forteller AI-en hva spørsmålene er til, og kunden skjønner hvorfor du spør.
+
+</PromptVersjon>
+
+## Steg 5: Si hvordan svaret skal se ut
+
+<PromptVersjon versjon={4} tittel="Formen på svaret (ferdig prompt)" prompt={sak + vet + trenger + form + limInn}>
+
+- **Kort og vennlig, maks fem linjer:** som en e-post fra deg, ikke fra et kundesenter.
+- **Ikke lov noe, ikke finn på tider:** AI-en holder seg til det du har sagt.
+
+</PromptVersjon>
+
+Nå skal svaret se omtrent slik ut:
+
+<Eksempel tittel="Svaret på versjon 4" tekst={`Hei Kari,
+
+Bilen ble forsinket på lasting i går, så den kommer i morgen
+mellom kl. 09 og 11. Sjåføren ringer en time før.
+
+Har dere truck til lossing? Og hvem skal sjåføren ringe til?
+
+Mvh
+[ditt navn]`} />
+
+Alt dette tar rundt tjue sekunder å si. Å skrive det for hånd tar mye lenger tid, og da hadde du sannsynligvis hoppet over halvparten.
+
+## Steg 6: Se over før du sender
+
+Tale til tekst gjør feil, særlig med navn og fagord. Hos meg har «Grok» blitt både «Groq» og «Rockbot». Les over, både det du snakket inn og svaret fra AI-en:
+
+<Sjekkliste tittel="Før du trykker send" punkter={[
+  'Navn, steder og fagord er skrevet riktig',
+  'Tider og datoer stemmer med det du sa',
+  'AI-en har ikke lovet noe du ikke har sagt',
+  'Spørsmålene dine er med',
+]} />
+
+## Gjør det til en vane
+
+Du trenger ikke huske prompten ord for ord. Husk de fire delene, og si dem i denne rekkefølgen: **saken, det du vet, det du trenger, formen på svaret**. Huskelappen under kan du også kopiere og fylle ut:
+
+<Prompt tittel="Huskelapp: svar til kunden">{huskelapp}</Prompt>
+
+Start med én type oppgave, for eksempel svar til kunder. Når det sitter, snakker du inn bookinger og purringer også.
+
+<Quiz sporsmal="Du snakker inn «Svar kunden om hvor bilen er». Hvorfor blir svaret tynt?">
+  <Svar forklaring="Tale til tekst skriver det du sier. Problemet er hva du sa, ikke hvordan det ble skrevet.">Fordi tale til tekst gjør feil</Svar>
+  <Svar riktig forklaring="Riktig. Si hva som har skjedd, hva du trenger og hvordan svaret skal se ut, så får du et svar du kan sende.">Fordi AI-en bare vet det du sier, og du sa nesten ingenting</Svar>
+  <Svar forklaring="Lengden på prompten er ikke poenget. En kort prompt med de fire delene virker fint.">Fordi prompten må være på engelsk</Svar>
+</Quiz>
+
+<VanligeFeil>
+  **Teksten kommer på feil språk.** Velg norsk i innstillingene. Wispr Flow gjetter ikke norsk av seg selv.
+
+  **Du snakker i ring.** Det gjør ingenting. Wispr Flow fjerner fyllord, og AI-en forstår deg likevel. Hjelper det, si de fire delene i rekkefølge.
+
+  **Fagord blir feil.** Legg dem inn i ordlisten i Wispr Flow, så lærer den dem.
+
+  **Du sender uten å lese.** Navn og tider er det som oftest blir feil. Les alltid over.
+</VanligeFeil>
+
+<DuKanNa>
+
+- **Snakke inn** en prompt i stedet for å skrive den
+- Si de fire delene: **saken, det du vet, det du trenger og formen**
+- Bruke svaret til kunden til å **be om det du trenger**
+- **Lese over** både det du sa og det AI-en skrev
+
+</DuKanNa>
