@@ -16,7 +16,7 @@ Gratis norsk nettside med AI-guider for transportbransjen. Målgruppe: speditør
 
 ## Struktur
 
-- Guidene sorteres etter oppgave og vises som et linjekart (linje = arbeidsflyt, stasjon = guide): L0 Start her, L1 Oppdrag inn, L2 Booking, L3 Dokumenter, L4 Toll, L5 Kundeservice
+- Guidene sorteres etter oppgave og vises som et linjekart (linje = arbeidsflyt, stasjon = guide): L0 Start her, L1 Nye lass, L2 Booking, L3 Fraktbrev, L4 Toll, L5 Svar kunden
 - Forside: «Hvilken jobb vil du bli kvitt?», linjekart, tidskalkulator, ønske-skjema, LinkedIn-lenke
 - Guide: prompten vokser steg for steg, kopierbar prompt, maler til nedlasting, «Neste stopp». Oppskriften står i `STRUKTUR.md`, les den før du skriver eller endrer en guide
 
